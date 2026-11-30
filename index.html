@@ -722,7 +722,7 @@ function lawHtml(r,which){const fut=which==="fut";const v=fut?r[5]:r[4];
 <h4>과태료 절차</h4><ul><li>부과 전 10일 이상 의견진술 기회</li><li>위반 동기·정도에 따라 1/2 범위에서 경감 가능</li><li>부과 주체: 해수부장관, 시·도지사, 시장·군수·구청장</li></ul>
 <p class="sm">요지 정리이며 법률 자문이 아니에요. 원문은 국가법령정보센터에서 확인하세요.</p><a class="lk" href="https://www.law.go.kr/법령/어촌ㆍ어항법" target="_blank" rel="noopener">어촌·어항법 원문 보기 ›</a>`}
 function openLaw(r,w){openSheet(lawHtml(r,w))}
-function openPlace(u,name){const box=openSheet(`<div class="pvh"><button class="x" data-x="1" aria-label="닫기">×</button><h3>${esc(name)}</h3></div><div class="pvf"><iframe src="${esc(u)}" title="${esc(name)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div><a class="pvo" href="${esc(u)}" target="_blank" rel="noopener">카카오맵에서 크게 보기 ›</a>`,"pv")}
+function openPlace(u,name,big="카카오맵에서 크게 보기 ›"){const box=openSheet(`<div class="pvh"><button class="x" data-x="1" aria-label="닫기">×</button><h3>${esc(name)}</h3></div><div class="pvf"><iframe src="${esc(u)}" title="${esc(name)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div><a class="pvo" href="${esc(u)}" target="_blank" rel="noopener">${big}</a>`,"pv")}
 function openSheet(html,cl=""){const bg=document.createElement("div");bg.className="lawbg";bg.innerHTML=`<div class="lawbox ${cl}" role="dialog" aria-modal="true"><div class="grab" aria-hidden="true"></div>${html}</div>`;
   const box=bg.firstElementChild;const close=()=>{box.style.transition="transform .2s";box.style.transform="translateY(100%)";bg.style.transition="opacity .2s";bg.style.opacity="0";setTimeout(()=>bg.remove(),200)};
   bg.addEventListener("click",e=>{if(e.target===bg||e.target.closest("[data-x]"))close()});
@@ -852,10 +852,10 @@ $("list").onclick=e=>{
   if(mb){const box=mb.parentElement;box.querySelectorAll("[data-more]").forEach(x=>x.hidden=false);mb.remove();return}
   const fb=e.target.closest("[data-f]");
   if(fb){const k=fb.dataset.f;const p=[...document.querySelectorAll(".fp")].find(x=>x.dataset.p===k);const r=D.find(x=>key(x)===k);
-    if(r&&CATS[fb.dataset.ct]&&CATS[fb.dataset.ct].ext){const w=window.open("about:blank","_blank");
+    if(r&&CATS[fb.dataset.ct]&&CATS[fb.dataset.ct].ext){
       geo(r).then(pos=>{let u;if(pos){const y=+pos.y,x=+pos.x,dy=.027,dx=.033;u=`https://www.airbnb.co.kr/s/homes?search_type=user_map_move&search_by_map=true&ne_lat=${(y+dy).toFixed(5)}&ne_lng=${(x+dx).toFixed(5)}&sw_lat=${(y-dy).toFixed(5)}&sw_lng=${(x-dx).toFixed(5)}&zoom=13`}
         else u=`https://www.airbnb.co.kr/s/${encodeURIComponent(String(r[2]).split(" ").slice(0,3).join(" "))}/homes`;
-        if(w)w.location.href=u;else location.href=u}).catch(()=>{const u=`https://www.airbnb.co.kr/s/${encodeURIComponent(r[1])}/homes`;if(w)w.location.href=u;else location.href=u});return}
+        openPlace(u,`🏡 ${r[1]} 주변 에어비앤비`,"에어비앤비에서 크게 보기 ›")}).catch(()=>openPlace(`https://www.airbnb.co.kr/s/${encodeURIComponent(r[1])}/homes`,`🏡 ${r[1]} 주변 에어비앤비`,"에어비앤비에서 크게 보기 ›"));return}
     if(r){const ct=fb.dataset.ct||"fd";const C=CATS[ct];
       const box=openSheet(`<button class="x" data-x="1" aria-label="닫기">×</button><h3>${C.i} ${esc(r[1])} 주변 ${C.n}</h3><div class="kz"><h4 class="fh">불러오는 중…</h4></div>`,"half");
       box.addEventListener("click",ev=>{const kn=ev.target.closest("a.kn");if(kn){ev.preventDefault();openPlace(kn.href,kn.textContent.replace("›","").trim());return}const m=ev.target.closest("[data-m]");if(m){m.parentElement.querySelectorAll("[data-more]").forEach(x=>x.hidden=false);m.remove()}});
