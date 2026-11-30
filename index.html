@@ -322,14 +322,14 @@ async function fxFill(r,la,lo){const els=[...document.querySelectorAll(".fxi")].
   const L=await fxLoad();if(!L)return;
   if(!L.length){set(`<span class="wsm">🎣 바다낚시지수를 못 불러왔어요${FXERR?" ("+esc(FXERR)+")":""}</span>`);return}
   const pts={};L.forEach(x=>{const n=fxN(x),a=fxLa(x),o=fxLo(x);if(n&&a&&o&&!pts[n+x._g])pts[n+x._g]={n,g:x._g,d:hv(la,lo,a,o)}});
-  const near=Object.values(pts).filter(p=>p.d<=12).sort((a,b)=>a.d-b.d);
+  const near=Object.values(pts).filter(p=>p.d<=25).sort((a,b)=>a.d-b.d);
   if(!near.length){set("");return}
   const pick=[near.find(p=>p.g==="갯바위"),near.find(p=>p.g==="선상")].filter(Boolean);
   const today=new Date(Date.now()+9*3600e3).toISOString().slice(0,10).replace(/-/g,"");
   const blk=p=>{let R=L.filter(x=>fxN(x)===p.n&&x._g===p.g);const ds=[...new Set(R.map(fxD))].sort();const d=ds.includes(today)?today:ds.find(v=>v>=today)||ds[0];R=R.filter(x=>fxD(x)===d);
     const by={};R.forEach(x=>{const s=fxS(x)||"전체";(by[s]=by[s]||[]).push(x)});
     const rows=Object.entries(by).map(([s,a])=>`<div class="fxr"><b>${esc(s)}</b>${a.map(x=>{const i=String(fxI(x));return `<span class="s ${FXC[i.replace(/\s/g,"")]||"cau"} pg">${esc(fxH(x))} ${esc(i)}${fxC(x)!==""?" "+esc(fxC(x))+"점":""}</span>`}).join("")}</div>`).join("");
-    return `<div class="fxb"><div class="fxt">${p.g==="선상"?"🚤 선상":"🪨 갯바위"} · ${esc(p.n)} <small>${p.d.toFixed(1)}km · ${d.slice(4,6)}/${d.slice(6)}</small></div>${rows||'<span class="wsm">오늘 지수 없음</span>'}</div>`};
+    return `<div class="fxb"><div class="fxt">${p.g==="선상"?"🚤 선상":"🪨 갯바위"} · ${esc(p.n)} <small>${p.d.toFixed(1)}km${p.d>10?" (조금 먼 포인트)":""} · ${d.slice(4,6)}/${d.slice(6)}</small></div>${rows||'<span class="wsm">오늘 지수 없음</span>'}</div>`};
   set(`<details class="fxd"><summary>🎣 바다낚시지수 <small>국립해양조사원 · 가까운 지수 포인트</small></summary>${pick.map(blk).join("")}<p class="sm">물때·파고·수온·유속으로 계산한 5단계 예보 지수(실제 조황과는 달라요). 출처: 해양수산부 국립해양조사원</p></details>`)}
 
 const STX={"가능":"지금 낚시 가능","조건부":"통제구역·공고 제외하고 가능","미정":"법상 금지 조항이 생겼지만 낚시까지 포함하는지 시행령·해석 대기","확인 필요":"어항 지정 여부 등 확인 필요","불가":"출입·낚시 불가"};
