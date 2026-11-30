@@ -83,8 +83,8 @@ button.s i{font-style:normal;opacity:.6;font-size:12px}
 .btns .m{background:#ff6a13;color:#fff;border-color:#ff6a13}
 .btns .m[aria-expanded=true]{background:#c44f0a}
 .ft{display:flex;align-items:center;gap:6px;width:100%;margin-top:6px;font:inherit;font-size:14px;font-weight:700;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:42px;cursor:pointer;text-align:left}
-.fts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
-.fts .ft{justify-content:center;margin:0;padding:9px 2px;font-size:13px}
+.fts{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:6px}
+.fts .ft{justify-content:center;margin:0;padding:9px 1px;font-size:12px;white-space:nowrap}
 .fts .ft[aria-expanded="true"]{background:var(--sea2);color:#fff;border-color:var(--sea2)}
 .ft small{color:var(--mute);font-weight:400}
 .ft .ar{margin-left:auto;transition:transform .2s}
@@ -122,6 +122,13 @@ body.mapmode #map{height:calc(100vh - 260px);min-height:380px}
 .mc b{font-size:13px;color:var(--ink)}.mc .md{font-weight:700;color:var(--ink)}.mc.su .mw{color:#e5484d}.mc.sa .mw{color:#2b7fff}
 .mc i{display:block;width:34px;height:5px;border-radius:3px;background:var(--line);position:relative;overflow:hidden;margin:2px 0}.mc i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p);background:var(--sea2);border-radius:3px}
 .mc.on{background:var(--sea2);border-color:var(--sea2)}.mc.on b,.mc.on .md,.mc.on .mw,.mc.on .ml2{color:#fff}.mc.on i{background:#ffffff55}.mc.on i::after{background:#fff}
+#gbw{margin:8px max(4vw,14px) 0}.gbf{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.gbr{display:flex;gap:8px;align-items:center}.gbr input{flex:1;min-width:0}#gbw input,#gbw textarea{border:1px solid var(--line);border-radius:10px;padding:9px 10px;font:inherit;font-size:14px;background:var(--bg);color:inherit;resize:vertical}
+.gbhp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}#gbsend{flex:none;padding:9px 18px;border:0;border-radius:10px;background:var(--sea2);color:#fff;font-weight:800}#gbsend:disabled{opacity:.5}.gbsm{flex:1;font-size:12px;color:var(--mute)}
+#gbl{display:flex;flex-direction:column;gap:8px;margin-top:10px}.gbi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}.gbi .gh{display:flex;gap:8px;align-items:baseline;font-size:12px;color:var(--mute);margin-bottom:3px}.gbi .gh b{font-size:14px;color:var(--ink)}.gbi .gp{font-size:11px;background:var(--bg);border-radius:6px;padding:1px 6px}.gbi p{margin:0;white-space:pre-wrap;word-break:break-word;font-size:14px;line-height:1.5}
+.gbe{background:var(--card);border-radius:14px;padding:16px;text-align:center;color:var(--mute);font-size:13px}
+body.gbmode .tide,body.gbmode .news,body.gbmode .bar,body.gbmode .legend,body.gbmode footer{display:none!important}
+@media (min-width:900px){#gbw{width:min(760px,var(--W));margin:16px auto 0}}
 .jh{background:var(--bg);border-radius:10px;padding:6px 10px;font-size:13px}
 .jh summary{cursor:pointer;font-weight:700;list-style:none}.jh summary::-webkit-details-marker{display:none}
 .jh summary small{font-weight:400;color:var(--mute)}.jh summary::after{content:" ▾";color:var(--mute)}.jh[open] summary::after{content:" ▴"}
@@ -249,6 +256,7 @@ footer{padding:0 max(4vw,14px) 40px;font-size:12px;color:var(--mute);max-width:9
 <div id="mapw" hidden><div id="map"></div><div class="mapctl"><button type="button" id="myloc">📍 내 위치</button><span id="mapst"></span></div></div>
 <div class="legend"><span><i style="background:#1fa463"></i>가능</span><span><i style="background:#f5a524"></i>조건부·미정·확인 필요</span><span><i style="background:#e5484d"></i>불가</span><span>점 색 = 2027.4.22 이후 기준</span></div>
 <main id="list"></main>
+
 <nav class="tabbar" role="tablist" aria-label="보기 전환"><button type="button" id="tabList" role="tab" aria-selected="true">📋<span>목록</span></button><button type="button" id="tabMap" role="tab" aria-selected="false">🗺<span>지도</span></button></nav>
 
 <footer>
@@ -297,14 +305,14 @@ function kGeo(r){return new Promise(res=>{const ps=new kakao.maps.services.Place
   const reg=r[0].includes("·")?(String(r[2]).split(" ")[1]||"").replace(/[시군]$/,""):r[0];const q=nav.includes(reg)?nav:nav+" "+reg;
   ps.keywordSearch(q,(d,s)=>{if(s===kakao.maps.services.Status.OK&&d.length)return res({x:d[0].x,y:d[0].y,ad:d[0].road_address_name||d[0].address_name||""});
     const g=new kakao.maps.services.Geocoder();g.addressSearch(String(r[2]).replace(/\(.*?\)|일대|일원/g,"").trim(),(a,s2)=>{if(s2===kakao.maps.services.Status.OK&&a.length)res({x:a[0].x,y:a[0].y,ad:(a[0].road_address&&a[0].road_address.address_name)||a[0].address_name||""});else res(null)})})})}
-const CATS={fd:{c:"FD6",n:"음식점",i:"🍚",t:"식당"},cf:{c:"CE7",n:"카페",i:"☕",t:"카페"},fs:{q:["낚시점","낚시방","낚시용품"],n:"낚시방",i:"🎣",t:"낚시방"},cs:{c:"CS2",n:"편의점",i:"🏪",t:"편의점"}};
+const CATS={fd:{c:"FD6",n:"음식점",i:"🍚",t:"식당"},cf:{c:"CE7",n:"카페",i:"☕",t:"카페"},fs:{q:["낚시점","낚시방","낚시용품"],n:"낚시방",i:"🎣",t:"낚시방"},cs:{c:"CS2",n:"편의점",i:"🏪",t:"편의점"},mt:{q:["마트","하나로마트","식자재마트"],f:/마트|슈퍼|하나로|식자재/,x:/낚시|미용|철물|가구|전자|휴대폰|약국/,n:"마트",i:"🛒",t:"마트"}};
 function kFood(pos,ct="fd"){const C=CATS[ct];return new Promise(res=>{const ps=new kakao.maps.services.Places();const all=[];
   const cb=(d,s,pg)=>{if(s===kakao.maps.services.Status.OK)all.push(...d);if(s===kakao.maps.services.Status.OK&&pg&&pg.hasNextPage&&all.length<45)pg.nextPage();else res(all.sort((a,b)=>+a.distance-+b.distance))};
   const o={location:new kakao.maps.LatLng(pos.y,pos.x),radius:C.q?10000:3000,sort:kakao.maps.services.SortBy.DISTANCE};
   if(!C.q){ps.categorySearch(C.c,cb,o);return}
   const one=q=>new Promise(r2=>{const acc=[];const cb2=(d,s,pg)=>{if(s===kakao.maps.services.Status.OK)acc.push(...d);if(s===kakao.maps.services.Status.OK&&pg&&pg.hasNextPage&&acc.length<45)pg.nextPage();else r2(acc)};ps.keywordSearch(q,cb2,o)});
   Promise.all(C.q.map(one)).then(rs=>{const m=new Map();rs.flat().forEach(d=>m.set(d.id||d.place_name+d.x,d));let L=[...m.values()];
-    const f=L.filter(d=>/낚시/.test((d.category_name||"")+d.place_name)&&!/낚시터|낚시카페|실내낚시/.test(d.category_name||""));res((f.length?f:L).sort((a,b)=>+a.distance-+b.distance).slice(0,45))})})}
+    const f=C.f?L.filter(d=>C.f.test((d.category_name||"")+" "+d.place_name)&&!(C.x&&C.x.test(d.category_name||""))):L.filter(d=>/낚시/.test((d.category_name||"")+d.place_name)&&!/낚시터|낚시카페|실내낚시/.test(d.category_name||""));res((f.length?f:L).sort((a,b)=>+a.distance-+b.distance).slice(0,45))})})}
 async function nearby(r,p,ct="fd"){const k=key(r)+"|"+ct;const C=CATS[ct];const R=C.q?"10km":"3km";const set=h=>{const x=p.querySelector(".kz");if(x)x.innerHTML=h;else p.insertAdjacentHTML("beforeend",`<div class="kz">${h}</div>`);const f=p.querySelector(".fh:last-of-type");};
   if(!(await kakaoReady())){set(`<h4 class="fh">카카오 지도 연결이 안 돼서 주변 ${C.n}을 못 불러왔어요</h4>`);return}
   try{let list=KC[k];if(!list){const pos=await geo(r);if(!pos){set(`<h4 class="fh">이 장소 위치를 찾지 못했어요</h4>`);return}list=await kFood(pos,ct);KC[k]=list}
@@ -471,6 +479,7 @@ $("myloc").onclick=()=>{if(!navigator.geolocation){toast("위치를 쓸 수 없�
     const S=$("mstrip"),o=S&&S.querySelector(".on");if(o)S.scrollLeft=o.offsetLeft-S.offsetLeft-8};
   $("tchip").onclick=()=>{openSheet(`<button class="x" data-x="1" aria-label="닫기">×</button><h3>🌊 물때표</h3><div class="tide tt tsheet">${box.innerHTML.replace(/id="[^"]*"/g,"")}</div>`);setTimeout(()=>{const S=document.querySelector(".tsheet .mstrip"),o=S&&S.querySelector(".on");if(o)S.scrollLeft=o.offsetLeft-S.offsetLeft-8},60)};
   place();mq.addEventListener?mq.addEventListener("change",place):mq.addListener(place)})();
+
 const STX={"가능":"지금 낚시 가능","조건부":"통제구역·공고 제외하고 가능","미정":"법상 금지 조항이 생겼지만 낚시까지 포함하는지 시행령·해석 대기","확인 필요":"어항 지정 여부 등 확인 필요","불가":"출입·낚시 불가"};
 function stTxt(v){const k=Object.keys(STX).find(k=>String(v).startsWith(k));return k?STX[k]:""}
 function lawHtml(r,which){const fut=which==="fut";const v=fut?r[5]:r[4];
