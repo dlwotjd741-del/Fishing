@@ -723,8 +723,16 @@ function lawHtml(r,which){const fut=which==="fut";const v=fut?r[5]:r[4];
 <p class="sm">요지 정리이며 법률 자문이 아니에요. 원문은 국가법령정보센터에서 확인하세요.</p><a class="lk" href="https://www.law.go.kr/법령/어촌ㆍ어항법" target="_blank" rel="noopener">어촌·어항법 원문 보기 ›</a>`}
 function openLaw(r,w){openSheet(lawHtml(r,w))}
 function openPlace(u,name,big="카카오맵에서 크게 보기 ›"){const box=openSheet(`<div class="pvh"><button class="x" data-x="1" aria-label="닫기">×</button><h3>${esc(name)}</h3></div><div class="pvf"><iframe src="${esc(u)}" title="${esc(name)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div><a class="pvo" href="${esc(u)}" target="_blank" rel="noopener">${big}</a>`,"pv")}
+const SHS=[];let lastBack=0;
+try{history.replaceState({base:1},"");history.pushState({guard:1},"")}catch(e){}
+addEventListener("popstate",()=>{if(SHS.length){SHS[SHS.length-1]();return}
+  if(Date.now()-lastBack<2000){history.back();return}
+  lastBack=Date.now();try{history.pushState({guard:1},"")}catch(e){}try{toast("뒤로 버튼을 한 번 더 누르면 나가요")}catch(e){}});
+addEventListener("pagehide",()=>{try{sessionStorage.setItem("fishY",String(scrollY))}catch(e){}});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){try{sessionStorage.setItem("fishY",String(scrollY))}catch(e){}}});
 function openSheet(html,cl=""){const bg=document.createElement("div");bg.className="lawbg";bg.innerHTML=`<div class="lawbox ${cl}" role="dialog" aria-modal="true"><div class="grab" aria-hidden="true"></div>${html}</div>`;
-  const box=bg.firstElementChild;const close=()=>{box.style.transition="transform .2s";box.style.transform="translateY(100%)";bg.style.transition="opacity .2s";bg.style.opacity="0";setTimeout(()=>bg.remove(),200)};
+  const box=bg.firstElementChild;let closed=false;const close0=()=>{if(closed)return;closed=true;const ix=SHS.indexOf(close0);if(ix>=0)SHS.splice(ix,1);box.style.transition="transform .2s";box.style.transform="translateY(100%)";bg.style.transition="opacity .2s";bg.style.opacity="0";setTimeout(()=>bg.remove(),200)};
+  const close=()=>{if(closed)return;if(history.state&&history.state.sh){history.back()}else close0()};SHS.push(close0);try{history.pushState({sh:1},"")}catch(e){}
   bg.addEventListener("click",e=>{if(e.target===bg||e.target.closest("[data-x]"))close()});
   let y0=null,dy=0,drag=false;
   box.addEventListener("touchstart",e=>{const onGrab=e.target.closest(".grab,h3,.pvh");if(box.scrollTop<=0||onGrab){y0=e.touches[0].clientY;dy=0;drag=false;box.style.transition="none"}},{passive:true});
@@ -938,7 +946,7 @@ async function loadVisit(){try{
   const el=document.getElementById("vis");if(!el||!(j.total>=0))return;
   el.innerHTML=`<i></i>오늘 <b>${Number(j.today).toLocaleString()}</b><span>·</span>누적 <b>${Number(j.total).toLocaleString()}</b>`;el.hidden=false;
 }catch(e){}}
-draw();setInterval(()=>{if(!document.hidden){watchCards();loadNews()}},600000);loadSheet();loadJH();loadNews();loadVisit();
+draw();try{const y=+sessionStorage.getItem("fishY");if(y>0)setTimeout(()=>scrollTo(0,y),50)}catch(e){}setInterval(()=>{if(!document.hidden){watchCards();loadNews()}},600000);loadSheet();loadJH();loadNews();loadVisit();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)watchCards()});
 
 }
