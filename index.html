@@ -64,6 +64,9 @@ main{padding:6px max(4vw,14px) 40px;display:grid;grid-template-columns:repeat(au
 .ft .ar{margin-left:auto;transition:transform .2s}
 .ft[aria-expanded="true"] .ar{transform:rotate(180deg)}
 [hidden]{display:none!important}
+.kr .kn{font-weight:700;font-size:15px;color:var(--ink);text-decoration:none}
+.kr .kn span{color:var(--sea2)}
+.kr .kn:active{opacity:.6}
 .fp{border-top:1px dashed var(--line);padding-top:8px;display:flex;flex-direction:column;gap:8px}
 .btns a.n{background:#03c75a;color:#fff;border-color:#03c75a}
 .wx{margin:10px max(4vw,14px) 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
@@ -91,6 +94,7 @@ main{padding:6px max(4vw,14px) 40px;display:grid;grid-template-columns:repeat(au
 .kr{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
 .kr b{font-size:15px}.kr .d{color:var(--sea2);font-weight:700;white-space:nowrap;text-align:right}
 .kr span{color:var(--mute)}.kr a{color:var(--sea2)}
+.kr a.kn{color:var(--ink)}.kr a.kn span{color:var(--sea2)}
 .mb{margin-top:6px;font:inherit;font-size:14px;font-weight:700;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:9px;min-height:40px;cursor:pointer;width:100%}
 .fh{margin:6px 0 0;font-size:13px;color:var(--mute);font-weight:700}
 .fc{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px;font-size:12px}
@@ -178,7 +182,8 @@ async function nearby(r,p){const k=key(r);const set=h=>{const x=p.querySelector(
   try{let list=KC[k];if(!list){const pos=await kGeo(r);if(!pos){set(`<h4 class="fh">이 장소 위치를 찾지 못했어요</h4>`);return}list=await kFood(pos);KC[k]=list}
     if(!list.length){set(`<h4 class="fh">반경 3km 안에 등록된 음식점이 없어요</h4>`);return}
     set(`<h4 class="fh">반경 3km 음식점 ${list.length}곳 · 가까운 순</h4><div class="kl">`+list.map((d,i)=>{const cat=String(d.category_name||"").split(">").pop().trim();const dist=+d.distance;
-      return `<div class="kr"${i>=10?" data-more hidden":""}><b>${esc(d.place_name)}</b><span class="d">${dist>=1000?(dist/1000).toFixed(1)+"km":dist+"m"}</span><span>${esc(cat)} · ${esc(d.road_address_name||d.address_name||"")}</span><span>${d.phone?`<a href="tel:${esc(d.phone)}">${esc(d.phone)}</a>`:""}</span></div>`}).join("")+`</div>`+(list.length>10?`<button type="button" class="mb" data-m="1">전체 ${list.length}곳 보기</button>`:""))
+      const u=d.place_url?String(d.place_url).replace(/^http:/,"https:"):`https://map.kakao.com/link/map/${encodeURIComponent(d.place_name)},${d.y},${d.x}`;
+      return `<div class="kr"${i>=10?" data-more hidden":""}><a class="kn" href="${esc(u)}" target="_blank" rel="noopener">${esc(d.place_name)} <span>›</span></a><span class="d">${dist>=1000?(dist/1000).toFixed(1)+"km":dist+"m"}</span><span>${esc(cat)} · ${esc(d.road_address_name||d.address_name||"")}</span><span>${d.phone?`<a href="tel:${esc(d.phone)}">${esc(d.phone)}</a>`:""}</span></div>`}).join("")+`</div>`+(list.length>10?`<button type="button" class="mb" data-m="1">전체 ${list.length}곳 보기</button>`:""))
   }catch(e){set(`<h4 class="fh">주변 음식점을 불러오다 오류가 났어요</h4>`)}}
 
 let IO=null;
