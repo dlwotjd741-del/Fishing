@@ -330,7 +330,7 @@ header .hsea{position:absolute}
 #stats .sg[data-v=ok][aria-pressed=true]{color:#0f5288}
 #stats .sg[data-v=no][aria-pressed=true]{color:#c23a3f}
 .ffoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;padding:6px 2px 0;border-top:1px solid var(--line)}
-.ffoot .count{flex:1;min-width:0;width:auto;margin:0;font-size:12.5px;color:var(--mute);background:none!important;padding:0!important}
+.ffoot .count{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:auto;margin:0;font-size:12.5px;color:var(--mute);background:none!important;padding:0!important}
 .fleg{flex:none;display:flex;gap:10px;font-size:12px;color:var(--mute)}
 .fleg span{display:inline-flex;align-items:center;gap:4px}.fleg i{width:8px;height:8px;border-radius:50%}
 body.gbmode .fpanel{display:none!important}
@@ -374,6 +374,21 @@ body.gbmode .tide,body.gbmode .news,body.gbmode .fpanel,body.gbmode .wx,body.gbm
 @media (min-width:900px){#gbw{width:min(760px,var(--W));margin:16px auto 0}}
 .gbtop{padding:10px 14px;margin-bottom:8px;border-radius:14px;background:light-dark(rgba(255,255,255,.88),rgba(14,26,44,.85));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}.gbtop h2{margin:0;font-size:18px;color:light-dark(#0b2340,#fff)}.gbtop p{margin:2px 0 0;font-size:12.5px;color:var(--mute)}
 #gbw .gbf{box-shadow:0 8px 24px rgba(6,16,40,.12)}
+
+.c .mini,.c .chev{display:none}
+.c.fold{padding:11px 14px;cursor:pointer}
+.c.fold>*:not(.top){display:none!important}
+.c.fold .top{margin:0;align-items:center;gap:8px}
+.c.fold .nm{font-size:16px;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c.fold .mini{display:flex;gap:4px;flex:none}
+.c .mini em{font-style:normal;font-size:11.5px;font-weight:800;padding:3px 7px;border-radius:7px;white-space:nowrap}
+.c .mini em.ok{background:#e3f6ec;color:#127a46}.c .mini em.cau{background:#fff1dc;color:#a35b00}.c .mini em.no{background:#fde6e7;color:#c23a3f}
+.c .chev{display:inline-block;color:var(--mute);font-size:13px;transition:transform .2s;flex:none}
+.c:not(.fold) .chev{transform:rotate(180deg)}
+.c .top{cursor:pointer}
+.c.fold .rg{font-size:11px}
+@media (max-width:420px){.c.fold .rg{display:none}}
+.fold-all{flex:none;border:1px solid var(--line);background:light-dark(#fff,#13243a);color:var(--ink);font:inherit;font-size:12px;font-weight:700;padding:5px 10px;border-radius:9px;cursor:pointer}
 </style>
 <script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=56cd6a050aa6b8ae139f7609e3640b31&libraries=services&autoload=false"></script>
 </head>
@@ -454,7 +469,7 @@ body.gbmode .tide,body.gbmode .news,body.gbmode .fpanel,body.gbmode .wx,body.gbm
 <section class="fpanel" aria-label="필터">
   <div class="frow"><span class="flab">종류</span><div class="seg" id="types" role="group" aria-label="종류"></div></div>
   <div class="frow"><span class="flab">낚시</span><div class="seg" id="stats" role="group" aria-label="낚시 가능 여부"></div></div>
-  <div class="ffoot mapbar"><div class="count" id="cnt"></div><div class="fleg"><span><i style="background:#1fa463"></i>가능</span><span><i style="background:#f5a524"></i>조건부</span><span><i style="background:#e5484d"></i>불가</span></div></div>
+  <div class="ffoot mapbar"><div class="count" id="cnt"></div><button type="button" id="foldAll" class="fold-all"></button><div class="fleg"><span><i style="background:#1fa463"></i>가능</span><span><i style="background:#f5a524"></i>조건부</span><span><i style="background:#e5484d"></i>불가</span></div></div>
 </section>
 <div id="mapw" hidden><div id="map"></div><div class="mapctl"><button type="button" id="myloc">📍 내 위치</button><span id="mapst"></span></div></div>
 
@@ -483,6 +498,7 @@ let fav=new Set();try{fav=new Set(JSON.parse(localStorage.getItem("fishfav")||"[
 let st={r:"전체",t:"전체",s:"all",q:""};
 try{Object.assign(st,JSON.parse(localStorage.getItem("fishst")||"{}"));st.q=""}catch(e){}
 const key=r=>r[0]+"|"+r[1];
+let FOLD=true;try{FOLD=localStorage.getItem("fishfold")!=="0"}catch(e){}const OPEN=new Set();
 const $=id=>document.getElementById(id);
 const mk=(el,arr,k,c)=>{el.innerHTML=arr.map(a=>{const v=Array.isArray(a)?a[0]:a,l=Array.isArray(a)?a[1]:a;return `<button type="button" class="${c}" data-v="${esc(v)}" aria-pressed="${st[k]===v}">${esc(l)}</button>`}).join("");
   el.onclick=e=>{const b=e.target.closest("button");if(!b)return;st[k]=b.dataset.v;el.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));save();draw()}};
@@ -676,6 +692,7 @@ function setView(v){if(v==="gb"){MAPON=false;$("mapw").hidden=true;$("list").hid
 function setMap(on){MAPON=on;$("gbw").hidden=true;document.body.classList.remove("gbmode");$("tabGb").setAttribute("aria-selected",false);$("mapw").hidden=!on;$("list").hidden=on;document.body.classList.toggle("mapmode",on);$("tabMap").setAttribute("aria-selected",on);$("tabList").setAttribute("aria-selected",!on);try{localStorage.setItem("fishview",on?"map":"list")}catch(e){}
   if(on){mapDraw();setTimeout(()=>MAP&&MAP.relayout(),50);$("mapw").scrollIntoView({block:"start"})}}
 function goCard(r){setMap(false);setTimeout(()=>{const s=document.querySelector(`.star[data-k="${CSS.escape(key(r))}"]`);const a=s&&s.closest("article");if(a){a.scrollIntoView({behavior:"smooth",block:"start"});a.classList.add("hl");setTimeout(()=>a.classList.remove("hl"),1600)}},60)}
+const fa=$("foldAll");const faT=()=>{fa.textContent=FOLD?"▾ 전체 펼치기":"▴ 전체 접기"};faT();fa.onclick=()=>{FOLD=!FOLD;OPEN.clear();try{localStorage.setItem("fishfold",FOLD?"1":"0")}catch(e){}faT();draw()};
 $("tabMap").onclick=()=>setMap(true);$("tabList").onclick=()=>setMap(false);$("tabGb").onclick=()=>setView("gb");
 setTimeout(()=>{try{if(localStorage.getItem("fishview")==="map")setMap(true)}catch(e){}},300);
 $("myloc").onclick=()=>{if(!navigator.geolocation){toast("위치를 쓸 수 없어요");return}navigator.geolocation.getCurrentPosition(p=>{if(!MAP)return;const pos=new kakao.maps.LatLng(p.coords.latitude,p.coords.longitude);
@@ -853,7 +870,7 @@ function draw(){drawWx();if(!TYPE.includes(st.t))st.t="전체";
   $("list").innerHTML=out.length?out.map(r=>{
     const a=cls(r[4]),b=cls(r[5]),nav=r[8]&&r[8]!=="-"?r[8].split(" / ")[0]:"";
     const qq=encodeURIComponent((nav||r[1])+(nav&&nav.includes(r[0])?"":" "+r[0]));
-    return `<article class="c"><div class="top"><span class="dot" style="background:${col[b]}"></span><div class="nm">${esc(r[1])}</div><span class="rg">${esc(r[0])}</span><button type="button" class="star" data-k="${esc(key(r))}" aria-pressed="${fav.has(key(r))}" aria-label="즐겨찾기">★</button></div>
+    return `<article class="c${FOLD&&!OPEN.has(key(r))?" fold":""}" data-ak="${esc(key(r))}"><div class="top"><span class="dot" style="background:${col[b]}"></span><div class="nm">${esc(r[1])}</div><span class="mini"><em class="${a}">지금 ${esc(String(r[4]).split(/[ (]/)[0])}</em><em class="${b}">27~ ${esc(String(r[5]).split(/[ (]/)[0])}</em></span><span class="rg">${esc(r[0])}</span><button type="button" class="star" data-k="${esc(key(r))}" aria-pressed="${fav.has(key(r))}" aria-label="즐겨찾기">★</button><span class="chev" aria-hidden="true">▾</span></div>
 <div class="ad" data-ad="${esc(key(r))}">${esc(adOf(r))}</div>
 <div class="st"><button type="button" class="s ${a}" data-law="now" data-lk2="${esc(key(r))}">지금 <i>ⓘ</i><b>${esc(r[4])}</b></button><button type="button" class="s ${b}" data-law="fut" data-lk2="${esc(key(r))}">2027.4.22~ <i>ⓘ</i><b>${esc(r[5])}</b></button></div>
 <div class="cw" data-w="${esc(key(r))}">${PW[key(r)]?pwHtml(PW[key(r)].w):pwHtml(null)}</div>
@@ -862,6 +879,7 @@ ${nav?`<div class="btns"><a class="k" data-lk="${esc(key(r))}" href="${kUrl(r)}"
   watchCards();
 }
 $("list").onclick=e=>{
+  const tp=e.target.closest(".c > .top");if(tp&&!e.target.closest(".star")){const a=tp.parentElement,k=a.dataset.ak;if(k){const f=a.classList.toggle("fold");f?OPEN.delete(k):OPEN.add(k);if(!f){watchCards()}}return}
   const fk=e.target.closest("[data-fxk]");if(fk){const v=prompt("공공데이터포털 '바다낚시지수' 일반 인증키(Decoding)를 붙여넣어 주세요");if(v&&v.trim()){try{localStorage.setItem("khoaKey",v.trim())}catch(x){}FX=null;FXP=null;FXERR="";draw()}return}
   const s=e.target.closest(".star");
   if(s){const k=s.dataset.k;fav.has(k)?fav.delete(k):fav.add(k);try{localStorage.setItem("fishfav",JSON.stringify([...fav]))}catch(x){}s.setAttribute("aria-pressed",fav.has(k));if(st.r==="★ 즐겨찾기")draw();return}
