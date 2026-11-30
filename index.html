@@ -23,7 +23,13 @@
 --no:light-dark(#b42318,#ff7b70);--nobg:light-dark(#fde6e4,#3d1512)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+html{background:#0b3d66}
+body{margin:0;background:transparent;color:var(--ink);font:16px/1.5 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(light-dark(rgba(238,243,247,.30),rgba(6,14,24,.55)),light-dark(rgba(238,243,247,.30),rgba(6,14,24,.55))),url("bg.jpg") center/cover no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='120' viewBox='0 0 600 120'%3E%3Cpath d='M0 60 Q75 20 150 60 T300 60 T450 60 T600 60 V120 H0Z' fill='%23ffffff' fill-opacity='.07'/%3E%3Cpath d='M0 80 Q75 45 150 80 T300 80 T450 80 T600 80 V120 H0Z' fill='%23ffffff' fill-opacity='.06'/%3E%3C/svg%3E") 0 100%/600px 120px repeat-x,linear-gradient(180deg,#8fc9e8 0%,#3f97c9 30%,#1569a3 60%,#0b3d66 100%)}
+.legend{background:var(--card);border-radius:10px;padding:4px 10px;margin-left:max(4vw,14px)!important;margin-right:max(4vw,14px)!important}
+#cnt{display:inline-block;background:var(--card);border-radius:8px;padding:2px 8px}
+.tide{display:flex;align-items:center;gap:10px;margin:10px max(4vw,14px) 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px;font-size:12px;color:var(--mute)}
+.tide a{flex:none;text-decoration:none;font-size:14px;font-weight:700;color:#fff;background:var(--sea2);border-radius:10px;padding:9px 14px}
 header{background:linear-gradient(180deg,var(--sea),var(--sea2));color:#fff;padding:18px max(4vw,14px) 14px;position:sticky;top:0;z-index:5;box-shadow:0 4px 18px #0004}
 h1{margin:0 0 2px;font-size:22px;font-weight:900;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
 .sub{font-size:13px;opacity:.8;margin:0 0 12px}
@@ -131,7 +137,7 @@ footer{padding:0 max(4vw,14px) 40px;font-size:12px;color:var(--mute);max-width:9
   <div class="srch"><input id="q" type="search" placeholder="장소, 주소, 방파제, 갯바위…" autocomplete="off" aria-label="검색"><button id="clr" type="button">지우기</button></div>
   <div class="chips" id="regs" role="group" aria-label="지역"></div>
 </header>
-<section class="wx" aria-label="바다 날씨"><h2>실시간 파도·바람 <small id="wxt" style="font-weight:400;font-size:12px;color:var(--mute)"></small></h2><p>Open-Meteo 예보모델 값이에요(10분마다 갱신). 지역 버튼을 누르면 3시간 간격 예보표가 나와요. 출조 판단(좋음·주의·나쁨)은 참고용이며 기상청 특보가 우선이에요.</p><div class="wxr" id="wx"></div><div class="wxb wxl" id="wxl"></div></section>
+<div class="tide"><a href="https://www.badatime.com" target="_blank" rel="noopener">🌊 물때표 보기</a><span>항구 날씨는 각 카드에 · 예보모델 값이라 기상청 특보가 우선</span></div>
 <div class="bar" id="types" role="group" aria-label="구분"></div>
 <div class="bar" id="stats" role="group" aria-label="상태"></div>
 <div class="bar"><div class="count" id="cnt"></div></div>
@@ -286,10 +292,7 @@ function fcHtml(r){const w=WN[r];if(!w||w.err)return "";const ss=slots(w);if(!ss
 <tr><td>파고</td>${hs.map(s=>`<td>${s.wv==null?"–":f1(s.wv)}</td>`).join("")}</tr>
 <tr><td>비%</td>${hs.map(s=>`<td>${s.pp==null?"–":s.pp}</td>`).join("")}</tr></table></div>`}
   return `<div class="fc"><div class="fct">3일 예보 · 낮 시간 최대값 (m/s, m)</div>${daily}${hourly}</div>`}
-function drawWx(){const rs=st.r in WX?[st.r]:Object.keys(WX);
-  $("wx").innerHTML=rs.map(r=>`<div class="wxi"><b>${r}</b>${wxNow(r)}${fcHtml(r)}</div>`).join("");
-  const [a,b]=st.r in WX?WX[st.r]:[35.45,129.35];const z=st.r in WX?10:8;
-  $("wxl").innerHTML=`<a href="https://www.windy.com/-Waves-waves?waves,${a},${b},${z}" target="_blank" rel="noopener">파도지도</a><a class="w2" href="https://www.windy.com/-Wind-gusts-gust?wind,${a},${b},${z}" target="_blank" rel="noopener">바람지도</a><a class="w3" href="https://www.weather.go.kr/w/ocean/forecast/daily-forecast.do" target="_blank" rel="noopener">기상청 해상예보</a><a href="https://www.badatime.com" target="_blank" rel="noopener">물때</a>`}
+function drawWx(){}
 let WERR="";
 async function getJ(u){const r=await fetch(u);if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}
 async function loadWx(){const ks=Object.keys(WX);
@@ -311,8 +314,8 @@ async function loadSheet(){try{const all=[];
 
 async function loadFood(){try{const res=await fetch(`https://docs.google.com/spreadsheets/d/${SID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent("맛집")}&range=A2:G300`);if(!res.ok)return;
   const rows=csv(await res.text()).filter(x=>x[0]&&x[2]);if(rows.length>=5){FOOD=rows.map(x=>Array.from({length:7},(_,i)=>x[i]||""));draw()}}catch(e){}}
-draw();loadWx();setInterval(loadWx,600000);loadSheet();
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadWx()});
+draw();setInterval(()=>{if(!document.hidden)watchCards()},600000);loadSheet();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)watchCards()});
 
 }
 </script>
