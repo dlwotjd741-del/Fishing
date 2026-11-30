@@ -88,6 +88,13 @@ main{padding:6px max(4vw,14px) 40px;display:grid;grid-template-columns:repeat(au
 .kr span{color:var(--mute)}.kr a{color:var(--sea2)}
 .mb{margin-top:6px;font:inherit;font-size:14px;font-weight:700;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:9px;min-height:40px;cursor:pointer;width:100%}
 .fh{margin:6px 0 0;font-size:13px;color:var(--mute);font-weight:700}
+.fc{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px;font-size:12px}
+.fct{color:var(--mute);margin-bottom:4px}
+.fd2{display:grid;grid-template-columns:3em auto 1fr 1fr 1fr;gap:6px;align-items:center;padding:3px 0;white-space:nowrap}
+.fd2 .s{font-size:12px;font-weight:700}
+.ht{border-collapse:collapse;margin-top:8px;font-size:12px;white-space:nowrap}
+.ht th,.ht td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:center}
+.ht th:first-child,.ht td:first-child{position:sticky;left:0;background:var(--card);text-align:left;color:var(--mute)}
 .empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:40px 10px}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mute);padding:0 max(4vw,14px)}
 .legend span{display:inline-flex;align-items:center;gap:5px}
@@ -106,7 +113,7 @@ footer{padding:0 max(4vw,14px) 40px;font-size:12px;color:var(--mute);max-width:9
   <div class="srch"><input id="q" type="search" placeholder="장소, 주소, 방파제, 갯바위…" autocomplete="off" aria-label="검색"><button id="clr" type="button">지우기</button></div>
   <div class="chips" id="regs" role="group" aria-label="지역"></div>
 </header>
-<section class="wx" aria-label="바다 날씨"><h2>실시간 파도·바람 <small id="wxt" style="font-weight:400;font-size:12px;color:var(--mute)"></small></h2><p>Open-Meteo 예보모델의 현재값이에요(10분마다 갱신, 앱을 다시 열 때도 갱신). 관측값이 아니라 해역 모델값이라 실제와 다를 수 있어요.</p><div class="wxr" id="wx"></div><div class="wxb wxl" id="wxl"></div></section>
+<section class="wx" aria-label="바다 날씨"><h2>실시간 파도·바람 <small id="wxt" style="font-weight:400;font-size:12px;color:var(--mute)"></small></h2><p>Open-Meteo 예보모델 값이에요(10분마다 갱신). 지역 버튼을 누르면 3시간 간격 예보표가 나와요. 출조 판단(좋음·주의·나쁨)은 참고용이며 기상청 특보가 우선이에요.</p><div class="wxr" id="wx"></div><div class="wxb wxl" id="wxl"></div></section>
 <div class="bar" id="types" role="group" aria-label="구분"></div>
 <div class="bar" id="stats" role="group" aria-label="상태"></div>
 <div class="bar"><div class="count" id="cnt"></div></div>
@@ -219,16 +226,36 @@ function wxNow(r){const w=WN[r];if(!w)return `<div class="wsm">불러오는 중�
   if(w.err)return `<div class="wsm">날씨를 못 불러왔어요 (${esc(WERR||"알 수 없음")}, 주소: ${esc(location.protocol)}). 크롬·사파리로 직접 열었는지 확인해 주세요.</div>`;
   const a=w.a||{},m=w.m||{};
   return `<div class="wn"><div class="${a.wind_speed_10m>=9?"hi":""}">바람 ${dname(a.wind_direction_10m)}<b>${f1(a.wind_speed_10m)} m/s</b></div><div class="${a.wind_gusts_10m>=14?"hi":""}">돌풍<b>${f1(a.wind_gusts_10m)} m/s</b></div><div class="${m.wave_height>=2?"hi":""}">파고<b>${f1(m.wave_height)} m</b></div><div>파주기<b>${f1(m.wave_period)} 초</b></div><div>수온<b>${f1(m.sea_surface_temperature)}°</b></div><div>기온<b>${f1(a.temperature_2m)}°</b></div></div><div class="wsm">${esc(WX[r][2])} · ${esc((a.time||"").slice(11,16))} 기준 · 예보모델 값</div>`}
+
+const DAYN=["오늘","내일","모레"];
+function slots(w){const ah=w.ah,mh=w.mh;if(!ah||!ah.time)return [];const out=[];
+  ah.time.forEach((tm,i)=>{const h=+tm.slice(11,13);if(h%3)return;const mi=mh&&mh.time?mh.time.indexOf(tm):-1;
+    out.push({t:tm,h,d:tm.slice(0,10),ws:ah.wind_speed_10m[i],wd:ah.wind_direction_10m[i],wg:ah.wind_gusts_10m[i],pp:ah.precipitation_probability?ah.precipitation_probability[i]:null,wv:mi>=0?mh.wave_height[mi]:null})});return out}
+const grade=(ws,wg,wv)=>{if(ws>=10||wg>=15||(wv!=null&&wv>=2))return["나쁨","no"];if(ws>=7||wg>=11||(wv!=null&&wv>=1.2))return["주의","cau"];return["좋음","ok"]};
+function fcHtml(r){const w=WN[r];if(!w||w.err)return "";const ss=slots(w);if(!ss.length)return "";
+  const days=[...new Set(ss.map(s=>s.d))].slice(0,3);
+  const daily=days.map((d,i)=>{const day=ss.filter(s=>s.d===d&&s.h>=3&&s.h<=21);if(!day.length)return "";
+    const mx=k=>Math.max(...day.map(s=>s[k]).filter(v=>v!=null));const ws=mx("ws"),wg=mx("wg"),wvs=day.map(s=>s.wv).filter(v=>v!=null),wv=wvs.length?Math.max(...wvs):null;
+    const [g,c]=grade(ws,wg,wv);
+    return `<div class="fd2"><b>${DAYN[i]}</b><span class="s ${c}" style="padding:1px 6px;border-radius:6px">${g}</span><span>바람 최대 ${f1(ws)}</span><span>돌풍 ${f1(wg)}</span><span>파고 ${wv==null?"–":f1(wv)}m</span></div>`}).join("");
+  let hourly="";
+  if(st.r===r){const now=Date.now();const hs=ss.filter(s=>new Date(s.t+":00+09:00").getTime()>=now-3*3600e3).slice(0,16);
+    hourly=`<div class="scroll"><table class="ht"><tr><th>시간</th>${hs.map(s=>`<th>${s.d===days[0]?"":(s.d===days[1]?"내일 ":"모레 ")}${s.h}시</th>`).join("")}</tr>
+<tr><td>바람</td>${hs.map(s=>`<td>${dname(s.wd)}<br><b>${f1(s.ws)}</b></td>`).join("")}</tr>
+<tr><td>돌풍</td>${hs.map(s=>`<td>${f1(s.wg)}</td>`).join("")}</tr>
+<tr><td>파고</td>${hs.map(s=>`<td>${s.wv==null?"–":f1(s.wv)}</td>`).join("")}</tr>
+<tr><td>비%</td>${hs.map(s=>`<td>${s.pp==null?"–":s.pp}</td>`).join("")}</tr></table></div>`}
+  return `<div class="fc"><div class="fct">3일 예보 (03~21시 최대, m/s·m)</div>${daily}${hourly}</div>`}
 function drawWx(){const rs=st.r in WX?[st.r]:Object.keys(WX);
-  $("wx").innerHTML=rs.map(r=>`<div class="wxi"><b>${r}</b>${wxNow(r)}</div>`).join("");
+  $("wx").innerHTML=rs.map(r=>`<div class="wxi"><b>${r}</b>${wxNow(r)}${fcHtml(r)}</div>`).join("");
   const [a,b]=st.r in WX?WX[st.r]:[35.45,129.35];const z=st.r in WX?10:8;
   $("wxl").innerHTML=`<a href="https://www.windy.com/-Waves-waves?waves,${a},${b},${z}" target="_blank" rel="noopener">파도지도</a><a class="w2" href="https://www.windy.com/-Wind-gusts-gust?wind,${a},${b},${z}" target="_blank" rel="noopener">바람지도</a><a class="w3" href="https://www.weather.go.kr/w/ocean/forecast/daily-forecast.do" target="_blank" rel="noopener">기상청 해상예보</a><a href="https://www.badatime.com" target="_blank" rel="noopener">물때</a>`}
 let WERR="";
 async function getJ(u){const r=await fetch(u);if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}
 async function loadWx(){const ks=Object.keys(WX);
-  await Promise.all(ks.map(async k=>{const [la,lo]=WX[k];const o=WN[k]&&!WN[k].err?WN[k]:{a:{},m:{}};let ok=false;
-    try{const j=await getJ(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=temperature_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m&wind_speed_unit=ms&timezone=Asia%2FSeoul`);o.a=j.current||{};ok=true}catch(e){WERR=String(e&&e.message||e)}
-    try{const j=await getJ(`https://marine-api.open-meteo.com/v1/marine?latitude=${la}&longitude=${lo}&current=wave_height,wave_period,sea_surface_temperature&timezone=Asia%2FSeoul`);o.m=j.current||{};ok=true}catch(e){WERR=String(e&&e.message||e)}
+  await Promise.all(ks.map(async k=>{const [la,lo]=WX[k];const o=WN[k]&&!WN[k].err?WN[k]:{a:{},m:{},ah:null,mh:null};let ok=false;
+    try{const j=await getJ(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=temperature_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation_probability&forecast_days=3&wind_speed_unit=ms&timezone=Asia%2FSeoul`);o.a=j.current||{};o.ah=j.hourly||null;ok=true}catch(e){WERR=String(e&&e.message||e)}
+    try{const j=await getJ(`https://marine-api.open-meteo.com/v1/marine?latitude=${la}&longitude=${lo}&current=wave_height,wave_period,sea_surface_temperature&hourly=wave_height&forecast_days=3&timezone=Asia%2FSeoul`);o.m=j.current||{};o.mh=j.hourly||null;ok=true}catch(e){WERR=String(e&&e.message||e)}
     WN[k]=ok?o:(WN[k]&&!WN[k].err?WN[k]:{err:1})}));
   $("wxt").textContent=ks.some(k=>!WN[k].err)?"갱신 "+new Date().toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"}):"";
   drawWx()}
