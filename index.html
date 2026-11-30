@@ -194,6 +194,25 @@ footer{padding:0 max(4vw,14px) 40px;font-size:12px;color:var(--mute);max-width:9
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0d1b2a;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
+
+@media (min-width:900px){
+  :root{--W:min(1200px,calc(100vw - 64px))}
+  header{padding-left:calc((100vw - var(--W))/2);padding-right:calc((100vw - var(--W))/2)}
+  .tide,.news,#mapw{width:var(--W);box-sizing:border-box;margin-left:auto!important;margin-right:auto!important}
+  .legend{width:var(--W);box-sizing:border-box;margin-left:auto!important;margin-right:auto!important}
+  .bar{width:var(--W);box-sizing:border-box;margin:0 auto;padding-left:0;padding-right:0}
+  main{width:var(--W);max-width:none;box-sizing:border-box;margin:0 auto;padding-left:0;padding-right:0;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px}
+  footer{width:var(--W);max-width:none;box-sizing:border-box;margin:0 auto;padding-left:0;padding-right:0}
+  .tabbar{left:50%;right:auto;bottom:18px;transform:translateX(-50%);width:300px;border-radius:999px;border:1px solid var(--line);padding-bottom:0;box-shadow:0 8px 28px rgba(0,0,0,.22)}
+  .tabbar button{flex-direction:row;justify-content:center;gap:6px;font-size:18px;padding:10px 0}.tabbar button span{font-size:14px}
+  body{padding-bottom:96px}
+  body.mapmode #map{height:calc(100vh - 330px);min-height:460px}
+  main>article{transition:box-shadow .15s,transform .15s}main>article:hover{box-shadow:0 10px 28px rgba(0,0,0,.16);transform:translateY(-2px)}
+  .mc{width:64px}.mstrip{gap:8px}
+  h1{font-size:26px}
+  .legend{padding:6px 12px!important;border-radius:10px}.mapbar .count{padding:6px 12px;border-radius:10px}
+}
+@media (min-width:1500px){main{grid-template-columns:repeat(3,1fr)}}
 </style>
 <script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=56cd6a050aa6b8ae139f7609e3640b31&libraries=services&autoload=false"></script>
 </head>
