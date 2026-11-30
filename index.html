@@ -64,6 +64,12 @@ main{padding:6px max(4vw,14px) 40px;display:grid;grid-template-columns:repeat(au
 .ft .ar{margin-left:auto;transition:transform .2s}
 .ft[aria-expanded="true"] .ar{transform:rotate(180deg)}
 [hidden]{display:none!important}
+.cw{display:flex;flex-direction:column;gap:4px;background:var(--bg,#f3f6f9);border-radius:10px;padding:8px 10px;font-size:13px}
+.cw .pgr{display:flex;gap:6px;flex-wrap:wrap}
+.cw .pg{display:inline-block;padding:2px 8px;border-radius:7px;font-size:12px;font-weight:700}
+.cw .pv{display:flex;flex-wrap:wrap;gap:2px 12px;color:var(--mute)}
+.cw .pv span{white-space:nowrap}.cw .pv b{color:var(--ink)}
+
 .kr .kn{font-weight:700;font-size:15px;color:var(--ink);text-decoration:none}
 .kr .kn span{color:var(--sea2)}
 .kr .kn:active{opacity:.6}
@@ -73,8 +79,8 @@ main{padding:6px max(4vw,14px) 40px;display:grid;grid-template-columns:repeat(au
 .wx h2{margin:0 0 2px;font-size:16px;font-weight:700}
 .wx p{margin:0 0 10px;font-size:13px;color:var(--mute)}
 .wxr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px}
-.wxi{border:1px solid var(--line);border-radius:12px;padding:8px 10px}
-.wxi b{display:block;font-size:14px;margin-bottom:6px}
+.wxi{border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0;overflow:hidden}
+.wxi>b{display:block;font-size:14px;margin-bottom:6px}
 .wxb{display:flex;gap:6px;flex-wrap:wrap}
 .wxl{margin-top:10px}
 .wxb a{flex:1 1 0;text-align:center;text-decoration:none;font-size:13px;font-weight:700;border-radius:9px;padding:9px 4px;min-height:40px;color:#fff;background:var(--sea2);white-space:nowrap}
@@ -99,7 +105,10 @@ main{padding:6px max(4vw,14px) 40px;display:grid;grid-template-columns:repeat(au
 .fh{margin:6px 0 0;font-size:13px;color:var(--mute);font-weight:700}
 .fc{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px;font-size:12px}
 .fct{color:var(--mute);margin-bottom:4px}
-.fd2{display:grid;grid-template-columns:3em auto 1fr 1fr 1fr;gap:6px;align-items:center;padding:3px 0;white-space:nowrap}
+.fd2{display:grid;grid-template-columns:2.6em auto 1fr;gap:4px 8px;align-items:center;padding:4px 0}
+.fd2 .fv{display:flex;flex-wrap:wrap;gap:2px 10px;color:var(--mute)}
+.fd2 .fv span{white-space:nowrap}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
 .fd2 .s{font-size:12px;font-weight:700}
 .ht{border-collapse:collapse;margin-top:8px;font-size:12px;white-space:nowrap}
 .ht th,.ht td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:center}
@@ -179,16 +188,36 @@ function kFood(pos){return new Promise(res=>{const ps=new kakao.maps.services.Pl
   ps.categorySearch("FD6",cb,{location:new kakao.maps.LatLng(pos.y,pos.x),radius:3000,sort:kakao.maps.services.SortBy.DISTANCE})})}
 async function nearby(r,p){const k=key(r);const set=h=>{const x=p.querySelector(".kz");if(x)x.innerHTML=h;else p.insertAdjacentHTML("beforeend",`<div class="kz">${h}</div>`);const f=p.querySelector(".fh:last-of-type");};
   if(!(await kakaoReady())){set(`<h4 class="fh">카카오 지도 연결이 안 돼서 주변 음식점을 못 불러왔어요</h4>`);return}
-  try{let list=KC[k];if(!list){const pos=await kGeo(r);if(!pos){set(`<h4 class="fh">이 장소 위치를 찾지 못했어요</h4>`);return}list=await kFood(pos);KC[k]=list}
+  try{let list=KC[k];if(!list){const pos=await geo(r);if(!pos){set(`<h4 class="fh">이 장소 위치를 찾지 못했어요</h4>`);return}list=await kFood(pos);KC[k]=list}
     if(!list.length){set(`<h4 class="fh">반경 3km 안에 등록된 음식점이 없어요</h4>`);return}
     set(`<h4 class="fh">반경 3km 음식점 ${list.length}곳 · 가까운 순</h4><div class="kl">`+list.map((d,i)=>{const cat=String(d.category_name||"").split(">").pop().trim();const dist=+d.distance;
       const u=d.place_url?String(d.place_url).replace(/^http:/,"https:"):`https://map.kakao.com/link/map/${encodeURIComponent(d.place_name)},${d.y},${d.x}`;
       return `<div class="kr"${i>=10?" data-more hidden":""}><a class="kn" href="${esc(u)}" target="_blank" rel="noopener">${esc(d.place_name)} <span>›</span></a><span class="d">${dist>=1000?(dist/1000).toFixed(1)+"km":dist+"m"}</span><span>${esc(cat)} · ${esc(d.road_address_name||d.address_name||"")}</span><span>${d.phone?`<a href="tel:${esc(d.phone)}">${esc(d.phone)}</a>`:""}</span></div>`}).join("")+`</div>`+(list.length>10?`<button type="button" class="mb" data-m="1">전체 ${list.length}곳 보기</button>`:""))
   }catch(e){set(`<h4 class="fh">주변 음식점을 불러오다 오류가 났어요</h4>`)}}
 
+
+const GP={},PW={};
+const geo=r=>{const k=key(r);return GP[k]||(GP[k]=kakaoReady().then(ok=>ok?kGeo(r):null).catch(()=>null))};
+function dayMax(w,d){const ss=slots(w).filter(s=>s.d===d&&s.h>=3&&s.h<=21);if(!ss.length)return null;
+  const mx=k=>{const v=ss.map(s=>s[k]).filter(v=>v!=null);return v.length?Math.max(...v):null};return {ws:mx("ws"),wg:mx("wg"),wv:mx("wv")}}
+function pwHtml(w){if(!w)return `<span class="wsm">날씨 불러오는 중…</span>`;if(w.err)return `<span class="wsm">날씨를 못 불러왔어요</span>`;
+  const a=w.a||{},m=w.m||{};const ds=[...new Set(slots(w).map(s=>s.d))];
+  const g=i=>{const x=ds[i]&&dayMax(w,ds[i]);if(!x)return "";const [t,c]=grade(x.ws,x.wg,x.wv);return `<span class="s ${c} pg">${DAYN[i]} ${t}</span>`};
+  return `<div class="pgr">${g(0)}${g(1)}</div><div class="pv"><span>지금 ${dname(a.wind_direction_10m)} <b>${f1(a.wind_speed_10m)}</b>m/s</span><span>돌풍 <b>${f1(a.wind_gusts_10m)}</b></span><span>파고 <b>${f1(m.wave_height)}</b>m</span><span>수온 <b>${f1(m.sea_surface_temperature)}</b>°</span></div>`}
+const PF={};
+function ptFetch(la,lo){const ck=la.toFixed(2)+","+lo.toFixed(2);const c=PF[ck];if(c&&Date.now()-c.t<600000)return c.p;
+  const p=(async()=>{const o={a:{},m:{},ah:null,mh:null};let ok=false;
+    try{const j=await getJ(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=wind_speed_10m,wind_direction_10m,wind_gusts_10m&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation_probability&forecast_days=2&wind_speed_unit=ms&timezone=Asia%2FSeoul`);o.a=j.current||{};o.ah=j.hourly||null;ok=true}catch(e){}
+    try{const j=await getJ(`https://marine-api.open-meteo.com/v1/marine?latitude=${la}&longitude=${lo}&cell_selection=sea&current=wave_height,sea_surface_temperature&hourly=wave_height&forecast_days=2&timezone=Asia%2FSeoul`);o.m=j.current||{};o.mh=j.hourly||null;ok=true}catch(e){}
+    return ok?o:{err:1}})();
+  PF[ck]={t:Date.now(),p};return p}
+async function portWx(r,el){const k=key(r);const c=PW[k];if(c&&Date.now()-c.t<600000){el.innerHTML=pwHtml(c.w);return}
+  let pos=await geo(r);let la,lo;if(pos){la=+pos.y;lo=+pos.x}else{const z=WX[r[0]];if(!z){el.innerHTML="";return}la=z[0];lo=z[1]}
+  const w=await ptFetch(Math.round(la*50)/50,Math.round(lo*50)/50);if(!w.err)PW[k]={t:Date.now(),w};
+  document.querySelectorAll(".cw").forEach(x=>{if(x.dataset.w===k)x.innerHTML=pwHtml(w)})}
 let IO=null;
-function watchCards(){try{if(IO)IO.disconnect();IO=new IntersectionObserver(es=>{for(const en of es){if(!en.isIntersecting)continue;const p=en.target;IO.unobserve(p);const r=D.find(x=>key(x)===p.dataset.p);if(r)nearby(r,p)}},{rootMargin:"300px"});
-  document.querySelectorAll(".fp").forEach(p=>IO.observe(p))}catch(e){}}
+function watchCards(){try{if(IO)IO.disconnect();IO=new IntersectionObserver(es=>{for(const en of es){if(!en.isIntersecting)continue;const p=en.target;IO.unobserve(p);const r=D.find(x=>key(x)===p.dataset.w);if(r)portWx(r,p)}},{rootMargin:"200px"});
+  document.querySelectorAll(".cw").forEach(p=>IO.observe(p))}catch(e){}}
 function draw(){drawWx();if(!TYPE.includes(st.t))st.t="전체";
   const q=st.q.trim().toLowerCase();
   const out=D.filter(r=>{
@@ -206,8 +235,10 @@ function draw(){drawWx();if(!TYPE.includes(st.t))st.t="전체";
     return `<article class="c"><div class="top"><span class="dot" style="background:${col[b]}"></span><div class="nm">${esc(r[1])}</div><span class="rg">${esc(r[0])}</span><button type="button" class="star" data-k="${esc(key(r))}" aria-pressed="${fav.has(key(r))}" aria-label="즐겨찾기">★</button></div>
 <div class="ad">${esc(r[2])}</div>
 <div class="st"><div class="s ${a}">지금<b>${esc(r[4])}</b></div><div class="s ${b}">2027.4.22~<b>${esc(r[5])}</b></div></div>
+<div class="cw" data-w="${esc(key(r))}">${PW[key(r)]?pwHtml(PW[key(r)].w):pwHtml(null)}</div>
 <div class="meta">${esc(r[3])} · ${esc(r[6])}</div>${r[7]?`<div class="nt">${esc(r[7])}</div>`:""}
 ${nav?`<div class="btns"><a class="k" href="https://map.kakao.com/link/search/${qq}" target="_blank" rel="noopener">카카오맵</a><a class="n" href="https://map.naver.com/p/search/${qq}" target="_blank" rel="noopener">네이버지도</a><button type="button" data-c="${esc(r[2])}">주소 복사</button></div><button type="button" class="ft" data-f="${esc(key(r))}" aria-expanded="false">🍚 주변 식당 <small>가까운 순</small><span class="ar">▾</span></button><div class="fp" data-p="${esc(key(r))}" hidden><div class="kz"><h4 class="fh">반경 3km 음식점 · 불러오는 중…</h4></div></div>`:""}</article>`}).join(""):`<div class="empty">조건에 맞는 장소가 없어요. 검색어나 필터를 바꿔 보세요.</div>`;
+  watchCards();
 }
 $("list").onclick=e=>{
   const s=e.target.closest(".star");
@@ -246,15 +277,15 @@ function fcHtml(r){const w=WN[r];if(!w||w.err)return "";const ss=slots(w);if(!ss
   const daily=days.map((d,i)=>{const day=ss.filter(s=>s.d===d&&s.h>=3&&s.h<=21);if(!day.length)return "";
     const mx=k=>Math.max(...day.map(s=>s[k]).filter(v=>v!=null));const ws=mx("ws"),wg=mx("wg"),wvs=day.map(s=>s.wv).filter(v=>v!=null),wv=wvs.length?Math.max(...wvs):null;
     const [g,c]=grade(ws,wg,wv);
-    return `<div class="fd2"><b>${DAYN[i]}</b><span class="s ${c}" style="padding:1px 6px;border-radius:6px">${g}</span><span>바람 최대 ${f1(ws)}</span><span>돌풍 ${f1(wg)}</span><span>파고 ${wv==null?"–":f1(wv)}m</span></div>`}).join("");
+    return `<div class="fd2"><b>${DAYN[i]}</b><span class="s ${c}" style="padding:1px 6px;border-radius:6px">${g}</span><span class="fv"><span>바람 ${f1(ws)}</span><span>돌풍 ${f1(wg)}</span><span>파고 ${wv==null?"–":f1(wv)}m</span></span></div>`}).join("");
   let hourly="";
   if(st.r===r){const now=Date.now();const hs=ss.filter(s=>new Date(s.t+":00+09:00").getTime()>=now-3*3600e3).slice(0,16);
-    hourly=`<div class="scroll"><table class="ht"><tr><th>시간</th>${hs.map(s=>`<th>${s.d===days[0]?"":(s.d===days[1]?"내일 ":"모레 ")}${s.h}시</th>`).join("")}</tr>
+    hourly=`<div class="fct" style="margin-top:8px">시간별 예보 · 옆으로 밀어 보기 →</div><div class="scroll"><table class="ht"><tr><th>시간</th>${hs.map(s=>`<th>${s.d===days[0]?"":(s.d===days[1]?"내일 ":"모레 ")}${s.h}시</th>`).join("")}</tr>
 <tr><td>바람</td>${hs.map(s=>`<td>${dname(s.wd)}<br><b>${f1(s.ws)}</b></td>`).join("")}</tr>
 <tr><td>돌풍</td>${hs.map(s=>`<td>${f1(s.wg)}</td>`).join("")}</tr>
 <tr><td>파고</td>${hs.map(s=>`<td>${s.wv==null?"–":f1(s.wv)}</td>`).join("")}</tr>
 <tr><td>비%</td>${hs.map(s=>`<td>${s.pp==null?"–":s.pp}</td>`).join("")}</tr></table></div>`}
-  return `<div class="fc"><div class="fct">3일 예보 (03~21시 최대, m/s·m)</div>${daily}${hourly}</div>`}
+  return `<div class="fc"><div class="fct">3일 예보 · 낮 시간 최대값 (m/s, m)</div>${daily}${hourly}</div>`}
 function drawWx(){const rs=st.r in WX?[st.r]:Object.keys(WX);
   $("wx").innerHTML=rs.map(r=>`<div class="wxi"><b>${r}</b>${wxNow(r)}${fcHtml(r)}</div>`).join("");
   const [a,b]=st.r in WX?WX[st.r]:[35.45,129.35];const z=st.r in WX?10:8;
