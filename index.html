@@ -329,7 +329,10 @@ const nm=r=>{const n=r[8]&&r[8]!=="-"?r[8].split(" / ")[0]:r[1];return n};
 const shortQ=r=>{const ad=cleanAd(r[2]).split(" ").slice(0,2);const n=nm(r).split(" ").filter(w=>!ad.includes(w)&&w!==r[0]);return [...ad,...n].join(" ")};
 function kUrl(r,p){if(p)return `https://map.kakao.com/link/map/${encodeURIComponent(r[1])},${p.y},${p.x}`;return `https://map.kakao.com/link/search/${encodeURIComponent(shortQ(r))}`}
 function nUrl(r,p){const q=p&&p.ad?p.ad:shortQ(r);return `https://m.map.naver.com/search2/search.naver?query=${encodeURIComponent(q)}`}
-function fixLinks(r,p){const k=key(r);document.querySelectorAll("[data-lk]").forEach(a=>{if(a.dataset.lk===k)a.href=kUrl(r,p)});document.querySelectorAll("[data-ln]").forEach(a=>{if(a.dataset.ln===k)a.href=nUrl(r,p)})}
+const adOk=(r,ad)=>{if(!ad)return false;const T=String(r[2]).replace(/\(.*?\)/g,"").split(/\s+/).filter(Boolean);const s=T[1]||"";return !s||/[시군구]$/.test(s)?ad.includes(s.replace(/[시군]$/,"")):true};
+const adOf=r=>{const g=GC[key(r)];return g&&adOk(r,g.ad)&&g.ad.length>=String(r[2]).length-2?g.ad:r[2]};
+function fixLinks(r,p){const k=key(r);if(p&&adOk(r,p.ad)){const v=adOf(r);document.querySelectorAll("[data-ad]").forEach(e=>{if(e.dataset.ad===k)e.textContent=v});document.querySelectorAll("button[data-c]").forEach(b=>{if(b.closest("article")&&b.closest("article").querySelector(`[data-ad]`)&&b.closest("article").querySelector(`[data-ad]`).dataset.ad===k)b.dataset.c=v})}
+  document.querySelectorAll("[data-lk]").forEach(a=>{if(a.dataset.lk===k)a.href=kUrl(r,p)});document.querySelectorAll("[data-ln]").forEach(a=>{if(a.dataset.ln===k)a.href=nUrl(r,p)})}
 const GP={},PW={};
 const GC={};try{Object.assign(GC,JSON.parse(localStorage.getItem("geoc")||"{}"))}catch(e){}
 const geo=r=>{const k=key(r);if(GP[k])return GP[k];if(GC[k]){GP[k]=kakaoReady().then(()=>GC[k]);return GP[k]}
@@ -626,7 +629,7 @@ function draw(){drawWx();if(!TYPE.includes(st.t))st.t="전체";
     const a=cls(r[4]),b=cls(r[5]),nav=r[8]&&r[8]!=="-"?r[8].split(" / ")[0]:"";
     const qq=encodeURIComponent((nav||r[1])+(nav&&nav.includes(r[0])?"":" "+r[0]));
     return `<article class="c"><div class="top"><span class="dot" style="background:${col[b]}"></span><div class="nm">${esc(r[1])}</div><span class="rg">${esc(r[0])}</span><button type="button" class="star" data-k="${esc(key(r))}" aria-pressed="${fav.has(key(r))}" aria-label="즐겨찾기">★</button></div>
-<div class="ad">${esc(r[2])}</div>
+<div class="ad" data-ad="${esc(key(r))}">${esc(adOf(r))}</div>
 <div class="st"><button type="button" class="s ${a}" data-law="now" data-lk2="${esc(key(r))}">지금 <i>ⓘ</i><b>${esc(r[4])}</b></button><button type="button" class="s ${b}" data-law="fut" data-lk2="${esc(key(r))}">2027.4.22~ <i>ⓘ</i><b>${esc(r[5])}</b></button></div>
 <div class="cw" data-w="${esc(key(r))}">${PW[key(r)]?pwHtml(PW[key(r)].w):pwHtml(null)}</div>
 ${fishHtml(r)}${`<div class="dpi" data-d="${esc(key(r))}"></div><div class="fxi" data-x="${esc(key(r))}"></div>`+jhHtml(r)}<div class="meta">${esc(r[3])} · ${esc(r[6])}</div>${r[7]?`<div class="nt">${esc(r[7])}</div>`:""}
