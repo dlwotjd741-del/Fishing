@@ -206,6 +206,13 @@ footer{padding:0 max(4vw,14px) 40px;font-size:12px;color:var(--mute);max-width:9
   #tslot .mc.on{background:#fff;border-color:#fff}#tslot .mc.on b,#tslot .mc.on .md,#tslot .mc.on .mw,#tslot .mc.on .ml2{color:var(--sea2)}#tslot .mc.on i{background:#0b5ea833}#tslot .mc.on i::after{background:var(--sea2)}
   #tslot .mc.su .mw{color:#ffb4b4}#tslot .mc.sa .mw{color:#b9d6ff}#tslot .mc.on.su .mw{color:#e5484d}#tslot .mc.on.sa .mw{color:#2b7fff}
 }
+.tchip{display:none}
+@media (max-width:899px){
+  .tide.mhide{display:none}
+  .tchip{display:flex;flex:none;flex-direction:column;align-items:center;justify-content:center;gap:0;min-width:58px;padding:5px 8px;border-radius:14px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;line-height:1.15;cursor:pointer}
+  .tchip .ti{font-size:16px}.tchip b{font-size:14px}.tchip small{font-size:10px;opacity:.85}
+  .tsheet{margin:8px 0 0!important;border:0;padding:0;background:none}.tsheet .mstrip{flex-wrap:wrap;overflow:visible}.tsheet .mc{width:calc(20% - 5px)}
+}
 @media (min-width:900px){
   :root{--W:min(1200px,calc(100vw - 64px))}
   header{padding-left:calc((100vw - var(--W))/2);padding-right:calc((100vw - var(--W))/2)}
@@ -230,7 +237,7 @@ footer{padding:0 max(4vw,14px) 40px;font-size:12px;color:var(--mute);max-width:9
 <body>
 <header>
   <div class="htop"><div class="htl"><h1><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v6" stroke="#fff" stroke-width="2"/><circle cx="12" cy="10" r="3" fill="#ff6a13"/><path d="M6 14h12l-2 6H8z" fill="#ff6a13"/><path d="M2 22c3-2 5-2 8 0s5 2 8 0 3-1 4 0" stroke="#fff" stroke-width="1.6" fill="none"/></svg>동해·남해 바다낚시 지도</h1>
-  <p class="sub">동해·남해 14개 권역 · <span id="src">저장된 자료(2026-11-30)</span></p></div><div id="tslot"></div></div>
+  <p class="sub">동해·남해 14개 권역 · <span id="src">저장된 자료(2026-11-30)</span></p></div><div id="tslot"></div><button type="button" id="tchip" class="tchip" aria-label="물때표 보기"><span class="ti">🌊</span><b id="tchipv"></b><small>물때표</small></button></div>
   <div class="srch"><input id="q" type="search" placeholder="장소, 주소, 방파제, 갯바위…" autocomplete="off" aria-label="검색"><button id="clr" type="button">지우기</button></div>
   <div class="chips" id="regs" role="group" aria-label="지역"></div>
 </header>
@@ -460,8 +467,9 @@ $("myloc").onclick=()=>{if(!navigator.geolocation){toast("위치를 쓸 수 없�
 
 
 (()=>{const box=$("tidebox"),home=box.parentNode,next=box.nextSibling,mq=matchMedia("(min-width:900px)");
-  const place=()=>{if(mq.matches){$("tslot").appendChild(box)}else if(box.parentNode!==home){home.insertBefore(box,next)}
+  const place=()=>{if(mq.matches){$("tslot").appendChild(box)}else if(box.parentNode!==home){home.insertBefore(box,next)}box.classList.toggle("mhide",!mq.matches);
     const S=$("mstrip"),o=S&&S.querySelector(".on");if(o)S.scrollLeft=o.offsetLeft-S.offsetLeft-8};
+  $("tchip").onclick=()=>{openSheet(`<button class="x" data-x="1" aria-label="닫기">×</button><h3>🌊 물때표</h3><div class="tide tt tsheet">${box.innerHTML.replace(/id="[^"]*"/g,"")}</div>`);setTimeout(()=>{const S=document.querySelector(".tsheet .mstrip"),o=S&&S.querySelector(".on");if(o)S.scrollLeft=o.offsetLeft-S.offsetLeft-8},60)};
   place();mq.addEventListener?mq.addEventListener("change",place):mq.addListener(place)})();
 const STX={"가능":"지금 낚시 가능","조건부":"통제구역·공고 제외하고 가능","미정":"법상 금지 조항이 생겼지만 낚시까지 포함하는지 시행령·해석 대기","확인 필요":"어항 지정 여부 등 확인 필요","불가":"출입·낚시 불가"};
 function stTxt(v){const k=Object.keys(STX).find(k=>String(v).startsWith(k));return k?STX[k]:""}
@@ -669,7 +677,7 @@ function fcHtml(r){const w=WN[r];if(!w||w.err)return "";const ss=slots(w);if(!ss
   return `<div class="fc"><div class="fct">3일 예보 · 낮 시간 최대값 (m/s, m)</div>${daily}${hourly}</div>`}
 function drawWx(){const now=new Date(),ld=lunarDay(now),md=mulddae(ld);const el=$("mul");if(!el)return;
   el.textContent=`오늘 ${md}${["6물","7물","8물"].includes(md)?" · 사리 무렵(물살 셈)":["13물","14물","조금","1물"].includes(md)?" · 조금 무렵(물살 약함)":""}`;
-  $("mulsub").textContent=`음력 ${ld}일 · 8물때식 · 만조·간조 시각은 각 카드에`;
+  $("mulsub").textContent=`음력 ${ld}일 · 8물때식 · 만조·간조 시각은 각 카드에`;if($("tchipv"))$("tchipv").textContent=md;
   const S=$("mstrip");if(S&&!S.dataset.d){S.dataset.d=1;const W="일월화수목금토";let h="";
     for(let i=-1;i<14;i++){const d=new Date(now.getTime()+i*864e5),l=lunarDay(d),m=mulddae(l),p=MPCT[m]||50;
       h+=`<div class="mc${i===0?" on":""}${d.getDay()===0?" su":d.getDay()===6?" sa":""}"><span class="md">${i===0?"오늘":(d.getMonth()+1)+"/"+d.getDate()}</span><span class="mw">${W[d.getDay()]}</span><b>${m}</b><i style="--p:${p}%"></i><span class="ml2">음 ${l}</span></div>`}
