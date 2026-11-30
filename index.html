@@ -99,6 +99,8 @@ button.s i{font-style:normal;opacity:.6;font-size:12px}
 .jh a{color:var(--sea2);font-size:12px}.jh .sm{font-size:11px;color:var(--mute);margin:4px 0 0}
 .fish{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;font-size:12.5px}
 .fish .fl{font-weight:700;color:var(--ink);margin-right:2px}
+.fish button{font:inherit;font-size:12.5px;border:0;cursor:pointer}
+.lawbox .rig{width:100%;border-collapse:collapse;font-size:14px}.lawbox .rig th{text-align:left;white-space:nowrap;color:var(--mute);font-weight:600;padding:6px 10px 6px 0;vertical-align:top;width:4.5em}.lawbox .rig td{padding:6px 0;border-bottom:1px solid var(--line)}
 .fish .fo{background:var(--sea2);color:#fff;border-radius:999px;padding:2px 9px;font-weight:700}
 .fish .ff{background:var(--bg);color:var(--mute);border-radius:999px;padding:2px 9px}
 .fish .fx{width:100%;font-size:11px;color:var(--mute)}
@@ -333,7 +335,8 @@ function lawHtml(r,which){const fut=which==="fut";const v=fut?r[5]:r[4];
 <li>'확인 필요'는 어항으로 지정됐는지 확인 못 한 곳이에요. 지정돼 있으면 '미정'과 같아요</li></ul>
 <h4>과태료 절차</h4><ul><li>부과 전 10일 이상 의견진술 기회</li><li>위반 동기·정도에 따라 1/2 범위에서 경감 가능</li><li>부과 주체: 해수부장관, 시·도지사, 시장·군수·구청장</li></ul>
 <p class="sm">요지 정리이며 법률 자문이 아니에요. 원문은 국가법령정보센터에서 확인하세요.</p><a class="lk" href="https://www.law.go.kr/법령/어촌ㆍ어항법" target="_blank" rel="noopener">어촌·어항법 원문 보기 ›</a>`}
-function openLaw(r,w){const bg=document.createElement("div");bg.className="lawbg";bg.innerHTML=`<div class="lawbox" role="dialog" aria-modal="true"><div class="grab" aria-hidden="true"></div>${lawHtml(r,w)}</div>`;
+function openLaw(r,w){openSheet(lawHtml(r,w))}
+function openSheet(html){const bg=document.createElement("div");bg.className="lawbg";bg.innerHTML=`<div class="lawbox" role="dialog" aria-modal="true"><div class="grab" aria-hidden="true"></div>${html}</div>`;
   const box=bg.firstElementChild;const close=()=>{box.style.transition="transform .2s";box.style.transform="translateY(100%)";bg.style.transition="opacity .2s";bg.style.opacity="0";setTimeout(()=>bg.remove(),200)};
   bg.addEventListener("click",e=>{if(e.target===bg||e.target.closest("[data-x]"))close()});
   let y0=null,dy=0,drag=false;
@@ -358,7 +361,7 @@ function fishFor(r){if(String(r[4]).startsWith("불가")&&String(r[5]).startsWit
   const list=[...new Set([...note,...TYPEF[ty].filter(f=>z.includes(f))])].slice(0,7);return list}
 function fishHtml(r){const L=fishFor(r);if(!L.length)return "";const m=new Date().getMonth()+1;
   const on=L.filter(f=>FISH[f].includes(m)),off=L.filter(f=>!FISH[f].includes(m));
-  return `<div class="fish"><span class="fl">🐟 대상어종</span>${on.map(f=>`<span class="fo">${f}</span>`).join("")}${off.map(f=>`<span class="ff">${f}</span>`).join("")}${on.length?`<span class="fx">진한 색 = ${m}월 시즌 · 권역·지형 기준 일반 정보</span>`:`<span class="fx">권역·지형 기준 일반 정보</span>`}</div>`}
+  return `<div class="fish"><span class="fl">🐟 대상어종</span>${on.map(f=>`<button type="button" class="fo" data-fish="${f}">${f}</button>`).join("")}${off.map(f=>`<button type="button" class="ff" data-fish="${f}">${f}</button>`).join("")}${on.length?`<span class="fx">진한 색 = ${m}월 시즌 · 어종을 누르면 채비 안내 · 권역·지형 기준 일반 정보</span>`:`<span class="fx">권역·지형 기준 일반 정보</span>`}</div>`}
 
 let JH=[["통영·고성", "2026-11-26", "선상(덴마)", "통영 내만권 감성돔·학꽁치 조황. 11/22엔 4짜(40cm급) 감성돔과 학꽁치 쿨러 조과", "바낙 점주조황(유영호)", "https://banak.co.kr/board/board.jsp"], ["통영·고성", "2026-11-21", "선상", "경남 고성 감성돔 조황", "바낙 점주조황(주인호)", "https://banak.co.kr/board/board.jsp"], ["통영·고성", "2026-11월 말", "선상·갯바위", "통영 감성돔 55~56cm 대물 외 마릿수, 욕지권 감성돔·벵에돔·밤볼락", "인낚 점주·선장 조황", "https://www.innak.kr/"], ["통영·고성", "2026-11-26", "안내", "통영시 겨울 낚시 어종 안내: 감성돔·볼락·삼치·광어·도미. 연화도·좌사리 볼락·감성돔, 곤리도·추도 감성돔", "통영시 발표(한국사회복지저널 보도)", "https://www.ksw-news.com/news/articleView.html?idxno=3067808"], ["거제", "2026-11-09", "선상", "거제 먼바다 흘림 감성돔 마릿수, 매물도권 볼락 쿨러 조황", "인낚 점주·선장 조황", "https://www.innak.kr/"], ["창원·진해", "2026-11월 말", "선상", "진해 감성돔 흘림낚시 48cm 외 마릿수", "인낚 점주·선장 조황", "https://www.innak.kr/"], ["남해·사천·하동", "2026-11-10", "갯바위·선상", "남해 '점점 많아지는 4짜 감성돔', 사천 내만권 감성돔 호조", "인낚 점주·선장 조황", "https://www.innak.kr/"], ["남해·사천·하동", "2026-11-06", "선상", "삼천포 낮볼락 조황", "인낚 점주·선장 조황", "https://www.innak.kr/"], ["남해·사천·하동", "2026-11-22", "선상", "삼천포 돌문어·주꾸미 출조", "바낙 점주조황(덕성호)", "https://banak.co.kr/board/board.jsp"], ["여수·광양", "2026-11-01", "선상", "여수 백야항 주꾸미·갑오징어 좋은 조황, 11/7~14 갑오징어 물때 출조", "여수 스카이호 조황", "https://skyho.sunsang24.com/ship/board"], ["부산", "2026-11-06", "선상", "기장(일광) 우럭·열기 탐사 조황, 갈치 출조 모집", "인낚 점주·선장 조황", "https://www.innak.kr/"], ["부산", "2026-11-29", "주의", "부산 해안 너울로 높은 물결이 갯바위·방파제를 넘는 곳 있음, 순간풍속 15m/s 이상", "부산기상청(뉴시스 보도)", "https://m.news.nate.com/view/20261129n01862"], ["울산/경주/포항/영덕/울진", "2025-11-24", "작년 같은 시기", "(작년 참고) 감포권 감성돔은 방파제에서 해거름~야간 낱마리, 외항 학꽁치 10~30수, 원투로 노래미·쏨뱅이. 벵에돔은 부진", "인낚(감포 동경주낚시, 2025)", "https://innak.kr/bbs/board.php?bo_table=D02_2025&wr_id=11714"], ["삼척·동해/강릉·양양/속초·고성", "2026-11-30", "주의", "동해중부·동해남부 북쪽 먼바다 풍랑주의보, 동해안 건조·강풍. 최근 연안 조황 기사는 못 찾음", "재경일보(기상청 특보)", "https://news.jkn.co.kr/post/1132279"]];
 function jhFor(r){const L=JH.filter(j=>String(j[0]).split("/").map(s=>s.trim()).includes(r[0]));return L.sort((a,b)=>String(b[1]).localeCompare(String(a[1])))}
@@ -368,6 +371,34 @@ function jhHtml(r){if(String(r[4]).startsWith("불가")&&String(r[5]).startsWith
   return `<details class="jh"><summary>📋 ${esc(r[0])} 최근 조황 <small>${L.length}건 · ${esc(jd(L[0][1]))}</small></summary><ul>${L.map(row).join("")}</ul><p class="sm">점주·선장·기사 조황 요약(권역 단위). 선상 조황은 방파제·갯바위와 다를 수 있어요.</p></details>`}
 async function loadJH(){try{const res=await fetch(`https://docs.google.com/spreadsheets/d/${SID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent("조황")}&range=A2:F300`);if(!res.ok)return;
   const rows=csv(await res.text()).filter(x=>x[0]&&x[3]);if(rows.length){JH=rows;draw()}}catch(e){}}
+
+const RIG={
+"감성돔":{m:"구멍찌 반유동 찌낚시 / 원투",l:[["찌","구멍찌 0.8~1.5호 + 같은 호수 수중찌"],["원줄","나일론 2.5~3호"],["목줄","1.5~2호 (밑걸림·대물 많으면 2.5호)"],["바늘","감성돔 2~4호 (원투는 4~5호)"],["봉돌","찌낚시는 좁쌀봉돌 B~2B 조절, 원투는 15~25호"],["미끼","크릴, 참갯지렁이, 겨울엔 혼무시 / 밑밥 크릴+집어제"]],t:"해거름·새벽 입질이 좋고, 수중여·몰밭 주변 바닥 근처를 노려요. 물때는 조류가 적당히 흐르는 때가 좋아요."},
+"벵에돔":{m:"구멍찌 전유동·반유동 찌낚시",l:[["찌","0~B 구멍찌 (예민한 저부력)"],["원줄","2~2.5호 (긴꼬리는 3호)"],["목줄","1.5~1.75호 (긴꼬리 2~3호)"],["바늘","벵에돔 4~6호"],["봉돌","좁쌀봉돌 G5~G2로 미세 조절"],["미끼","크릴 / 밑밥 크릴+빵가루 집어제"]],t:"밑밥을 꾸준히 뿌려 띄운 뒤 상층~중층을 노려요. 수온이 내려가면 깊어져요."},
+"볼락":{m:"볼락 루어(지그헤드) / 민장대 카드채비",l:[["루어","지그헤드 0.8~2g + 웜 1.5~2인치"],["라인","PE 0.3~0.4호 + 쇼크리더 3~4lb(0.8~1호) / 나일론이면 2~3lb"],["낚싯대","볼락대 7~8ft 울트라라이트"],["바늘","민장대 카드채비 볼락 6~8호"],["봉돌","민장대 0.5~2호"],["미끼","청갯지렁이, 크릴"]],t:"밤낚시가 기본이에요. 방파제 불빛 아래, 테트라포드·석축 그늘을 천천히 감아 들여요."},
+"우럭":{m:"구멍치기 / 원투 / 루어(락피싱)",l:[["봉돌","구멍치기 3~10호, 원투 15~20호"],["원줄","3~4호"],["목줄","3호"],["바늘","우럭 12~15호 (세이고 12호)"],["루어","지그헤드 5~10g + 3인치 웜, 프리리그 7~14g"],["미끼","청갯지렁이, 미꾸라지, 오징어살"]],t:"테트라포드·석축 틈과 바닥 암초를 노려요. 밑걸림이 많아 여분 채비를 넉넉히 챙기세요."},
+"학꽁치":{m:"학꽁치 전용 찌채비",l:[["찌","학꽁치 막대찌·원투찌 (저부력)"],["원줄","2~3호"],["목줄","0.8~1호"],["바늘","학꽁치 1~2호"],["봉돌","목줄에 좁쌀봉돌 G5 정도 또는 무봉돌"],["미끼","크릴 잘게 / 밑밥 빵가루+크릴"]],t:"수면 가까이 떼로 다녀요. 밑밥을 조금씩 계속 뿌려 붙여 두고 얕게 노려요."},
+"고등어":{m:"카드채비(사비키) / 찌채비",l:[["채비","고등어 카드채비 6~8호"],["원줄","3호 이상"],["봉돌","카드채비 아래 8~15호 (또는 메탈지그 15~30g)"],["바늘","카드채비 6~8호"],["미끼","크릴 (밑밥 크릴로 집어)"]],t:"아침·해질녘에 떼로 들어와요. 무리가 들어오면 짧은 시간에 마릿수가 나와요."},
+"전갱이":{m:"카드채비 / 아징(루어)",l:[["채비","카드채비 5~7호 + 밑밥망(카고)"],["봉돌","5~10호"],["루어","전갱이 지그헤드 0.6~2g + 1.5~2인치 웜"],["라인","루어 PE 0.2~0.3호 + 리더 0.8~1호"],["미끼","크릴"]],t:"밤 방파제 불빛 주변이 좋아요. 입이 약해서 천천히 끌어내요."},
+"무늬오징어":{m:"에깅",l:[["에기","가을 2.5~3.0호, 봄 3.5호"],["라인","PE 0.6~0.8호 + 쇼크리더 2~2.5호"],["낚싯대","에깅대 8~8.6ft"],["봉돌","필요 없음 (조류 세면 싱커 추가 에기)"],["색","낮 내추럴·오렌지, 밤·흐린 날 핑크·적색"]],t:"던진 뒤 바닥 근처까지 가라앉혀 2~3번 저킹 후 폴링에서 입질을 받아요. 몰밭·암초 주변이 좋아요."},
+"갑오징어":{m:"에깅 / 스테(봉돌) 채비",l:[["에기","2.5~3.0호"],["라인","PE 0.8~1호 + 리더 2~3호"],["봉돌","스테·가지채비면 10~20호"],["채비","가지채비(에기 위·봉돌 아래)로 바닥을 끌듯이"]],t:"바닥 근처에 붙어 있어요. 바닥을 천천히 끌다가 살짝 들어 올리며 무게감을 느껴요."},
+"갈치":{m:"전자찌 찌낚시 / 갈치 루어",l:[["찌","갈치 전자찌 2~3호"],["원줄","3~4호"],["목줄","4~6호 (이빨 대비, 와이어 쓰기도)"],["바늘","갈치 1/0~2/0호"],["루어","지그헤드 1/4~3/8oz(7~10g) + 갈치 웜"],["미끼","꽁치살, 학꽁치, 냉동 전갱이"]],t:"해 지고 나서 밤에 낚여요. 수심을 바꿔가며 입질 층을 찾아요."},
+"삼치":{m:"쇼어 루어 (메탈지그·스푼)",l:[["루어","메탈지그·스푼 20~40g, 미노우 9~12cm"],["라인","PE 1~1.5호"],["리더","5~6호 (이빨이 날카로워 굵게)"],["낚싯대","9~10ft 미디엄"]],t:"아침 피딩 때 표층을 빠르게 감아요. 새떼·물보라가 보이면 그쪽으로 던져요."},
+"방어·부시리":{m:"쇼어지깅·캐스팅",l:[["루어","메탈지그 40~60g, 펜슬·포퍼"],["라인","PE 2~3호"],["리더","8~10호"],["낚싯대","쇼어지깅대 9.6~10ft"],["릴","4000~6000번"]],t:"힘이 세서 드랙을 미리 맞춰요. 발판 좋은 갯바위·방파제 끝에서 해요."},
+"가자미":{m:"원투 (편대·가지채비)",l:[["봉돌","15~25호"],["원줄","4~5호 (원투용 PE 1.5~2호도)"],["채비","가자미 2~3단 가지채비 또는 편대"],["바늘","가자미 10~12호"],["미끼","청갯지렁이, 혼무시"]],t:"모래·뻘 바닥이에요. 던져 두고 가끔 채비를 살짝 끌어 미끼를 움직여 줘요."},
+"도다리":{m:"원투 (가지채비)",l:[["봉돌","15~25호"],["원줄","4~5호"],["바늘","세이고 9~11호"],["미끼","청갯지렁이"]],t:"봄 시즌. 모래와 자갈이 섞인 바닥이 좋아요."},
+"보리멸":{m:"원투 (보리멸 채비)",l:[["봉돌","15~25호"],["원줄","PE 1~1.5호 또는 나일론 3호"],["바늘","보리멸 6~8호 (2~3단)"],["미끼","청갯지렁이 작게"]],t:"여름 해수욕장 모래밭. 천천히 끌어주면 입질이 잦아요."},
+"노래미":{m:"원투 / 구멍치기",l:[["봉돌","구멍치기 3~5호, 원투 10~15호"],["원줄","3호"],["바늘","세이고 10~12호"],["미끼","청갯지렁이"]],t:"테트라포드·암초 틈 바닥. 겨울~봄에 잘 낚여요."},
+"농어":{m:"루어 (미노우·바이브) / 찌낚시",l:[["루어","미노우 9~12cm, 바이브 20~28g"],["라인","PE 1~1.5호 + 리더 4~5호"],["찌낚시","원줄 3호, 목줄 2.5~3호, 감성돔 5호, 미끼 크릴·청갯지렁이"]],t:"파도가 적당히 있는 날 포말 지대와 하구가 좋아요. 해질녘·새벽이 피크예요."},
+"주꾸미":{m:"쭈꾸미 에기 + 봉돌",l:[["에기","쭈꾸미 에기 2~2.5호 (1~2개)"],["봉돌","연안 5~10호, 선상 10~15호"],["라인","PE 0.6~0.8호 + 리더 2~3호"]],t:"바닥에 닿게 두고 살짝 들었다 놓으며 무게감이 생기면 챔질해요."},
+"전어":{m:"카드채비",l:[["채비","전어 카드채비 5~6호"],["봉돌","5~10호"],["미끼","크릴 밑밥(카고) 집어"]],t:"하구·내만에 떼로 들어와요. 가을이 제철이에요."},
+"도루묵":{m:"카드채비",l:[["채비","카드채비 6~8호"],["봉돌","10~20호"],["주의","훌치기(갈고리) 낚시는 지역에 따라 금지·단속돼요"]],t:"초겨울 강원 방파제에 산란하러 붙어요. 현장 금지 표지를 꼭 확인하세요."},
+"임연수어":{m:"찌낚시 / 카드채비",l:[["찌","막대찌·구멍찌 2~3호"],["원줄","3호"],["목줄","2호"],["바늘","감성돔 3~5호 또는 세이고 12호"],["미끼","크릴, 새우"]],t:"강원 북부 방파제에서 겨울~봄에 낚여요. 들물 때 입질이 좋다는 현지 이야기가 많아요."},
+"숭어":{m:"찌낚시",l:[["찌","막대찌 1~2호"],["원줄","3호"],["목줄","1.5~2호"],["바늘","감성돔 3호"],["미끼","떡밥, 식빵, 크릴"]],t:"하구·항내 표층에 떼로 다녀요. 훌치기는 지역에 따라 금지예요."}};
+function rigHtml(f){const R=RIG[f];if(!R)return `<button class="x" data-x="1">×</button><h3>${esc(f)}</h3><p>채비 정보가 아직 없어요.</p>`;const m=new Date().getMonth()+1;const on=FISH[f]&&FISH[f].includes(m);
+  return `<button class="x" data-x="1" aria-label="닫기">×</button><h3>🐟 ${esc(f)} 채비</h3><p class="sm">${on?`지금(${m}월) 시즌이에요 · `:""}시즌: ${(FISH[f]||[]).join("·")}월</p>
+<div class="me"><b>추천 낚시 방법</b><br>${R.m}</div><h4>채비·호수</h4><table class="rig">${R.l.map(([a,b])=>`<tr><th>${a}</th><td>${b}</td></tr>`).join("")}</table>
+<h4>요령</h4><p>${R.t}</p><p class="sm">일반적인 연안(방파제·갯바위) 기준이에요. 현장 상황과 낚시방 추천이 더 정확해요. 금어기·금지체장(수산자원관리법)을 꼭 지키세요.</p>`}
 let IO=null;
 function watchCards(){try{if(IO)IO.disconnect();IO=new IntersectionObserver(es=>{for(const en of es){if(!en.isIntersecting)continue;const p=en.target;IO.unobserve(p);const r=D.find(x=>key(x)===p.dataset.w);if(r)portWx(r,p)}},{rootMargin:"200px"});
   document.querySelectorAll(".cw").forEach(p=>IO.observe(p))}catch(e){}}
@@ -396,6 +427,7 @@ ${nav?`<div class="btns"><a class="k" data-lk="${esc(key(r))}" href="${kUrl(r)}"
 $("list").onclick=e=>{
   const s=e.target.closest(".star");
   if(s){const k=s.dataset.k;fav.has(k)?fav.delete(k):fav.add(k);try{localStorage.setItem("fishfav",JSON.stringify([...fav]))}catch(x){}s.setAttribute("aria-pressed",fav.has(k));if(st.r==="★ 즐겨찾기")draw();return}
+  const fsh=e.target.closest("[data-fish]");if(fsh){openSheet(rigHtml(fsh.dataset.fish));return}
   const lw=e.target.closest("[data-law]");if(lw){const r=D.find(x=>key(x)===lw.dataset.lk2);if(r)openLaw(r,lw.dataset.law);return}
   const mb=e.target.closest("[data-m]");
   if(mb){const box=mb.parentElement;box.querySelectorAll("[data-more]").forEach(x=>x.hidden=false);mb.remove();return}
