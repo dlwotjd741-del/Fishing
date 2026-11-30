@@ -88,7 +88,7 @@ button.s i{font-style:normal;opacity:.6;font-size:12px}
 .btns .m{background:#ff6a13;color:#fff;border-color:#ff6a13}
 .btns .m[aria-expanded=true]{background:#c44f0a}
 .ft{display:flex;align-items:center;gap:6px;width:100%;margin-top:6px;font:inherit;font-size:14px;font-weight:700;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:42px;cursor:pointer;text-align:left}
-.fts{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:6px}
+.fts{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:6px}
 .fts .ft{justify-content:center;margin:0;padding:9px 1px;font-size:12px;white-space:nowrap}
 .fts .ft[aria-expanded="true"]{background:var(--sea2);color:#fff;border-color:var(--sea2)}
 .ft small{color:var(--mute);font-weight:400}
@@ -486,7 +486,7 @@ function kGeo(r){return new Promise(res=>{const ps=new kakao.maps.services.Place
   const reg=r[0].includes("·")?(String(r[2]).split(" ")[1]||"").replace(/[시군]$/,""):r[0];const q=nav.includes(reg)?nav:nav+" "+reg;
   ps.keywordSearch(q,(d,s)=>{if(s===kakao.maps.services.Status.OK&&d.length)return res({x:d[0].x,y:d[0].y,ad:d[0].road_address_name||d[0].address_name||""});
     const g=new kakao.maps.services.Geocoder();g.addressSearch(String(r[2]).replace(/\(.*?\)|일대|일원/g,"").trim(),(a,s2)=>{if(s2===kakao.maps.services.Status.OK&&a.length)res({x:a[0].x,y:a[0].y,ad:(a[0].road_address&&a[0].road_address.address_name)||a[0].address_name||""});else res(null)})})})}
-const CATS={fd:{c:"FD6",n:"음식점",i:"🍚",t:"식당"},cf:{c:"CE7",n:"카페",i:"☕",t:"카페"},fs:{q:["낚시점","낚시방","낚시용품"],n:"낚시방",i:"🎣",t:"낚시방"},cs:{c:"CS2",n:"편의점",i:"🏪",t:"편의점"},mt:{q:["마트","하나로마트","식자재마트"],f:/마트|슈퍼|하나로|식자재/,x:/낚시|미용|철물|가구|전자|휴대폰|약국/,n:"마트",i:"🛒",t:"마트"}};
+const CATS={fd:{c:"FD6",n:"음식점",i:"🍚",t:"식당"},cf:{c:"CE7",n:"카페",i:"☕",t:"카페"},fs:{q:["낚시점","낚시방","낚시용품"],n:"낚시방",i:"🎣",t:"낚시방"},cs:{c:"CS2",n:"편의점",i:"🏪",t:"편의점"},mt:{q:["마트","하나로마트","식자재마트"],f:/마트|슈퍼|하나로|식자재/,x:/낚시|미용|철물|가구|전자|휴대폰|약국/,n:"마트",i:"🛒",t:"마트"},cp:{q:["캠핑장","오토캠핑장","야영장","글램핑"],f:/캠핑|야영|글램핑|카라반|차박/,x:/용품|마트|캠핑카 ?렌트|렌터카|매장|아울렛/,n:"캠핑장",i:"⛺",t:"캠핑"}};
 function kFood(pos,ct="fd"){const C=CATS[ct];return new Promise(res=>{const ps=new kakao.maps.services.Places();const all=[];
   const cb=(d,s,pg)=>{if(s===kakao.maps.services.Status.OK)all.push(...d);if(s===kakao.maps.services.Status.OK&&pg&&pg.hasNextPage&&all.length<45)pg.nextPage();else res(all.sort((a,b)=>+a.distance-+b.distance))};
   const o={location:new kakao.maps.LatLng(pos.y,pos.x),radius:C.q?10000:3000,sort:kakao.maps.services.SortBy.DISTANCE};
