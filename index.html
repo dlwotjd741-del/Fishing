@@ -29,7 +29,12 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .legend{background:var(--card);border-radius:10px;padding:4px 10px;margin-left:max(4vw,14px)!important;margin-right:max(4vw,14px)!important}
 #cnt{display:inline-block;background:var(--card);border-radius:8px;padding:2px 8px}
 .tide{display:flex;align-items:center;gap:10px;margin:10px max(4vw,14px) 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px;font-size:12px;color:var(--mute)}
-.tide a{flex:none;text-decoration:none;font-size:14px;font-weight:700;color:#fff;background:var(--sea2);border-radius:10px;padding:9px 14px}
+.tide .tdm{display:flex;flex-direction:column;flex:1;min-width:0}
+.tide .tdm b{font-size:15px;color:var(--ink)}
+.tide .tdm span{font-size:12px}
+.cw .pgw{display:inline-flex;align-items:center;gap:4px;margin-right:6px}
+.cw .rn{font-size:12px;color:var(--mute);white-space:nowrap}.cw .rn.hi{color:var(--sea2);font-weight:700}
+.tide a{flex:none;order:2;text-decoration:none;font-size:14px;font-weight:700;color:#fff;background:var(--sea2);border-radius:10px;padding:9px 14px}
 header{background:linear-gradient(180deg,var(--sea),var(--sea2));color:#fff;padding:18px max(4vw,14px) 14px;position:sticky;top:0;z-index:5;box-shadow:0 4px 18px #0004}
 h1{margin:0 0 2px;font-size:22px;font-weight:900;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
 .sub{font-size:13px;opacity:.8;margin:0 0 12px}
@@ -137,7 +142,7 @@ footer{padding:0 max(4vw,14px) 40px;font-size:12px;color:var(--mute);max-width:9
   <div class="srch"><input id="q" type="search" placeholder="장소, 주소, 방파제, 갯바위…" autocomplete="off" aria-label="검색"><button id="clr" type="button">지우기</button></div>
   <div class="chips" id="regs" role="group" aria-label="지역"></div>
 </header>
-<div class="tide"><a href="https://www.badatime.com" target="_blank" rel="noopener">🌊 물때표 보기</a><span>항구 날씨는 각 카드에 · 예보모델 값이라 기상청 특보가 우선</span></div>
+<div class="tide"><div class="tdm"><b id="mul"></b><span id="mulsub"></span></div><a href="https://www.badatime.com" target="_blank" rel="noopener">물때표</a></div>
 <div class="bar" id="types" role="group" aria-label="구분"></div>
 <div class="bar" id="stats" role="group" aria-label="상태"></div>
 <div class="bar"><div class="count" id="cnt"></div></div>
@@ -206,15 +211,38 @@ const GP={},PW={};
 const geo=r=>{const k=key(r);return GP[k]||(GP[k]=kakaoReady().then(ok=>ok?kGeo(r):null).catch(()=>null))};
 function dayMax(w,d){const ss=slots(w).filter(s=>s.d===d&&s.h>=3&&s.h<=21);if(!ss.length)return null;
   const mx=k=>{const v=ss.map(s=>s[k]).filter(v=>v!=null);return v.length?Math.max(...v):null};return {ws:mx("ws"),wg:mx("wg"),wv:mx("wv")}}
+function nmJD(k){const T=k/1236.85,r=Math.PI/180;
+  let J=2451550.09766+29.530588861*k+0.00015437*T*T;
+  const M=(2.5534+29.10535670*k)*r,Mp=(201.5643+385.81693528*k+0.0107582*T*T)*r,F=(160.7108+390.67050284*k-0.0016118*T*T)*r,O=(124.7746-1.56375588*k)*r,E=1-0.002516*T,S=Math.sin;
+  J+=-0.40720*S(Mp)+0.17241*E*S(M)+0.01608*S(2*Mp)+0.01039*S(2*F)+0.00739*E*S(Mp-M)-0.00514*E*S(Mp+M)+0.00208*E*E*S(2*M)-0.00111*S(Mp-2*F)-0.00057*S(Mp+2*F)+0.00056*E*S(2*Mp+M)-0.00042*S(3*Mp)+0.00042*E*S(M+2*F)+0.00038*E*S(M-2*F)-0.00024*E*S(2*Mp-M)-0.00017*S(O);
+  return J-69/86400}
+const kstDay=jd=>Math.floor(jd-2440587.5+9/24); // days since 1970-01-01 KST
+function lunarDay(date){const d=kstDay(date.getTime()/864e5+2440587.5);let k=Math.floor((d+2440587.5-9/24-2451550.09766)/29.530588861);
+  while(kstDay(nmJD(k))>d)k--;while(kstDay(nmJD(k+1))<=d)k++;return d-kstDay(nmJD(k))+1}
+function mulddae(ld){const x=(ld-1)%15;return x<7?(x+8)+"물":x===7?"조금":(x-7)+"물"}
+
+const hm=x=>{const h=Math.floor(x),m=Math.round((x-h)*60);const H=(h+(m===60?1:0)+24)%24;return String(H).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
+function tides(w,d){const mh=w.mh;if(!mh||!mh.time||!mh.sea_level_height_msl)return null;const v=mh.sea_level_height_msl,tm=mh.time,hi=[],lo=[];
+  for(let i=1;i<v.length-1;i++){if(tm[i].slice(0,10)!==d||v[i]==null||v[i-1]==null||v[i+1]==null)continue;
+    const a=v[i-1],b=v[i],c=v[i+1];const isH=b>a&&b>=c,isL=b<a&&b<=c;if(!isH&&!isL)continue;
+    const den=a-2*b+c;const dt=den?0.5*(a-c)/den:0;const x=+tm[i].slice(11,13)+Math.max(-.5,Math.min(.5,dt));(isH?hi:lo).push(hm(x))}
+  return hi.length||lo.length?{hi,lo}:null}
+function dayRain(w,d){const ah=w.ah;if(!ah||!ah.time)return null;let p=null,mm=0;
+  ah.time.forEach((tm,i)=>{if(tm.slice(0,10)!==d)return;const q=ah.precipitation_probability?ah.precipitation_probability[i]:null;if(q!=null)p=Math.max(p??0,q);const r=ah.precipitation?ah.precipitation[i]:null;if(r)mm+=r});
+  return p==null?null:{p,mm}}
 function pwHtml(w){if(!w)return `<span class="wsm">날씨 불러오는 중…</span>`;if(w.err)return `<span class="wsm">날씨를 못 불러왔어요</span>`;
   const a=w.a||{},m=w.m||{};const ds=[...new Set(slots(w).map(s=>s.d))];
-  const g=i=>{const x=ds[i]&&dayMax(w,ds[i]);if(!x)return "";const [t,c]=grade(x.ws,x.wg,x.wv);return `<span class="s ${c} pg">${DAYN[i]} ${t}</span>`};
-  return `<div class="pgr">${g(0)}${g(1)}</div><div class="pv"><span>지금 ${dname(a.wind_direction_10m)} <b>${f1(a.wind_speed_10m)}</b>m/s</span><span>돌풍 <b>${f1(a.wind_gusts_10m)}</b></span><span>파고 <b>${f1(m.wave_height)}</b>m</span><span>수온 <b>${f1(m.sea_surface_temperature)}</b>°</span></div>`}
+  const g=i=>{const x=ds[i]&&dayMax(w,ds[i]);if(!x)return "";const [t,c]=grade(x.ws,x.wg,x.wv);const rn=dayRain(w,ds[i]);
+    const rt=rn?` <span class="rn${rn.p>=60?" hi":""}">☔${rn.p}%${rn.mm>=0.5?" "+f1(rn.mm)+"mm":""}</span>`:"";
+    return `<span class="pgw"><span class="s ${c} pg">${DAYN[i]} ${t}</span>${rt}</span>`};
+  const td=ds[0]&&tides(w,ds[0]);
+  const tl=td?`<div class="pv"><span>만조 <b>${td.hi.join(" · ")||"–"}</b></span><span>간조 <b>${td.lo.join(" · ")||"–"}</b></span></div>`:"";
+  return `<div class="pgr">${g(0)}${g(1)}</div><div class="pv"><span>지금 ${dname(a.wind_direction_10m)} <b>${f1(a.wind_speed_10m)}</b>m/s</span><span>돌풍 <b>${f1(a.wind_gusts_10m)}</b></span><span>파고 <b>${f1(m.wave_height)}</b>m</span><span>수온 <b>${f1(m.sea_surface_temperature)}</b>°</span></div>${tl}`}
 const PF={};
 function ptFetch(la,lo){const ck=la.toFixed(2)+","+lo.toFixed(2);const c=PF[ck];if(c&&Date.now()-c.t<600000)return c.p;
   const p=(async()=>{const o={a:{},m:{},ah:null,mh:null};let ok=false;
-    try{const j=await getJ(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=wind_speed_10m,wind_direction_10m,wind_gusts_10m&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation_probability&forecast_days=2&wind_speed_unit=ms&timezone=Asia%2FSeoul`);o.a=j.current||{};o.ah=j.hourly||null;ok=true}catch(e){}
-    try{const j=await getJ(`https://marine-api.open-meteo.com/v1/marine?latitude=${la}&longitude=${lo}&cell_selection=sea&current=wave_height,sea_surface_temperature&hourly=wave_height&forecast_days=2&timezone=Asia%2FSeoul`);o.m=j.current||{};o.mh=j.hourly||null;ok=true}catch(e){}
+    try{const j=await getJ(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=wind_speed_10m,wind_direction_10m,wind_gusts_10m&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation_probability,precipitation&forecast_days=2&wind_speed_unit=ms&timezone=Asia%2FSeoul`);o.a=j.current||{};o.ah=j.hourly||null;ok=true}catch(e){}
+    try{const j=await getJ(`https://marine-api.open-meteo.com/v1/marine?latitude=${la}&longitude=${lo}&cell_selection=sea&current=wave_height,sea_surface_temperature&hourly=wave_height,sea_level_height_msl&forecast_days=2&timezone=Asia%2FSeoul`);o.m=j.current||{};o.mh=j.hourly||null;ok=true}catch(e){}
     return ok?o:{err:1}})();
   PF[ck]={t:Date.now(),p};return p}
 async function portWx(r,el){const k=key(r);const c=PW[k];if(c&&Date.now()-c.t<600000){el.innerHTML=pwHtml(c.w);return}
@@ -292,7 +320,9 @@ function fcHtml(r){const w=WN[r];if(!w||w.err)return "";const ss=slots(w);if(!ss
 <tr><td>파고</td>${hs.map(s=>`<td>${s.wv==null?"–":f1(s.wv)}</td>`).join("")}</tr>
 <tr><td>비%</td>${hs.map(s=>`<td>${s.pp==null?"–":s.pp}</td>`).join("")}</tr></table></div>`}
   return `<div class="fc"><div class="fct">3일 예보 · 낮 시간 최대값 (m/s, m)</div>${daily}${hourly}</div>`}
-function drawWx(){}
+function drawWx(){const now=new Date(),ld=lunarDay(now),md=mulddae(ld);const el=$("mul");if(!el)return;
+  el.textContent=`오늘 ${md}${["6물","7물","8물"].includes(md)?" · 사리 무렵(물살 셈)":["13물","14물","조금","1물"].includes(md)?" · 조금 무렵(물살 약함)":""}`;
+  $("mulsub").textContent=`음력 ${ld}일 · 동해·남해 8물때식 · 만조·간조 시각은 각 카드에`}
 let WERR="";
 async function getJ(u){const r=await fetch(u);if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}
 async function loadWx(){const ks=Object.keys(WX);
