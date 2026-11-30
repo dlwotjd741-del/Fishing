@@ -308,12 +308,32 @@ header .hsea{position:absolute}
 
 @media (prefers-reduced-motion:reduce){#bgs *,header,header::after{animation:none!important}}
 
-.vis{display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:2px 9px 2px 7px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);font-size:12px;color:#e8eeff;white-space:nowrap;vertical-align:1px}
+.vis{display:flex;width:max-content;align-items:center;gap:6px;margin:8px 0 2px;padding:2px 9px 2px 7px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);font-size:12px;color:#e8eeff;white-space:nowrap;vertical-align:1px}
 .vis[hidden]{display:none!important}
-.vis b{color:#ffd38a;font-weight:800}.vis span{opacity:.5}
+.vis b{color:#ffd38a;font-weight:800;margin-left:2px}.vis span{opacity:.5;margin:0 3px}
 .vis i{width:7px;height:7px;border-radius:50%;background:#4fd18b;box-shadow:0 0 0 0 rgba(79,209,139,.7);animation:vpl 2s infinite}
 @keyframes vpl{70%{box-shadow:0 0 0 7px rgba(79,209,139,0)}100%{box-shadow:0 0 0 0 rgba(79,209,139,0)}}
-@media (max-width:520px){.vis{display:inline-flex;margin:4px 0 0}.vis[hidden]{display:none}}
+
+
+.fpanel{margin:12px max(4vw,14px) 4px;padding:10px 12px 8px;border-radius:18px;background:light-dark(rgba(255,255,255,.86),rgba(14,26,44,.82));-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border:1px solid light-dark(rgba(255,255,255,.9),rgba(255,255,255,.08));box-shadow:0 8px 26px rgba(6,16,40,.18)}
+.frow{display:flex;align-items:center;gap:10px;padding:4px 0}
+.frow+.frow{border-top:1px dashed var(--line);margin-top:4px;padding-top:8px}
+.flab{flex:none;width:30px;font-size:12px;font-weight:800;color:var(--mute);letter-spacing:.02em}
+.seg{flex:1;min-width:0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:3px;border-radius:12px;background:light-dark(#eef2f7,#0b1726);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent)}
+.seg::-webkit-scrollbar{display:none}
+.sg{flex:none;border:0;background:transparent;color:var(--mute);font:inherit;font-size:13.5px;font-weight:600;padding:7px 12px;border-radius:9px;min-height:34px;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s,box-shadow .15s}
+.sg:last-child{margin-right:14px}
+.sg:hover{color:var(--ink)}
+.sg[aria-pressed=true]{background:light-dark(#fff,#1d3552);color:light-dark(#0b3d66,#fff);font-weight:800;box-shadow:0 1px 2px rgba(0,0,0,.08),0 2px 8px rgba(11,61,102,.15)}
+#stats .sg[data-v=now][aria-pressed=true]{color:#127a46}
+#stats .sg[data-v=ok][aria-pressed=true]{color:#0f5288}
+#stats .sg[data-v=no][aria-pressed=true]{color:#c23a3f}
+.ffoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;padding:6px 2px 0;border-top:1px solid var(--line)}
+.ffoot .count{flex:1;min-width:0;width:auto;margin:0;font-size:12.5px;color:var(--mute);background:none!important;padding:0!important}
+.fleg{flex:none;display:flex;gap:10px;font-size:12px;color:var(--mute)}
+.fleg span{display:inline-flex;align-items:center;gap:4px}.fleg i{width:8px;height:8px;border-radius:50%}
+body.gbmode .fpanel{display:none!important}
+@media (min-width:900px){.fpanel{width:var(--W);box-sizing:border-box;margin:16px auto 6px!important;padding:12px 16px 10px}.flab{width:34px;font-size:13px}.sg{font-size:14px;padding:8px 16px}}
 </style>
 <script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=56cd6a050aa6b8ae139f7609e3640b31&libraries=services&autoload=false"></script>
 </head>
@@ -391,11 +411,13 @@ header .hsea{position:absolute}
 </header>
 <div class="tide tt" id="tidebox"><div class="tth"><div class="tdm"><b id="mul"></b><span id="mulsub"></span></div><a href="https://www.badatime.com" target="_blank" rel="noopener">상세</a></div><div class="mstrip" id="mstrip"></div></div>
 <details class="news" id="news" hidden><summary><span class="nl">📰 실시간 낚시뉴스</span><span id="nh" class="nh"></span></summary><ol id="nlist"></ol><p class="sm">구글 뉴스 검색(바다낚시·낚시객·낚시금지·낚시어선·갯바위) 최근 2주, 시트가 1시간마다 갱신</p></details>
-<div class="bar" id="types" role="group" aria-label="구분"></div>
-<div class="bar" id="stats" role="group" aria-label="상태"></div>
-<div class="bar mapbar"><div class="count" id="cnt"></div></div>
+<section class="fpanel" aria-label="필터">
+  <div class="frow"><span class="flab">종류</span><div class="seg" id="types" role="group" aria-label="종류"></div></div>
+  <div class="frow"><span class="flab">낚시</span><div class="seg" id="stats" role="group" aria-label="낚시 가능 여부"></div></div>
+  <div class="ffoot mapbar"><div class="count" id="cnt"></div><div class="fleg"><span><i style="background:#1fa463"></i>가능</span><span><i style="background:#f5a524"></i>조건부</span><span><i style="background:#e5484d"></i>불가</span></div></div>
+</section>
 <div id="mapw" hidden><div id="map"></div><div class="mapctl"><button type="button" id="myloc">📍 내 위치</button><span id="mapst"></span></div></div>
-<div class="legend"><span><i style="background:#1fa463"></i>가능</span><span><i style="background:#f5a524"></i>조건부·미정·확인 필요</span><span><i style="background:#e5484d"></i>불가</span><span>점 색 = 2027.4.22 이후 기준</span></div>
+
 <main id="list"></main>
 
 <nav class="tabbar" role="tablist" aria-label="보기 전환"><button type="button" id="tabList" role="tab" aria-selected="true">📋<span>목록</span></button><button type="button" id="tabMap" role="tab" aria-selected="false">🗺<span>지도</span></button></nav>
@@ -411,7 +433,7 @@ let D=[["울산", "정자항", "울산 북구 정자1길 48", "항구·국가어
 let FOOD=[["울산", "방어진/대왕암/슬도/일산/화암/상진/보밑/큰불/하리/소바위", "섬뜰", "전복밥·전복구이", "울산 동구 동진로 42 (방어동)", "052-252-7477", "월요일 휴무"], ["울산", "간절곶/신암/신리/나사/진하/송정/대송/평동/골매/명선도/솔개", "간절곶 돌문어", "문어라면·문어덮밥", "울산 울주군 서생면 신암해안2길 23", "0507-1329-2666", "월·화 휴무, 대기 많음"], ["울산", "정자/강동/신명/당사/어물/제전/우가/판지/화암/굼바우", "바다바라기", "대게·랍스터 코스", "울산 북구 정자1길 111", "052-282-8866", "2019년 정보, 영업 확인"], ["울산", "장생포/온산/당월/우봉/강양/대바위", "고래명가", "고래고기 모듬", "울산 남구 장생포동", "", "전화번호 미확인"], ["경주", "나정/전촌/감포/대본", "돌고래횟집", "명품감포물회", "경북 경주시 감포읍 동해안로 1888-10", "054-744-3507", "월요일 휴무, 바다 전망"], ["경주", "감포/송대말/척사/연동/오류", "명성수산", "생선회·대게·물회", "경북 경주시 감포로2길 105", "054-775-4913", "연중무휴"], ["경주", "감포/송대말/척사/오류", "이천식당", "동태찌개 정식·참가자미회", "경북 경주시 감포읍 감포로7길 16", "054-744-3113", "09:30~14:00만 영업"], ["경주", "대본/봉길/모곡/가곡/나정", "갈매기횟집", "자연산 모듬회·물회", "경북 경주시 대밑길 12-17", "0507-1335-7338", "화요일 휴무"], ["경주", "읍천/하서/나아/수렴/관성/지경/주상절리/월성", "진주냉면 남가옥", "물냉면·육전", "경북 경주시 동해안로 497", "0507-1408-7381", "연중무휴"], ["거제", "지세포/와현/예구/서이말/공곶", "초정명가 지세포횟집", "스페셜물회·멍게비빔밥", "경남 거제시 지세포해안로 38", "0507-1322-4111", "연중무휴"], ["거제", "지세포/와현/예구/서이말", "웅아물회", "해녀물회·멍게비빔밥", "경남 거제시 지세포해안로 171", "055-682-6688", "연중무휴"], ["거제", "지세포/와현", "진이네분식", "톳김밥·땡초김밥·문어라면", "경남 거제시 지세포로 105", "055-681-9460", "06시 오픈, 새벽 출조 전 포장"], ["거제", "구조라/망치/와현", "구조라 구이조아라", "생선구이·멍게비빔밥", "경남 거제시 구조라로 44-1", "055-681-4736", "수요일 휴무, 10~17시"], ["거제", "학동/도장포/함목/해금강/도세치/갈곶/다대/여차/홍포/저구/명사", "몽그레식당 학동본점", "멍게비빔밥·생선구이", "경남 거제시 학동4길 6-1", "0507-1388-0850", "08시 오픈, 연중무휴"], ["거제", "학동/도장포/해금강/율포/쌍근", "몽돌 바다맛선장집", "선장스페셜·게장세트", "경남 거제시 거제대로 921", "0507-1427-4484", "연중무휴"], ["거제", "외포/흥남/장목/유호/관포/농소/이수도/덕포/칠천도/어온/하청", "양지바위횟집", "생대구탕·멸치코스(봄)", "경남 거제시 외포5길 28", "055-635-4327", "연중무휴"], ["거제", "외포/흥남/장목/유호/관포", "외포중앙횟집", "멸치코스·생대구탕", "경남 거제시 외포5길 62-1", "0507-1359-6026", "연중무휴"], ["거제", "장승포/능포/옥포/고현/덕포", "거제도신대구탕", "대구탕·굴국밥", "경남 거제시 장승포로 28", "055-681-7142", "07~21시, 연중무휴"], ["포항", "구룡포/삼정/석병/하정/구평/장길/강사", "까꾸네 모리국수", "모리국수(2인부터)", "경북 포항시 남구 구룡포읍 (일본인가옥거리 옆 골목)", "", "현금 결제, 정확한 번지 미확인"], ["포항", "구룡포/삼정/석병/하정/구평", "유림식당", "모리국수", "경북 포항시 남구 구룡포읍 호미로 227-6", "", "휴업한 적 있음, 전화 확인"], ["포항", "구룡포/삼정/석병/하정/구평/장길", "대천식당", "모리국수", "경북 포항시 남구 구룡포읍", "", "포항시 2026 국수맛집 선정"], ["포항", "영일대/두호/환호/여남/포항구항/영일만", "환여횟집", "물회국수·회덮밥", "경북 포항시 북구 해안로 189-1 (두호동)", "054-251-8847", "연중무휴, 대기 많음"], ["포항", "환호/여남/영일대/오도/죽천", "바다원해", "포항물회 정식", "경북 포항시 북구 해안로 397 (환호동)", "0507-1388-9200", "연중무휴, 바다 전망"], ["포항", "포항구항/동빈/송도/형산강", "포항특미물회", "특미물회·도다리물회", "경북 포항시 북구 동빈로 106", "054-246-1490", "연중무휴, 백년가게"], ["포항", "월포/칠포/화진/이가리/방석/지경/청진", "포항 월포11번", "국수", "경북 포항시 북구 청하면", "", "포항시 2026 국수맛집 선정, 번지 미확인"], ["영덕", "강구/삼사/남호/하저/부경/장사/구계", "사계절대게직판장", "대게 코스", "경북 영덕군 강구면 (강구버스터미널 인근)", "", "강구항 전망"], ["영덕", "강구/삼사/하저", "영덕대게 본가 죽도산", "대게찜·대게탕", "경북 영덕군 강구면 (강구항 인근)", "", ""], ["영덕", "창포/해맞이/노물/석리/대탄/오보", "진일대게회", "대게·물회", "경북 영덕군 영덕읍 (해맞이공원 앞)", "", "바다 전망"], ["영덕", "축산/경정/죽도산/대진/사진/병곡/백석/고래불", "축산항 어시장", "대게·물가자미 직접 구매", "경북 영덕군 축산면 축산항길 56", "", "어시장, 주차 가능"], ["부산", "대변/신암/동암/두호/연화", "용암할매횟집", "멸치회·갈치회", "부산 기장군 기장읍 기장해안로 615", "0507-1370-2483", "수·목 휴무"], ["부산", "대변/신암/연화", "이화장 횟집", "멸치회·짚불곰장어", "부산 기장군 기장해안로 560-5", "0507-1395-1820", "수요일 휴무"], ["부산", "대변/연화/신암", "무진장횟집", "붕장어회", "부산 기장군 기장읍 (연화리)", "", "번지 미확인"], ["부산", "칠암/동백/이동/학리/월내/임랑/일광", "꺼먹동네횟집", "아나고회·장어구이", "부산 기장군 일광읍 문오성길 509", "0507-1372-1547", "둘째·넷째 월요일 휴무"], ["부산", "칠암/동백/이동/학리/일광", "칠암만장", "장어 숯불구이 정식", "부산 기장군 일광읍 일광로 648", "0507-1325-7070", "월요일 휴무"], ["부산", "다대포/몰운대/감천", "다대씨파크", "회센터(2층 초장집)", "부산 사하구 다대동로 20", "051-262-0180", "점포별 상이"]];
 const REG=["전체","★ 즐겨찾기","울산","경주","포항","영덕","울진","삼척·동해","강릉·양양","속초·고성","부산","거제","창원·진해","통영·고성","남해·사천·하동","여수·광양"];
 const TYPE=["전체","항구","방파제","항만·통제","해수욕장·해변","갯바위","기타"];
-const STAT=[["all","전부"],["ok","2027년 이후에도 가능"],["now","지금 가능"],["no","불가 포함 보기"]];
+const STAT=[["all","전체"],["now","지금 가능"],["ok","2027.4.22 이후도 가능"],["no","불가까지 보기"]];
 const typeOf=(k,n="")=>/^방파제/.test(k)||(/방파제/.test(n)&&!/갯바위/.test(k+n))?"방파제":/^항구/.test(k)?"항구":/해수욕장|해변/.test(k)?"해수욕장·해변":/갯바위/.test(k)?"갯바위":/항만|무역항|부산항|보안|부두/.test(k)?"항만·통제":"기타";
 const cls=s=>s.startsWith("가능")?"ok":s.startsWith("불가")?"no":"cau";
 const col={ok:"#1fa463",cau:"#f5a524",no:"#e5484d"};
@@ -765,7 +787,7 @@ function draw(){drawWx();if(!TYPE.includes(st.t))st.t="전체";
     if(q&&!(r[1]+" "+r[2]+" "+r[3]+" "+r[7]+" "+r[8]+" "+r[0]).toLowerCase().includes(q))return false;
     return true});
   LAST=out;if(MAPON)mapDraw();
-  $("cnt").textContent=`${out.length}곳`+(st.s==="all"&&!q?" · 불가 장소는 '불가 포함 보기'나 검색으로 확인":"");
+  $("cnt").textContent=`${out.length}곳`+(st.s==="all"&&!q?" · 불가 장소는 숨김":"");
   $("list").innerHTML=out.length?out.map(r=>{
     const a=cls(r[4]),b=cls(r[5]),nav=r[8]&&r[8]!=="-"?r[8].split(" / ")[0]:"";
     const qq=encodeURIComponent((nav||r[1])+(nav&&nav.includes(r[0])?"":" "+r[0]));
@@ -795,7 +817,7 @@ $("list").onclick=e=>{
 };
 let tm;$("q").addEventListener("input",e=>{st.q=e.target.value;clearTimeout(tm);tm=setTimeout(draw,120)});
 $("clr").onclick=()=>{$("q").value="";st.q="";draw();$("q").focus()};
-mk($("regs"),REG,"r","chip");mk($("types"),TYPE,"t","f");mk($("stats"),STAT,"s","f");
+mk($("regs"),REG,"r","chip");mk($("types"),TYPE,"t","sg");mk($("stats"),STAT,"s","sg");
 
 const SID="1oss8qA6nHJJc-9WCCeMJDgCg0qkHmgBdjdZpI-maoaQ";
 const REGS=["울산","경주","포항","영덕","울진","삼척·동해","강릉·양양","속초·고성","부산","거제","창원·진해","통영·고성","남해·사천·하동","여수·광양"];
