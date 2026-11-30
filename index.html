@@ -499,7 +499,7 @@ function kGeo(r){return new Promise(res=>{const ps=new kakao.maps.services.Place
   const reg=r[0].includes("·")?(String(r[2]).split(" ")[1]||"").replace(/[시군]$/,""):r[0];const q=nav.includes(reg)?nav:nav+" "+reg;
   ps.keywordSearch(q,(d,s)=>{if(s===kakao.maps.services.Status.OK&&d.length)return res({x:d[0].x,y:d[0].y,ad:d[0].road_address_name||d[0].address_name||""});
     const g=new kakao.maps.services.Geocoder();g.addressSearch(String(r[2]).replace(/\(.*?\)|일대|일원/g,"").trim(),(a,s2)=>{if(s2===kakao.maps.services.Status.OK&&a.length)res({x:a[0].x,y:a[0].y,ad:(a[0].road_address&&a[0].road_address.address_name)||a[0].address_name||""});else res(null)})})})}
-const CATS={fd:{c:"FD6",n:"음식점",i:"🍚",t:"식당"},cf:{c:"CE7",n:"카페",i:"☕",t:"카페"},fs:{q:["낚시점","낚시방","낚시용품"],n:"낚시방",i:"🎣",t:"낚시방"},cs:{c:"CS2",n:"편의점",i:"🏪",t:"편의점"},mt:{q:["마트","하나로마트","식자재마트"],f:/마트|슈퍼|하나로|식자재/,x:/낚시|미용|철물|가구|전자|휴대폰|약국/,n:"마트",i:"🛒",t:"마트"},cp:{q:["캠핑장","오토캠핑장","야영장","글램핑"],f:/캠핑|야영|글램핑|카라반|차박/,x:/용품|마트|캠핑카 ?렌트|렌터카|매장|아울렛/,n:"캠핑장",i:"⛺",t:"캠핑"},st:{c:"AD5",n:"숙소",i:"🏨",t:"숙소"}};
+const CATS={fd:{c:"FD6",n:"음식점",i:"🍚",t:"식당"},cf:{c:"CE7",n:"카페",i:"☕",t:"카페"},fs:{q:["낚시점","낚시방","낚시용품"],n:"낚시방",i:"🎣",t:"낚시방"},cs:{c:"CS2",n:"편의점",i:"🏪",t:"편의점"},mt:{q:["마트","하나로마트","식자재마트"],f:/마트|슈퍼|하나로|식자재/,x:/낚시|미용|철물|가구|전자|휴대폰|약국/,n:"마트",i:"🛒",t:"마트"},cp:{q:["캠핑장","오토캠핑장","야영장","글램핑"],f:/캠핑|야영|글램핑|카라반|차박/,x:/용품|마트|캠핑카 ?렌트|렌터카|매장|아울렛/,n:"캠핑장",i:"⛺",t:"캠핑"},st:{c:"AD5",n:"숙소",i:"🏨",t:"숙소"},ab:{ext:1,n:"에어비앤비",i:"🏡",t:"에어비앤비"}};
 function kFood(pos,ct="fd"){const C=CATS[ct];return new Promise(res=>{const ps=new kakao.maps.services.Places();const all=[];
   const cb=(d,s,pg)=>{if(s===kakao.maps.services.Status.OK)all.push(...d);if(s===kakao.maps.services.Status.OK&&pg&&pg.hasNextPage&&all.length<45)pg.nextPage();else res(all.sort((a,b)=>+a.distance-+b.distance))};
   const o={location:new kakao.maps.LatLng(pos.y,pos.x),radius:3000,sort:kakao.maps.services.SortBy.DISTANCE};
@@ -852,6 +852,10 @@ $("list").onclick=e=>{
   if(mb){const box=mb.parentElement;box.querySelectorAll("[data-more]").forEach(x=>x.hidden=false);mb.remove();return}
   const fb=e.target.closest("[data-f]");
   if(fb){const k=fb.dataset.f;const p=[...document.querySelectorAll(".fp")].find(x=>x.dataset.p===k);const r=D.find(x=>key(x)===k);
+    if(r&&CATS[fb.dataset.ct]&&CATS[fb.dataset.ct].ext){const w=window.open("about:blank","_blank");
+      geo(r).then(pos=>{let u;if(pos){const y=+pos.y,x=+pos.x,dy=.027,dx=.033;u=`https://www.airbnb.co.kr/s/homes?search_type=user_map_move&search_by_map=true&ne_lat=${(y+dy).toFixed(5)}&ne_lng=${(x+dx).toFixed(5)}&sw_lat=${(y-dy).toFixed(5)}&sw_lng=${(x-dx).toFixed(5)}&zoom=13`}
+        else u=`https://www.airbnb.co.kr/s/${encodeURIComponent(String(r[2]).split(" ").slice(0,3).join(" "))}/homes`;
+        if(w)w.location.href=u;else location.href=u}).catch(()=>{const u=`https://www.airbnb.co.kr/s/${encodeURIComponent(r[1])}/homes`;if(w)w.location.href=u;else location.href=u});return}
     if(r){const ct=fb.dataset.ct||"fd";const C=CATS[ct];
       const box=openSheet(`<button class="x" data-x="1" aria-label="닫기">×</button><h3>${C.i} ${esc(r[1])} 주변 ${C.n}</h3><div class="kz"><h4 class="fh">불러오는 중…</h4></div>`,"half");
       box.addEventListener("click",ev=>{const kn=ev.target.closest("a.kn");if(kn){ev.preventDefault();openPlace(kn.href,kn.textContent.replace("›","").trim());return}const m=ev.target.closest("[data-m]");if(m){m.parentElement.querySelectorAll("[data-more]").forEach(x=>x.hidden=false);m.remove()}});
