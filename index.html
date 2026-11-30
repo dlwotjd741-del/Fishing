@@ -195,6 +195,17 @@ footer{padding:0 max(4vw,14px) 40px;font-size:12px;color:var(--mute);max-width:9
 .toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 
+.htop{display:flex;align-items:flex-start;gap:16px}.htl{flex:1;min-width:0}#tslot:empty{display:none}
+@media (min-width:900px){
+  #tslot{flex:none;width:min(560px,48%)}
+  #tslot .tide{margin:0!important;width:auto!important;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#dbe8f5;padding:8px 10px;backdrop-filter:blur(4px)}
+  #tslot .tide .tdm b{color:#fff;font-size:14px}#tslot .tide .tdm span{color:#cfe0f0;font-size:11px}
+  #tslot .tide a{padding:6px 12px;font-size:13px;background:#fff;color:var(--sea2)}
+  #tslot .mc{width:52px;padding:4px 2px;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#cfe0f0}
+  #tslot .mc b,#tslot .mc .md{color:#fff}#tslot .mc i{background:rgba(255,255,255,.25)}#tslot .mc i::after{background:#fff}
+  #tslot .mc.on{background:#fff;border-color:#fff}#tslot .mc.on b,#tslot .mc.on .md,#tslot .mc.on .mw,#tslot .mc.on .ml2{color:var(--sea2)}#tslot .mc.on i{background:#0b5ea833}#tslot .mc.on i::after{background:var(--sea2)}
+  #tslot .mc.su .mw{color:#ffb4b4}#tslot .mc.sa .mw{color:#b9d6ff}#tslot .mc.on.su .mw{color:#e5484d}#tslot .mc.on.sa .mw{color:#2b7fff}
+}
 @media (min-width:900px){
   :root{--W:min(1200px,calc(100vw - 64px))}
   header{padding-left:calc((100vw - var(--W))/2);padding-right:calc((100vw - var(--W))/2)}
@@ -218,12 +229,12 @@ footer{padding:0 max(4vw,14px) 40px;font-size:12px;color:var(--mute);max-width:9
 </head>
 <body>
 <header>
-  <h1><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v6" stroke="#fff" stroke-width="2"/><circle cx="12" cy="10" r="3" fill="#ff6a13"/><path d="M6 14h12l-2 6H8z" fill="#ff6a13"/><path d="M2 22c3-2 5-2 8 0s5 2 8 0 3-1 4 0" stroke="#fff" stroke-width="1.6" fill="none"/></svg>동해·남해 바다낚시 지도</h1>
-  <p class="sub">동해·남해 14개 권역 · <span id="src">저장된 자료(2026-11-30)</span></p>
+  <div class="htop"><div class="htl"><h1><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v6" stroke="#fff" stroke-width="2"/><circle cx="12" cy="10" r="3" fill="#ff6a13"/><path d="M6 14h12l-2 6H8z" fill="#ff6a13"/><path d="M2 22c3-2 5-2 8 0s5 2 8 0 3-1 4 0" stroke="#fff" stroke-width="1.6" fill="none"/></svg>동해·남해 바다낚시 지도</h1>
+  <p class="sub">동해·남해 14개 권역 · <span id="src">저장된 자료(2026-11-30)</span></p></div><div id="tslot"></div></div>
   <div class="srch"><input id="q" type="search" placeholder="장소, 주소, 방파제, 갯바위…" autocomplete="off" aria-label="검색"><button id="clr" type="button">지우기</button></div>
   <div class="chips" id="regs" role="group" aria-label="지역"></div>
 </header>
-<div class="tide tt"><div class="tth"><div class="tdm"><b id="mul"></b><span id="mulsub"></span></div><a href="https://www.badatime.com" target="_blank" rel="noopener">상세</a></div><div class="mstrip" id="mstrip"></div></div>
+<div class="tide tt" id="tidebox"><div class="tth"><div class="tdm"><b id="mul"></b><span id="mulsub"></span></div><a href="https://www.badatime.com" target="_blank" rel="noopener">상세</a></div><div class="mstrip" id="mstrip"></div></div>
 <details class="news" id="news" hidden><summary><span class="nl">📰 실시간 낚시뉴스</span><span id="nh" class="nh"></span></summary><ol id="nlist"></ol><p class="sm">구글 뉴스 검색(바다낚시·낚시객·낚시금지·낚시어선·갯바위) 최근 2주, 시트가 1시간마다 갱신</p></details>
 <div class="bar" id="types" role="group" aria-label="구분"></div>
 <div class="bar" id="stats" role="group" aria-label="상태"></div>
@@ -447,6 +458,11 @@ setTimeout(()=>{try{if(localStorage.getItem("fishview")==="map")setMap(true)}cat
 $("myloc").onclick=()=>{if(!navigator.geolocation){toast("위치를 쓸 수 없어요");return}navigator.geolocation.getCurrentPosition(p=>{if(!MAP)return;const pos=new kakao.maps.LatLng(p.coords.latitude,p.coords.longitude);
   if(MEDOT)MEDOT.setMap(null);const el=document.createElement("div");el.className="me-dot";MEDOT=new kakao.maps.CustomOverlay({position:pos,content:el,yAnchor:.5,zIndex:5});MEDOT.setMap(MAP);MAP.setLevel(7);MAP.panTo(pos)},()=>toast("위치 권한을 허용해 주세요"),{enableHighAccuracy:true,timeout:8000})};
 
+
+(()=>{const box=$("tidebox"),home=box.parentNode,next=box.nextSibling,mq=matchMedia("(min-width:900px)");
+  const place=()=>{if(mq.matches){$("tslot").appendChild(box)}else if(box.parentNode!==home){home.insertBefore(box,next)}
+    const S=$("mstrip"),o=S&&S.querySelector(".on");if(o)S.scrollLeft=o.offsetLeft-S.offsetLeft-8};
+  place();mq.addEventListener?mq.addEventListener("change",place):mq.addListener(place)})();
 const STX={"가능":"지금 낚시 가능","조건부":"통제구역·공고 제외하고 가능","미정":"법상 금지 조항이 생겼지만 낚시까지 포함하는지 시행령·해석 대기","확인 필요":"어항 지정 여부 등 확인 필요","불가":"출입·낚시 불가"};
 function stTxt(v){const k=Object.keys(STX).find(k=>String(v).startsWith(k));return k?STX[k]:""}
 function lawHtml(r,which){const fut=which==="fut";const v=fut?r[5]:r[4];
