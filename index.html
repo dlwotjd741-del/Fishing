@@ -252,7 +252,7 @@ function pwHtml(w){if(!w)return `<span class="wsm">날씨 불러오는 중…</s
     return `<span class="pgw"><span class="s ${c} pg">${DAYN[i]} ${t}</span>${rt}</span>`};
   const td=ds[0]&&tides(w,ds[0]);
   const tl=td?`<div class="pv"><span>만조 <b>${td.hi.join(" · ")||"–"}</b></span><span>간조 <b>${td.lo.join(" · ")||"–"}</b></span></div>`:"";
-  return `<div class="pgr">${g(0)}${g(1)}</div><div class="pv"><span>지금 ${dname(a.wind_direction_10m)} <b>${f1(a.wind_speed_10m)}</b>m/s</span><span>돌풍 <b>${f1(a.wind_gusts_10m)}</b></span><span>파고 <b>${f1(m.wave_height)}</b>m</span><span>수온 <b>${f1(m.sea_surface_temperature)}</b>°</span></div>${tl}`}
+  return `<div class="pgr">${g(0)}${g(1)}</div><div class="pv"><span>풍속 ${dname(a.wind_direction_10m)}풍 <b>${f1(a.wind_speed_10m)}</b>m/s</span><span>순간최대 <b>${f1(a.wind_gusts_10m)}</b>m/s</span><span>파고 <b>${f1(m.wave_height)}</b>m</span><span>수온 <b>${f1(m.sea_surface_temperature)}</b>°</span></div>${tl}`}
 const PF={};
 function ptFetch(la,lo){const ck=la.toFixed(2)+","+lo.toFixed(2);const c=PF[ck];if(c&&Date.now()-c.t<600000)return c.p;
   const p=(async()=>{const o={a:{},m:{},ah:null,mh:null};let ok=false;
