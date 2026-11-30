@@ -90,7 +90,7 @@ button.s i{font-style:normal;opacity:.6;font-size:12px}
 .ft .ar{margin-left:auto;transition:transform .2s}
 .ft[aria-expanded="true"] .ar{transform:rotate(180deg)}
 [hidden]{display:none!important}
-.fxi:empty{display:none}.fxd{background:var(--bg);border-radius:10px;padding:6px 10px;font-size:13px;margin:6px 0}.fxd summary{cursor:pointer;font-weight:700;list-style:none}.fxd summary::-webkit-details-marker{display:none}.fxd summary small{font-weight:400;color:var(--mute)}
+.fxi:empty,.dpi:empty{display:none}.dpb{background:var(--bg);border-radius:10px;padding:6px 10px;font-size:13px;margin:6px 0}.dpb small{color:var(--mute)}.fxd{background:var(--bg);border-radius:10px;padding:6px 10px;font-size:13px;margin:6px 0}.fxd summary{cursor:pointer;font-weight:700;list-style:none}.fxd summary::-webkit-details-marker{display:none}.fxd summary small{font-weight:400;color:var(--mute)}
 .fxb{margin:6px 0}.fxt{font-weight:700;margin-bottom:3px}.fxt small{font-weight:400;color:var(--mute)}.fxr{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:3px 0}.fxr b{min-width:52px}.fxr .pg{display:inline-block;padding:2px 8px;border-radius:7px;font-size:12px;font-weight:700}
 .fxon{width:100%;margin:6px 0;padding:8px;border:1px dashed var(--line);border-radius:10px;background:var(--bg);font-size:13px;color:var(--sea2)}
 .jh{background:var(--bg);border-radius:10px;padding:6px 10px;font-size:13px}
@@ -290,9 +290,9 @@ function ptFetch(la,lo){const ck=la.toFixed(2)+","+lo.toFixed(2);const c=PF[ck];
     try{const j=await getJ(`https://marine-api.open-meteo.com/v1/marine?latitude=${la}&longitude=${lo}&cell_selection=sea&current=wave_height,sea_surface_temperature&hourly=wave_height,sea_level_height_msl&forecast_days=2&timezone=Asia%2FSeoul`);o.m=j.current||{};o.mh=j.hourly||null;ok=true}catch(e){}
     return ok?o:{err:1}})();
   PF[ck]={t:Date.now(),p};return p}
-async function portWx(r,el){const k=key(r);const c=PW[k];if(c&&Date.now()-c.t<600000){el.innerHTML=pwHtml(c.w);geo(r).then(p=>{if(p){fixLinks(r,p);fxFill(r,+p.y,+p.x)}});return}
+async function portWx(r,el){const k=key(r);const c=PW[k];if(c&&Date.now()-c.t<600000){el.innerHTML=pwHtml(c.w);geo(r).then(p=>{if(p){fixLinks(r,p);fxFill(r,+p.y,+p.x);dpFill(r,+p.y,+p.x)}});return}
   let pos=await geo(r);if(pos)fixLinks(r,pos);let la,lo;if(pos){la=+pos.y;lo=+pos.x}else{const z=WX[r[0]];if(!z){el.innerHTML="";return}la=z[0];lo=z[1]}
-  if(pos)fxFill(r,la,lo);
+  if(pos){fxFill(r,la,lo);dpFill(r,la,lo)}
   const w=await ptFetch(Math.round(la*50)/50,Math.round(lo*50)/50);if(!w.err)PW[k]={t:Date.now(),w};
   document.querySelectorAll(".cw").forEach(x=>{if(x.dataset.w===k)x.innerHTML=pwHtml(w)})}
 
@@ -331,6 +331,29 @@ async function fxFill(r,la,lo){const els=[...document.querySelectorAll(".fxi")].
     const rows=Object.entries(by).map(([s,a])=>`<div class="fxr"><b>${esc(s)}</b>${a.map(x=>{const i=String(fxI(x));return `<span class="s ${FXC[i.replace(/\s/g,"")]||"cau"} pg">${esc(fxH(x))} ${esc(i)}${fxC(x)!==""?" "+esc(fxC(x))+"점":""}</span>`}).join("")}</div>`).join("");
     return `<div class="fxb"><div class="fxt">${p.g==="선상"?"🚤 선상":"🪨 갯바위"} · ${esc(p.n)} <small>${p.d.toFixed(1)}km${p.d>10?" (조금 먼 포인트)":""} · ${d.slice(4,6)}/${d.slice(6)}</small></div>${rows||'<span class="wsm">오늘 지수 없음</span>'}</div>`};
   set(`<details class="fxd"><summary>🎣 바다낚시지수 <small>국립해양조사원 · 가까운 지수 포인트</small></summary>${pick.map(blk).join("")}<p class="sm">물때·파고·수온·유속으로 계산한 5단계 예보 지수(실제 조황과는 달라요). 출처: 해양수산부 국립해양조사원</p></details>`)}
+
+
+/* ===== 국립해양조사원 자연과학용 수심(150m 격자) ===== */
+const DPC={};try{Object.assign(DPC,JSON.parse(localStorage.getItem("dpc")||"{}"))}catch(e){}
+const dpV=x=>{for(const k of ["depth","dep","wtrDp","waterDepth","wdepth","z","dpth","val","value"])if(x[k]!=null&&x[k]!==""&&!isNaN(+x[k]))return +x[k];
+  for(const k in x)if(!/lat|lot|lon|^x$|^y$|no|seq|id/i.test(k)&&x[k]!==""&&!isNaN(+x[k]))return +x[k];return NaN};
+async function dpFill(r,la,lo){const els=[...document.querySelectorAll(".dpi")].filter(x=>x.dataset.d===key(r));if(!els.length)return;const set=h=>els.forEach(e=>e.innerHTML=h);
+  const ck=la.toFixed(4)+","+lo.toFixed(4);let v=DPC[ck];
+  if(!v){const k=fxKey();if(!k)return;const dy=0.0055,dx=0.0068;
+    try{const u=`https://apis.data.go.kr/1192136/waterDepth/GetWaterDepthApiService?serviceKey=${encodeURIComponent(k)}&type=json&ymin=${(la-dy).toFixed(5)}&ymax=${(la+dy).toFixed(5)}&xmin=${(lo-dx).toFixed(5)}&xmax=${(lo+dx).toFixed(5)}&pageNo=1&numOfRows=300`;
+      const tx=await (await fetch(u)).text();let j;try{j=JSON.parse(tx)}catch(e){throw new Error(tx.slice(0,60))}
+      const b=(j.response&&j.response.body)||j.body||{},hd=(j.response&&j.response.header)||j.header||{};
+      if(hd.resultCode&&!/^0+$/.test(String(hd.resultCode)))throw new Error(hd.resultMsg||hd.resultCode);
+      let it=(b.items&&b.items.item)||b.items||[];if(!Array.isArray(it))it=[it];
+      const raw=it.map(dpV).filter(isFinite),mix=raw.some(v=>v>0)&&raw.some(v=>v<0);
+      const P=it.map(x=>({d:mix?dpV(x):Math.abs(dpV(x)),k:hv(la,lo,+(x.lat||x.y),+(x.lot||x.lon||x.x))})).filter(p=>isFinite(p.d)&&isFinite(p.k)&&p.d>0);
+      if(!P.length){v={n:0}}else{P.sort((a,b)=>a.k-b.k);const nr=P[0],near=P.filter(p=>p.k<=0.35),far=P.filter(p=>p.k<=0.65);
+        v={n:P.length,a:nr.d,ak:nr.k,b:Math.max(...(near.length?near:[nr]).map(p=>p.d)),c:Math.max(...far.map(p=>p.d))}}
+      DPC[ck]=v;try{localStorage.setItem("dpc",JSON.stringify(DPC))}catch(e){}
+    }catch(e){set(`<span class="wsm">🌊 수심을 못 불러왔어요 (${esc(String(e.message||e))})</span>`);return}}
+  if(!v.n){set("");return}
+  const m=x=>x<10?x.toFixed(1):Math.round(x);
+  set(`<div class="dpb">🌊 <b>수심</b> 가까운 바다 약 <b>${m(v.a)}m</b>${v.ak>0.2?` <small>(${Math.round(v.ak*1000)}m 앞)</small>`:""} · 350m 안 최대 <b>${m(v.b)}m</b> · 650m 안 최대 <b>${m(v.c)}m</b><div class="sm">국립해양조사원 150m 격자 평균수심(평균해면 기준). 발밑 수심이 아니라 앞바다 대략값이에요.</div></div>`)}
 
 const STX={"가능":"지금 낚시 가능","조건부":"통제구역·공고 제외하고 가능","미정":"법상 금지 조항이 생겼지만 낚시까지 포함하는지 시행령·해석 대기","확인 필요":"어항 지정 여부 등 확인 필요","불가":"출입·낚시 불가"};
 function stTxt(v){const k=Object.keys(STX).find(k=>String(v).startsWith(k));return k?STX[k]:""}
@@ -466,7 +489,7 @@ function draw(){drawWx();if(!TYPE.includes(st.t))st.t="전체";
 <div class="ad">${esc(r[2])}</div>
 <div class="st"><button type="button" class="s ${a}" data-law="now" data-lk2="${esc(key(r))}">지금 <i>ⓘ</i><b>${esc(r[4])}</b></button><button type="button" class="s ${b}" data-law="fut" data-lk2="${esc(key(r))}">2027.4.22~ <i>ⓘ</i><b>${esc(r[5])}</b></button></div>
 <div class="cw" data-w="${esc(key(r))}">${PW[key(r)]?pwHtml(PW[key(r)].w):pwHtml(null)}</div>
-${fishHtml(r)}${`<div class="fxi" data-x="${esc(key(r))}"></div>`+jhHtml(r)}<div class="meta">${esc(r[3])} · ${esc(r[6])}</div>${r[7]?`<div class="nt">${esc(r[7])}</div>`:""}
+${fishHtml(r)}${`<div class="dpi" data-d="${esc(key(r))}"></div><div class="fxi" data-x="${esc(key(r))}"></div>`+jhHtml(r)}<div class="meta">${esc(r[3])} · ${esc(r[6])}</div>${r[7]?`<div class="nt">${esc(r[7])}</div>`:""}
 ${nav?`<div class="btns"><a class="k" data-lk="${esc(key(r))}" href="${kUrl(r)}" target="_blank" rel="noopener">카카오맵</a><a class="n" data-ln="${esc(key(r))}" href="${nUrl(r)}" target="_blank" rel="noopener">네이버지도</a><button type="button" data-c="${esc(r[2])}">주소 복사</button></div><div class="fts">${Object.entries(CATS).map(([c,C])=>`<button type="button" class="ft" data-f="${esc(key(r))}" data-ct="${c}" aria-expanded="false">${C.i} ${C.t}</button>`).join("")}</div><div class="fp" data-p="${esc(key(r))}" hidden><div class="kz"></div></div>`:""}</article>`}).join(""):`<div class="empty">조건에 맞는 장소가 없어요. 검색어나 필터를 바꿔 보세요.</div>`;
   watchCards();
 }
