@@ -60,6 +60,16 @@ main{padding:6px max(4vw,14px) 40px;display:grid;grid-template-columns:repeat(au
 .star[aria-pressed=true]{color:var(--buoy)}
 .ad{font-size:14px;color:var(--mute)}
 .st{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+button.s{font:inherit;font-size:13px;text-align:left;border:0;cursor:pointer;width:100%}
+button.s i{font-style:normal;opacity:.6;font-size:12px}
+.lawbg{position:fixed;inset:0;background:#0008;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.lawbox{background:var(--card);color:var(--ink);width:min(560px,100%);max-height:85vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 18px 28px;box-shadow:0 -6px 30px #0006}
+.lawbox h3{margin:0 0 4px;font-size:18px}.lawbox h4{margin:16px 0 6px;font-size:15px}
+.lawbox p,.lawbox li{font-size:14px;line-height:1.6;margin:4px 0}.lawbox ul{padding-left:18px;margin:4px 0}
+.lawbox .me{background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:10px}
+.lawbox .x{float:right;font:inherit;font-size:22px;border:0;background:none;color:var(--mute);cursor:pointer;line-height:1}
+.lawbox .lk{display:inline-block;margin-top:14px;font-weight:700;color:var(--sea2)}
+.lawbox .sm{font-size:12px;color:var(--mute)}
 .s{border-radius:10px;padding:6px 10px;font-size:13px}
 .s b{display:block;font-size:15px}
 .s.ok{background:var(--okbg);color:var(--ok)}.s.cau{background:var(--caubg);color:var(--cau)}.s.no{background:var(--nobg);color:var(--no)}
@@ -264,6 +274,53 @@ async function portWx(r,el){const k=key(r);const c=PW[k];if(c&&Date.now()-c.t<60
   let pos=await geo(r);if(pos)fixLinks(r,pos);let la,lo;if(pos){la=+pos.y;lo=+pos.x}else{const z=WX[r[0]];if(!z){el.innerHTML="";return}la=z[0];lo=z[1]}
   const w=await ptFetch(Math.round(la*50)/50,Math.round(lo*50)/50);if(!w.err)PW[k]={t:Date.now(),w};
   document.querySelectorAll(".cw").forEach(x=>{if(x.dataset.w===k)x.innerHTML=pwHtml(w)})}
+
+const STX={"가능":"지금 낚시 가능","조건부":"통제구역·공고 제외하고 가능","미정":"법상 금지 조항이 생겼지만 낚시까지 포함하는지 시행령·해석 대기","확인 필요":"어항 지정 여부 등 확인 필요","불가":"출입·낚시 불가"};
+function stTxt(v){const k=Object.keys(STX).find(k=>String(v).startsWith(k));return k?STX[k]:""}
+function lawHtml(r,which){const fut=which==="fut";const v=fut?r[5]:r[4];
+  const mine=`<div class="me"><b>${esc(r[1])}</b> · ${esc(r[3])}<br>${fut?"2027.4.22 이후":"지금"}: <b>${esc(v)}</b> — ${esc(stTxt(v))}<br><span class="sm">근거: ${esc(r[6])}${r[7]?" · "+esc(r[7]):""}</span></div>`;
+  if(!fut){const k=String(r[3]),v=String(r[4]),bg=String(r[6]);let why="",laws=[];
+    if(v.startsWith("불가")){why="출입 자체가 막힌 곳이라 낚시도 할 수 없어요.";
+      laws.push(["출입 제한 법령",esc(bg)+" — 보안·군사·국가중요시설 구역은 허가 없이 들어갈 수 없어요."])}
+    else if(/국가어항|지방어항|정주어항/.test(k)){why="법정 어항이지만, 지금 법은 어항에서 <b>어구를 설치하는 것</b>만 막고 낚싯대 낚시는 막지 않아요.";
+      laws.push(["어촌·어항법 제45조 (현행)","어항에서 금지되는 행위는 어항시설 훼손, 무단 점용, 오물 투기 등이에요. 현재 조문에는 '수산동식물 포획·채취 금지'가 없어요. (이 조항은 2027.4.22에 제9호로 새로 생겨요)"]);
+      laws.push(["어촌·어항법 시행령 제40조 제2호","어항구역에서 수산동식물을 잡기 위해 <b>그물·통발 같은 어구를 설치</b>하는 행위는 금지예요. 손에 든 낚싯대로 하는 낚시는 어구 설치로 보지 않아요."])}
+    else if(/무역항|연안항|항만|부산항|포항항/.test(k)){why="항만법 개정으로 취미 낚시는 금지 대상이 아니에요. 다만 부두·보안구역·출입통제 구간은 들어갈 수 없어서 '조건부'예요.";
+      laws.push(["항만법 제28조 (2025.3.11 개정)","항만구역에서 금지되는 포획·채취를 「수산업법」상 <b>어업으로서의</b> 포획·채취로 한정했어요. 취미 낚시는 여기에 해당하지 않아요."]);
+      laws.push(["항만법 출입통제","항만시설·보안구역은 출입 자체가 제한돼요. 현장 표지판·공고가 우선이에요."])}
+    else if(/해수욕장|해변/.test(k)){why="해수욕장 개장기간이나 물놀이구역에서는 지자체가 낚시를 제한할 수 있어서 '조건부'예요.";
+      laws.push(["해수욕장의 이용 및 관리에 관한 법률","관리청(시·군)이 개장기간 물놀이구역 등에서 위험 행위를 제한할 수 있어요. 낚시 금지 여부는 지자체 공고로 정해요."])}
+    else if(/소규모|비법정/.test(k)){why="어촌·어항법으로 지정된 어항이 아니라서 어항 관련 금지 조항이 적용되지 않아요.";
+      laws.push(["어촌·어항법 제17조","어항은 국가·지방·정주어항으로 지정·고시된 곳만 해당해요. 지정 안 된 포구는 이 법의 어항구역 규제를 받지 않아요."])}
+    else{why=v.startsWith("조건부")?"낚시 자체를 막는 법은 없지만, 공원·문화유산·관광지 규정으로 일부 구간이 제한돼서 '조건부'예요.":"이 장소에서 낚시를 금지하는 법이 없어요. 금어기·금지체장 같은 일반 규칙만 지키면 돼요.";
+      if(/자연공원/.test(bg))laws.push(["자연공원법 행위제한","국립공원 해안에서 갯바위 구멍 뚫기, 납 투기, 드릴 반입 금지예요. 1차 60만, 2차 100만, 3차 200만원 과태료예요."]);
+      if(/문화유산/.test(bg))laws.push(["문화유산법","천연기념물·명승 지정 구역은 훼손 우려 행위와 출입이 제한될 수 있어요."]);
+      if(/공고|규정/.test(bg)&&!/자연공원|문화유산/.test(bg))laws.push(["지자체·시설 관리 규정",esc(bg)+" — 관리 주체가 정한 출입·이용 제한을 따라야 해요."])}
+    laws.push(["수산자원관리법 (모든 장소 공통)","어종별 금어기와 금지체장이 낚시에도 적용돼요."]);
+    laws.push(["연안사고 예방에 관한 법률","해경이 지정한 테트라포드 등 출입통제장소에 들어가면 최대 100만원 과태료예요."]);
+    return `<button class="x" data-x="1" aria-label="닫기">×</button><h3>지금(2027.4.21까지) 기준</h3><div class="me"><b>${esc(r[1])}</b> · ${esc(r[3])}<br>지금: <b>${esc(v)}</b> — ${esc(stTxt(v))}</div>
+<h4>왜 '${esc(v.split(" ")[0])}'인가</h4><p>${why}</p>
+<h4>적용되는 현행법</h4><ul>${laws.map(([a,b])=>`<li><b>${a}</b>: ${b}</li>`).join("")}</ul>
+<p class="sm">요지 정리이며 법률 자문이 아니에요. 현장 표지판·지자체 공고가 우선이고, 원문은 국가법령정보센터에서 확인하세요.</p>
+<a class="lk" href="https://www.law.go.kr/법령/어촌ㆍ어항법" target="_blank" rel="noopener">어촌·어항법 원문 ›</a> &nbsp; <a class="lk" href="https://www.law.go.kr/법령/항만법" target="_blank" rel="noopener">항만법 원문 ›</a>`}
+  return `<button class="x" data-x="1" aria-label="닫기">×</button><h3>2027.4.22 어촌·어항법 개정</h3><p class="sm">법률 제21571호 · 2026.4.21 공포 · 2027.4.22 시행</p>${mine}
+<h4>무엇이 바뀌나</h4><ul>
+<li><b>제45조 제9호 신설</b>: 누구든지 정당한 사유 없이 <b>어항구역</b>에서 수산동식물을 포획·채취하는 행위 금지</li>
+<li><b>제62조 제2항 제4호</b>: 위반 시 <b>200만원 이하 과태료</b> (상한액, 실제 금액은 시행령 별표로 정함)</li>
+<li><b>제45조 제10호</b>: 어항구역 취사·야영·물놀이·상행위 등 금지, 50만원 이하 과태료</li>
+<li><b>제46조의2</b>: 어항 출입통제 근거 신설, 통제지역 출입 시 과태료</li></ul>
+<h4>왜 '미정'인가</h4><ul>
+<li>조문에 '낚시'라는 단어는 없고 '포획·채취'로 되어 있어, 취미 낚시를 포함하는지 시행령·해석이 아직 안 나왔어요</li>
+<li>'정당한 사유'에 무엇이 들어가는지, 허용 구역을 따로 지정할지도 시행령에서 정해질 예정이에요</li>
+<li>시행령이 나오면 이 앱의 '미정'을 '가능'이나 '불가'로 바꿀 수 있어요</li></ul>
+<h4>어디에 적용되나</h4><ul>
+<li><b>적용</b>: 어촌·어항법으로 지정된 국가어항·지방어항·어촌정주어항의 어항구역(방파제·물양장·수역)</li>
+<li><b>대상 아님</b>: 무역항·연안항(항만법), 어항구역 밖 갯바위·해변, 비법정 소규모 포구</li>
+<li>'확인 필요'는 어항으로 지정됐는지 확인 못 한 곳이에요. 지정돼 있으면 '미정'과 같아요</li></ul>
+<h4>과태료 절차</h4><ul><li>부과 전 10일 이상 의견진술 기회</li><li>위반 동기·정도에 따라 1/2 범위에서 경감 가능</li><li>부과 주체: 해수부장관, 시·도지사, 시장·군수·구청장</li></ul>
+<p class="sm">요지 정리이며 법률 자문이 아니에요. 원문은 국가법령정보센터에서 확인하세요.</p><a class="lk" href="https://www.law.go.kr/법령/어촌ㆍ어항법" target="_blank" rel="noopener">어촌·어항법 원문 보기 ›</a>`}
+function openLaw(r,w){const bg=document.createElement("div");bg.className="lawbg";bg.innerHTML=`<div class="lawbox" role="dialog" aria-modal="true">${lawHtml(r,w)}</div>`;
+  bg.addEventListener("click",e=>{if(e.target===bg||e.target.closest("[data-x]"))bg.remove()});document.body.appendChild(bg)}
 let IO=null;
 function watchCards(){try{if(IO)IO.disconnect();IO=new IntersectionObserver(es=>{for(const en of es){if(!en.isIntersecting)continue;const p=en.target;IO.unobserve(p);const r=D.find(x=>key(x)===p.dataset.w);if(r)portWx(r,p)}},{rootMargin:"200px"});
   document.querySelectorAll(".cw").forEach(p=>IO.observe(p))}catch(e){}}
@@ -283,7 +340,7 @@ function draw(){drawWx();if(!TYPE.includes(st.t))st.t="전체";
     const qq=encodeURIComponent((nav||r[1])+(nav&&nav.includes(r[0])?"":" "+r[0]));
     return `<article class="c"><div class="top"><span class="dot" style="background:${col[b]}"></span><div class="nm">${esc(r[1])}</div><span class="rg">${esc(r[0])}</span><button type="button" class="star" data-k="${esc(key(r))}" aria-pressed="${fav.has(key(r))}" aria-label="즐겨찾기">★</button></div>
 <div class="ad">${esc(r[2])}</div>
-<div class="st"><div class="s ${a}">지금<b>${esc(r[4])}</b></div><div class="s ${b}">2027.4.22~<b>${esc(r[5])}</b></div></div>
+<div class="st"><button type="button" class="s ${a}" data-law="now" data-lk2="${esc(key(r))}">지금 <i>ⓘ</i><b>${esc(r[4])}</b></button><button type="button" class="s ${b}" data-law="fut" data-lk2="${esc(key(r))}">2027.4.22~ <i>ⓘ</i><b>${esc(r[5])}</b></button></div>
 <div class="cw" data-w="${esc(key(r))}">${PW[key(r)]?pwHtml(PW[key(r)].w):pwHtml(null)}</div>
 <div class="meta">${esc(r[3])} · ${esc(r[6])}</div>${r[7]?`<div class="nt">${esc(r[7])}</div>`:""}
 ${nav?`<div class="btns"><a class="k" data-lk="${esc(key(r))}" href="${kUrl(r)}" target="_blank" rel="noopener">카카오맵</a><a class="n" data-ln="${esc(key(r))}" href="${nUrl(r)}" target="_blank" rel="noopener">네이버지도</a><button type="button" data-c="${esc(r[2])}">주소 복사</button></div><div class="fts">${Object.entries(CATS).map(([c,C])=>`<button type="button" class="ft" data-f="${esc(key(r))}" data-ct="${c}" aria-expanded="false">${C.i} ${C.t}</button>`).join("")}</div><div class="fp" data-p="${esc(key(r))}" hidden><div class="kz"></div></div>`:""}</article>`}).join(""):`<div class="empty">조건에 맞는 장소가 없어요. 검색어나 필터를 바꿔 보세요.</div>`;
@@ -292,6 +349,7 @@ ${nav?`<div class="btns"><a class="k" data-lk="${esc(key(r))}" href="${kUrl(r)}"
 $("list").onclick=e=>{
   const s=e.target.closest(".star");
   if(s){const k=s.dataset.k;fav.has(k)?fav.delete(k):fav.add(k);try{localStorage.setItem("fishfav",JSON.stringify([...fav]))}catch(x){}s.setAttribute("aria-pressed",fav.has(k));if(st.r==="★ 즐겨찾기")draw();return}
+  const lw=e.target.closest("[data-law]");if(lw){const r=D.find(x=>key(x)===lw.dataset.lk2);if(r)openLaw(r,lw.dataset.law);return}
   const mb=e.target.closest("[data-m]");
   if(mb){const box=mb.parentElement;box.querySelectorAll("[data-more]").forEach(x=>x.hidden=false);mb.remove();return}
   const fb=e.target.closest("[data-f]");
@@ -316,7 +374,7 @@ const f1=v=>v==null||isNaN(v)?"–":(+v).toFixed(1);
 function wxNow(r){const w=WN[r];if(!w)return `<div class="wsm">불러오는 중…</div>`;
   if(w.err)return `<div class="wsm">날씨를 못 불러왔어요 (${esc(WERR||"알 수 없음")}, 주소: ${esc(location.protocol)}). 크롬·사파리로 직접 열었는지 확인해 주세요.</div>`;
   const a=w.a||{},m=w.m||{};
-  return `<div class="wn"><div class="${a.wind_speed_10m>=9?"hi":""}">바람 ${dname(a.wind_direction_10m)}<b>${f1(a.wind_speed_10m)} m/s</b></div><div class="${a.wind_gusts_10m>=14?"hi":""}">돌풍<b>${f1(a.wind_gusts_10m)} m/s</b></div><div class="${m.wave_height>=2?"hi":""}">파고<b>${f1(m.wave_height)} m</b></div><div>파주기<b>${f1(m.wave_period)} 초</b></div><div>수온<b>${f1(m.sea_surface_temperature)}°</b></div><div>기온<b>${f1(a.temperature_2m)}°</b></div></div><div class="wsm">${esc(WX[r][2])} · ${esc((a.time||"").slice(11,16))} 기준 · 예보모델 값</div>`}
+  return `<div class="wn"><div class="${a.wind_speed_10m>=9?"hi":""}">바람 ${dname(a.wind_direction_10m)}<b>${f1(a.wind_speed_10m)} m/s</b></div><div class="${a.wind_gusts_10m>=14?"hi":""}">순간최대<b>${f1(a.wind_gusts_10m)} m/s</b></div><div class="${m.wave_height>=2?"hi":""}">파고<b>${f1(m.wave_height)} m</b></div><div>파주기<b>${f1(m.wave_period)} 초</b></div><div>수온<b>${f1(m.sea_surface_temperature)}°</b></div><div>기온<b>${f1(a.temperature_2m)}°</b></div></div><div class="wsm">${esc(WX[r][2])} · ${esc((a.time||"").slice(11,16))} 기준 · 예보모델 값</div>`}
 
 const DAYN=["오늘","내일","모레"];
 function slots(w){const ah=w.ah,mh=w.mh;if(!ah||!ah.time)return [];const out=[];
@@ -328,12 +386,12 @@ function fcHtml(r){const w=WN[r];if(!w||w.err)return "";const ss=slots(w);if(!ss
   const daily=days.map((d,i)=>{const day=ss.filter(s=>s.d===d&&s.h>=3&&s.h<=21);if(!day.length)return "";
     const mx=k=>Math.max(...day.map(s=>s[k]).filter(v=>v!=null));const ws=mx("ws"),wg=mx("wg"),wvs=day.map(s=>s.wv).filter(v=>v!=null),wv=wvs.length?Math.max(...wvs):null;
     const [g,c]=grade(ws,wg,wv);
-    return `<div class="fd2"><b>${DAYN[i]}</b><span class="s ${c}" style="padding:1px 6px;border-radius:6px">${g}</span><span class="fv"><span>바람 ${f1(ws)}</span><span>돌풍 ${f1(wg)}</span><span>파고 ${wv==null?"–":f1(wv)}m</span></span></div>`}).join("");
+    return `<div class="fd2"><b>${DAYN[i]}</b><span class="s ${c}" style="padding:1px 6px;border-radius:6px">${g}</span><span class="fv"><span>바람 ${f1(ws)}</span><span>순간최대 ${f1(wg)}</span><span>파고 ${wv==null?"–":f1(wv)}m</span></span></div>`}).join("");
   let hourly="";
   if(st.r===r){const now=Date.now();const hs=ss.filter(s=>new Date(s.t+":00+09:00").getTime()>=now-3*3600e3).slice(0,16);
     hourly=`<div class="fct" style="margin-top:8px">시간별 예보 · 옆으로 밀어 보기 →</div><div class="scroll"><table class="ht"><tr><th>시간</th>${hs.map(s=>`<th>${s.d===days[0]?"":(s.d===days[1]?"내일 ":"모레 ")}${s.h}시</th>`).join("")}</tr>
 <tr><td>바람</td>${hs.map(s=>`<td>${dname(s.wd)}<br><b>${f1(s.ws)}</b></td>`).join("")}</tr>
-<tr><td>돌풍</td>${hs.map(s=>`<td>${f1(s.wg)}</td>`).join("")}</tr>
+<tr><td>순간최대</td>${hs.map(s=>`<td>${f1(s.wg)}</td>`).join("")}</tr>
 <tr><td>파고</td>${hs.map(s=>`<td>${s.wv==null?"–":f1(s.wv)}</td>`).join("")}</tr>
 <tr><td>비%</td>${hs.map(s=>`<td>${s.pp==null?"–":s.pp}</td>`).join("")}</tr></table></div>`}
   return `<div class="fc"><div class="fct">3일 예보 · 낮 시간 최대값 (m/s, m)</div>${daily}${hourly}</div>`}
