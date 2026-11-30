@@ -369,11 +369,12 @@ async function dpFill(r,la,lo){const els=[...document.querySelectorAll(".dpi")].
 
 /* ===== 낚시 뉴스 (시트 '뉴스' 탭 = 구글뉴스 RSS) ===== */
 let NW=[],NWI=0,NWT=null;
-const ago=s=>{const d=new Date(String(s).replace(" ","T")+":00+09:00");if(isNaN(d))return "";const m=(Date.now()-d)/60000;return m<60?Math.max(1,Math.round(m))+"분 전":m<1440?Math.round(m/60)+"시간 전":Math.round(m/1440)+"일 전"};
+const nd=s=>{s=String(s);let d=/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(s)?new Date(s.replace(" ","T")+":00+09:00"):new Date(s);return isNaN(d)?0:+d};
+const ago=s=>{const d=new Date(nd(s));if(!+d)return "";if(isNaN(d))return "";const m=(Date.now()-d)/60000;return m<60?Math.max(1,Math.round(m))+"분 전":m<1440?Math.round(m/60)+"시간 전":Math.round(m/1440)+"일 전"};
 const nsplit=t=>{const i=String(t).lastIndexOf(" - ");return i>0?[t.slice(0,i),t.slice(i+3)]:[t,""]};
 async function loadNews(){try{const res=await fetch(`https://docs.google.com/spreadsheets/d/${SID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent("뉴스")}&range=A2:C40`);if(!res.ok)return;
   const rows=csv(await res.text()).filter(x=>x[0]&&/^https?:/.test(x[1]||"")&&!/^#/.test(x[0]));if(!rows.length)return;
-  rows.sort((a,b)=>String(b[2]).localeCompare(String(a[2])));NW=rows.slice(0,20);
+  rows.sort((a,b)=>nd(b[2])-nd(a[2]));NW=rows.slice(0,20);
   $("nlist").innerHTML=NW.map((r,i)=>{const [h,s]=nsplit(r[0]);return `<li><span class="nr${i<3?" top":""}">${i+1}</span><a href="${esc(r[1])}" target="_blank" rel="noopener">${esc(h)}<small>${esc(s)}${r[2]?" · "+esc(ago(r[2])):""}</small></a></li>`}).join("");
   $("news").hidden=false;const sh=()=>{const i=NWI%NW.length,[h]=nsplit(NW[i][0]),el=$("nh");el.classList.remove("roll");void el.offsetWidth;el.innerHTML=`<span class="nr${i<3?" top":""}">${i+1}</span><span class="nt2">${esc(h)}</span>`;el.classList.add("roll");NWI++};sh();clearInterval(NWT);NWT=setInterval(()=>{if(!$("news").open&&!document.hidden)sh()},3000)}catch(e){}}
 
