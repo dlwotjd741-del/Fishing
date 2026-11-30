@@ -90,6 +90,18 @@ button.s i{font-style:normal;opacity:.6;font-size:12px}
 .ft .ar{margin-left:auto;transition:transform .2s}
 .ft[aria-expanded="true"] .ar{transform:rotate(180deg)}
 [hidden]{display:none!important}
+.jh{background:var(--bg);border-radius:10px;padding:6px 10px;font-size:13px}
+.jh summary{cursor:pointer;font-weight:700;list-style:none}.jh summary::-webkit-details-marker{display:none}
+.jh summary small{font-weight:400;color:var(--mute)}.jh summary::after{content:" ▾";color:var(--mute)}.jh[open] summary::after{content:" ▴"}
+.jh ul{margin:6px 0 2px;padding-left:16px}.jh li{margin:4px 0;line-height:1.5}
+.jh .jd{font-weight:700;margin-right:6px}.jh .jt{font-size:11px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:0 5px;margin-right:6px}
+.jh .jt.w{background:var(--nobg);color:var(--no);border-color:transparent}
+.jh a{color:var(--sea2);font-size:12px}.jh .sm{font-size:11px;color:var(--mute);margin:4px 0 0}
+.fish{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;font-size:12.5px}
+.fish .fl{font-weight:700;color:var(--ink);margin-right:2px}
+.fish .fo{background:var(--sea2);color:#fff;border-radius:999px;padding:2px 9px;font-weight:700}
+.fish .ff{background:var(--bg);color:var(--mute);border-radius:999px;padding:2px 9px}
+.fish .fx{width:100%;font-size:11px;color:var(--mute)}
 .cw{display:flex;flex-direction:column;gap:4px;background:var(--bg,#f3f6f9);border-radius:10px;padding:8px 10px;font-size:13px}
 .cw .pgr{display:flex;gap:6px;flex-wrap:wrap}
 .cw .pg{display:inline-block;padding:2px 8px;border-radius:7px;font-size:12px;font-weight:700}
@@ -329,6 +341,33 @@ function openLaw(r,w){const bg=document.createElement("div");bg.className="lawbg
   box.addEventListener("touchmove",e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;if(dy>0&&(box.scrollTop<=0||drag)){drag=true;e.preventDefault();box.style.transform=`translateY(${dy}px)`;bg.style.background=`rgba(0,0,0,${Math.max(0,.53-dy/600)})`}else if(!drag){y0=null}},{passive:false});
   box.addEventListener("touchend",()=>{if(y0==null)return;y0=null;if(drag&&dy>90)close();else{box.style.transition="transform .2s";box.style.transform="";bg.style.background=""}drag=false});
   document.body.appendChild(bg);box.style.transform="translateY(100%)";requestAnimationFrame(()=>{box.style.transition="transform .22s ease-out";box.style.transform=""})}
+
+const FISH={"감성돔":[10,11,12,1,2,3],"벵에돔":[6,7,8,9,10,11],"볼락":[11,12,1,2,3,4],"우럭":[4,5,6,7,8,9,10,11],"학꽁치":[10,11,12,1,2,3],"고등어":[7,8,9,10,11],"전갱이":[7,8,9,10,11],"무늬오징어":[5,6,9,10,11],"갑오징어":[3,4,5,9,10,11],"갈치":[8,9,10,11],"삼치":[9,10,11,12],"방어·부시리":[6,7,8,9,10,11,12],"가자미":[11,12,1,2,3,4,5],"도다리":[2,3,4,5],"보리멸":[6,7,8,9],"노래미":[10,11,12,1,2,3],"농어":[5,6,7,8,9,10],"주꾸미":[9,10,11],"전어":[8,9,10],"도루묵":[11,12],"임연수어":[12,1,2,3],"숭어":[10,11,12,1,2,3,4]};
+const ZONE={"동해북부":["가자미","임연수어","도루묵","고등어","학꽁치","우럭","노래미","방어·부시리","삼치","전갱이","숭어"],
+"동해남부":["감성돔","벵에돔","볼락","학꽁치","고등어","전갱이","무늬오징어","방어·부시리","삼치","가자미","노래미","우럭","농어","보리멸","숭어"],
+"남해동부":["감성돔","벵에돔","볼락","우럭","학꽁치","고등어","전갱이","무늬오징어","갑오징어","갈치","삼치","노래미","도다리","농어","보리멸","숭어"],
+"남해서부":["감성돔","볼락","우럭","갈치","갑오징어","주꾸미","무늬오징어","농어","도다리","노래미","전어","숭어","학꽁치"]};
+const RZ=r=>/삼척|강릉|속초/.test(r)?"동해북부":/울산|경주|포항|영덕|울진/.test(r)?"동해남부":/남해|여수/.test(r)?"남해서부":"남해동부";
+const TYPEF={rock:["감성돔","벵에돔","볼락","무늬오징어","방어·부시리","농어","노래미","우럭","임연수어","학꽁치"],
+port:["학꽁치","고등어","전갱이","볼락","감성돔","갈치","무늬오징어","갑오징어","주꾸미","가자미","노래미","우럭","도루묵","삼치","임연수어"],
+beach:["가자미","보리멸","도다리","숭어","감성돔","삼치","농어"],river:["전어","숭어","농어","감성돔"]};
+function fishFor(r){if(String(r[4]).startsWith("불가")&&String(r[5]).startsWith("불가"))return [];
+  const k=String(r[3])+" "+r[1],z=ZONE[RZ(r[0])];
+  const ty=/하구|포구|하천/.test(k+r[7])&&!/항/.test(r[1])?"river":/해수욕장|해변|해안$/.test(String(r[3]))?"beach":/갯바위|섬|해안/.test(k)?"rock":"port";
+  const note=Object.keys(FISH).filter(f=>String(r[7]).includes(f.split("·")[0]));
+  const list=[...new Set([...note,...TYPEF[ty].filter(f=>z.includes(f))])].slice(0,7);return list}
+function fishHtml(r){const L=fishFor(r);if(!L.length)return "";const m=new Date().getMonth()+1;
+  const on=L.filter(f=>FISH[f].includes(m)),off=L.filter(f=>!FISH[f].includes(m));
+  return `<div class="fish"><span class="fl">🐟 대상어종</span>${on.map(f=>`<span class="fo">${f}</span>`).join("")}${off.map(f=>`<span class="ff">${f}</span>`).join("")}${on.length?`<span class="fx">진한 색 = ${m}월 시즌 · 권역·지형 기준 일반 정보</span>`:`<span class="fx">권역·지형 기준 일반 정보</span>`}</div>`}
+
+let JH=[["통영·고성", "2026-11-26", "선상(덴마)", "통영 내만권 감성돔·학꽁치 조황. 11/22엔 4짜(40cm급) 감성돔과 학꽁치 쿨러 조과", "바낙 점주조황(유영호)", "https://banak.co.kr/board/board.jsp"], ["통영·고성", "2026-11-21", "선상", "경남 고성 감성돔 조황", "바낙 점주조황(주인호)", "https://banak.co.kr/board/board.jsp"], ["통영·고성", "2026-11월 말", "선상·갯바위", "통영 감성돔 55~56cm 대물 외 마릿수, 욕지권 감성돔·벵에돔·밤볼락", "인낚 점주·선장 조황", "https://www.innak.kr/"], ["통영·고성", "2026-11-26", "안내", "통영시 겨울 낚시 어종 안내: 감성돔·볼락·삼치·광어·도미. 연화도·좌사리 볼락·감성돔, 곤리도·추도 감성돔", "통영시 발표(한국사회복지저널 보도)", "https://www.ksw-news.com/news/articleView.html?idxno=3067808"], ["거제", "2026-11-09", "선상", "거제 먼바다 흘림 감성돔 마릿수, 매물도권 볼락 쿨러 조황", "인낚 점주·선장 조황", "https://www.innak.kr/"], ["창원·진해", "2026-11월 말", "선상", "진해 감성돔 흘림낚시 48cm 외 마릿수", "인낚 점주·선장 조황", "https://www.innak.kr/"], ["남해·사천·하동", "2026-11-10", "갯바위·선상", "남해 '점점 많아지는 4짜 감성돔', 사천 내만권 감성돔 호조", "인낚 점주·선장 조황", "https://www.innak.kr/"], ["남해·사천·하동", "2026-11-06", "선상", "삼천포 낮볼락 조황", "인낚 점주·선장 조황", "https://www.innak.kr/"], ["남해·사천·하동", "2026-11-22", "선상", "삼천포 돌문어·주꾸미 출조", "바낙 점주조황(덕성호)", "https://banak.co.kr/board/board.jsp"], ["여수·광양", "2026-11-01", "선상", "여수 백야항 주꾸미·갑오징어 좋은 조황, 11/7~14 갑오징어 물때 출조", "여수 스카이호 조황", "https://skyho.sunsang24.com/ship/board"], ["부산", "2026-11-06", "선상", "기장(일광) 우럭·열기 탐사 조황, 갈치 출조 모집", "인낚 점주·선장 조황", "https://www.innak.kr/"], ["부산", "2026-11-29", "주의", "부산 해안 너울로 높은 물결이 갯바위·방파제를 넘는 곳 있음, 순간풍속 15m/s 이상", "부산기상청(뉴시스 보도)", "https://m.news.nate.com/view/20261129n01862"], ["울산/경주/포항/영덕/울진", "2025-11-24", "작년 같은 시기", "(작년 참고) 감포권 감성돔은 방파제에서 해거름~야간 낱마리, 외항 학꽁치 10~30수, 원투로 노래미·쏨뱅이. 벵에돔은 부진", "인낚(감포 동경주낚시, 2025)", "https://innak.kr/bbs/board.php?bo_table=D02_2025&wr_id=11714"], ["삼척·동해/강릉·양양/속초·고성", "2026-11-30", "주의", "동해중부·동해남부 북쪽 먼바다 풍랑주의보, 동해안 건조·강풍. 최근 연안 조황 기사는 못 찾음", "재경일보(기상청 특보)", "https://news.jkn.co.kr/post/1132279"]];
+function jhFor(r){const L=JH.filter(j=>String(j[0]).split("/").map(s=>s.trim()).includes(r[0]));return L.sort((a,b)=>String(b[1]).localeCompare(String(a[1])))}
+const jd=d=>{d=String(d);const y=String(new Date().getFullYear());return d.startsWith(y)?d.slice(5).replace("-","/"):d.replace(/^(\d{4})-/,"$1.").replace("-",".")};
+function jhHtml(r){if(String(r[4]).startsWith("불가")&&String(r[5]).startsWith("불가"))return "";const L=jhFor(r);if(!L.length)return "";
+  const row=j=>`<li><span class="jd">${esc(jd(j[1]))}</span><span class="jt${/주의/.test(j[2])?" w":""}">${esc(j[2])}</span>${esc(j[3])} <a href="${esc(j[5]||"#")}" target="_blank" rel="noopener">${esc(j[4])} ›</a></li>`;
+  return `<details class="jh"><summary>📋 ${esc(r[0])} 최근 조황 <small>${L.length}건 · ${esc(jd(L[0][1]))}</small></summary><ul>${L.map(row).join("")}</ul><p class="sm">점주·선장·기사 조황 요약(권역 단위). 선상 조황은 방파제·갯바위와 다를 수 있어요.</p></details>`}
+async function loadJH(){try{const res=await fetch(`https://docs.google.com/spreadsheets/d/${SID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent("조황")}&range=A2:F300`);if(!res.ok)return;
+  const rows=csv(await res.text()).filter(x=>x[0]&&x[3]);if(rows.length){JH=rows;draw()}}catch(e){}}
 let IO=null;
 function watchCards(){try{if(IO)IO.disconnect();IO=new IntersectionObserver(es=>{for(const en of es){if(!en.isIntersecting)continue;const p=en.target;IO.unobserve(p);const r=D.find(x=>key(x)===p.dataset.w);if(r)portWx(r,p)}},{rootMargin:"200px"});
   document.querySelectorAll(".cw").forEach(p=>IO.observe(p))}catch(e){}}
@@ -350,7 +389,7 @@ function draw(){drawWx();if(!TYPE.includes(st.t))st.t="전체";
 <div class="ad">${esc(r[2])}</div>
 <div class="st"><button type="button" class="s ${a}" data-law="now" data-lk2="${esc(key(r))}">지금 <i>ⓘ</i><b>${esc(r[4])}</b></button><button type="button" class="s ${b}" data-law="fut" data-lk2="${esc(key(r))}">2027.4.22~ <i>ⓘ</i><b>${esc(r[5])}</b></button></div>
 <div class="cw" data-w="${esc(key(r))}">${PW[key(r)]?pwHtml(PW[key(r)].w):pwHtml(null)}</div>
-<div class="meta">${esc(r[3])} · ${esc(r[6])}</div>${r[7]?`<div class="nt">${esc(r[7])}</div>`:""}
+${fishHtml(r)}${jhHtml(r)}<div class="meta">${esc(r[3])} · ${esc(r[6])}</div>${r[7]?`<div class="nt">${esc(r[7])}</div>`:""}
 ${nav?`<div class="btns"><a class="k" data-lk="${esc(key(r))}" href="${kUrl(r)}" target="_blank" rel="noopener">카카오맵</a><a class="n" data-ln="${esc(key(r))}" href="${nUrl(r)}" target="_blank" rel="noopener">네이버지도</a><button type="button" data-c="${esc(r[2])}">주소 복사</button></div><div class="fts">${Object.entries(CATS).map(([c,C])=>`<button type="button" class="ft" data-f="${esc(key(r))}" data-ct="${c}" aria-expanded="false">${C.i} ${C.t}</button>`).join("")}</div><div class="fp" data-p="${esc(key(r))}" hidden><div class="kz"></div></div>`:""}</article>`}).join(""):`<div class="empty">조건에 맞는 장소가 없어요. 검색어나 필터를 바꿔 보세요.</div>`;
   watchCards();
 }
@@ -427,7 +466,7 @@ async function loadSheet(){try{const all=[];
 
 async function loadFood(){try{const res=await fetch(`https://docs.google.com/spreadsheets/d/${SID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent("맛집")}&range=A2:G300`);if(!res.ok)return;
   const rows=csv(await res.text()).filter(x=>x[0]&&x[2]);if(rows.length>=5){FOOD=rows.map(x=>Array.from({length:7},(_,i)=>x[i]||""));draw()}}catch(e){}}
-draw();setInterval(()=>{if(!document.hidden)watchCards()},600000);loadSheet();
+draw();setInterval(()=>{if(!document.hidden)watchCards()},600000);loadSheet();loadJH();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)watchCards()});
 
 }
