@@ -71,6 +71,9 @@ main{padding:6px max(4vw,14px) 40px;display:grid;grid-template-columns:repeat(au
 .btns .m{background:#ff6a13;color:#fff;border-color:#ff6a13}
 .btns .m[aria-expanded=true]{background:#c44f0a}
 .ft{display:flex;align-items:center;gap:6px;width:100%;margin-top:6px;font:inherit;font-size:14px;font-weight:700;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:42px;cursor:pointer;text-align:left}
+.fts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+.fts .ft{justify-content:center;margin:0;padding:9px 2px;font-size:13px}
+.fts .ft[aria-expanded="true"]{background:var(--sea2);color:#fff;border-color:var(--sea2)}
 .ft small{color:var(--mute);font-weight:400}
 .ft .ar{margin-left:auto;transition:transform .2s}
 .ft[aria-expanded="true"] .ar{transform:rotate(180deg)}
@@ -194,17 +197,22 @@ function kGeo(r){return new Promise(res=>{const ps=new kakao.maps.services.Place
   const reg=r[0].includes("·")?(String(r[2]).split(" ")[1]||"").replace(/[시군]$/,""):r[0];const q=nav.includes(reg)?nav:nav+" "+reg;
   ps.keywordSearch(q,(d,s)=>{if(s===kakao.maps.services.Status.OK&&d.length)return res({x:d[0].x,y:d[0].y,ad:d[0].road_address_name||d[0].address_name||""});
     const g=new kakao.maps.services.Geocoder();g.addressSearch(String(r[2]).replace(/\(.*?\)|일대|일원/g,"").trim(),(a,s2)=>{if(s2===kakao.maps.services.Status.OK&&a.length)res({x:a[0].x,y:a[0].y,ad:(a[0].road_address&&a[0].road_address.address_name)||a[0].address_name||""});else res(null)})})})}
-function kFood(pos){return new Promise(res=>{const ps=new kakao.maps.services.Places();const all=[];
-  const cb=(d,s,pg)=>{if(s===kakao.maps.services.Status.OK)all.push(...d);if(s===kakao.maps.services.Status.OK&&pg&&pg.hasNextPage&&all.length<45)pg.nextPage();else res(all)};
-  ps.categorySearch("FD6",cb,{location:new kakao.maps.LatLng(pos.y,pos.x),radius:3000,sort:kakao.maps.services.SortBy.DISTANCE})})}
-async function nearby(r,p){const k=key(r);const set=h=>{const x=p.querySelector(".kz");if(x)x.innerHTML=h;else p.insertAdjacentHTML("beforeend",`<div class="kz">${h}</div>`);const f=p.querySelector(".fh:last-of-type");};
-  if(!(await kakaoReady())){set(`<h4 class="fh">카카오 지도 연결이 안 돼서 주변 음식점을 못 불러왔어요</h4>`);return}
-  try{let list=KC[k];if(!list){const pos=await geo(r);if(!pos){set(`<h4 class="fh">이 장소 위치를 찾지 못했어요</h4>`);return}list=await kFood(pos);KC[k]=list}
-    if(!list.length){set(`<h4 class="fh">반경 3km 안에 등록된 음식점이 없어요</h4>`);return}
-    set(`<h4 class="fh">반경 3km 음식점 ${list.length}곳 · 가까운 순</h4><div class="kl">`+list.map((d,i)=>{const cat=String(d.category_name||"").split(">").pop().trim();const dist=+d.distance;
+const CATS={fd:{c:"FD6",n:"음식점",i:"🍚",t:"식당"},cf:{c:"CE7",n:"카페",i:"☕",t:"카페"},fs:{q:["낚시점","낚시방","낚시용품"],n:"낚시방",i:"🎣",t:"낚시방"},cs:{c:"CS2",n:"편의점",i:"🏪",t:"편의점"}};
+function kFood(pos,ct="fd"){const C=CATS[ct];return new Promise(res=>{const ps=new kakao.maps.services.Places();const all=[];
+  const cb=(d,s,pg)=>{if(s===kakao.maps.services.Status.OK)all.push(...d);if(s===kakao.maps.services.Status.OK&&pg&&pg.hasNextPage&&all.length<45)pg.nextPage();else res(all.sort((a,b)=>+a.distance-+b.distance))};
+  const o={location:new kakao.maps.LatLng(pos.y,pos.x),radius:C.q?10000:3000,sort:kakao.maps.services.SortBy.DISTANCE};
+  if(!C.q){ps.categorySearch(C.c,cb,o);return}
+  const one=q=>new Promise(r2=>{const acc=[];const cb2=(d,s,pg)=>{if(s===kakao.maps.services.Status.OK)acc.push(...d);if(s===kakao.maps.services.Status.OK&&pg&&pg.hasNextPage&&acc.length<45)pg.nextPage();else r2(acc)};ps.keywordSearch(q,cb2,o)});
+  Promise.all(C.q.map(one)).then(rs=>{const m=new Map();rs.flat().forEach(d=>m.set(d.id||d.place_name+d.x,d));let L=[...m.values()];
+    const f=L.filter(d=>/낚시/.test((d.category_name||"")+d.place_name)&&!/낚시터|낚시카페|실내낚시/.test(d.category_name||""));res((f.length?f:L).sort((a,b)=>+a.distance-+b.distance).slice(0,45))})})}
+async function nearby(r,p,ct="fd"){const k=key(r)+"|"+ct;const C=CATS[ct];const R=C.q?"10km":"3km";const set=h=>{const x=p.querySelector(".kz");if(x)x.innerHTML=h;else p.insertAdjacentHTML("beforeend",`<div class="kz">${h}</div>`);const f=p.querySelector(".fh:last-of-type");};
+  if(!(await kakaoReady())){set(`<h4 class="fh">카카오 지도 연결이 안 돼서 주변 ${C.n}을 못 불러왔어요</h4>`);return}
+  try{let list=KC[k];if(!list){const pos=await geo(r);if(!pos){set(`<h4 class="fh">이 장소 위치를 찾지 못했어요</h4>`);return}list=await kFood(pos,ct);KC[k]=list}
+    if(!list.length){set(`<h4 class="fh">반경 ${R} 안에 등록된 ${C.n}이 없어요</h4>`);return}
+    set(`<h4 class="fh">반경 ${R} ${C.n} ${list.length}곳 · 가까운 순</h4><div class="kl">`+list.map((d,i)=>{const cat=String(d.category_name||"").split(">").pop().trim();const dist=+d.distance;
       const u=d.place_url?String(d.place_url).replace(/^http:/,"https:"):`https://map.kakao.com/link/map/${encodeURIComponent(d.place_name)},${d.y},${d.x}`;
       return `<div class="kr"${i>=10?" data-more hidden":""}><a class="kn" href="${esc(u)}" target="_blank" rel="noopener">${esc(d.place_name)} <span>›</span></a><span class="d">${dist>=1000?(dist/1000).toFixed(1)+"km":dist+"m"}</span><span>${esc(cat)} · ${esc(d.road_address_name||d.address_name||"")}</span><span>${d.phone?`<a href="tel:${esc(d.phone)}">${esc(d.phone)}</a>`:""}</span></div>`}).join("")+`</div>`+(list.length>10?`<button type="button" class="mb" data-m="1">전체 ${list.length}곳 보기</button>`:""))
-  }catch(e){set(`<h4 class="fh">주변 음식점을 불러오다 오류가 났어요</h4>`)}}
+  }catch(e){set(`<h4 class="fh">주변 ${CATS[ct].n}을 불러오다 오류가 났어요</h4>`)}}
 
 
 
@@ -278,7 +286,7 @@ function draw(){drawWx();if(!TYPE.includes(st.t))st.t="전체";
 <div class="st"><div class="s ${a}">지금<b>${esc(r[4])}</b></div><div class="s ${b}">2027.4.22~<b>${esc(r[5])}</b></div></div>
 <div class="cw" data-w="${esc(key(r))}">${PW[key(r)]?pwHtml(PW[key(r)].w):pwHtml(null)}</div>
 <div class="meta">${esc(r[3])} · ${esc(r[6])}</div>${r[7]?`<div class="nt">${esc(r[7])}</div>`:""}
-${nav?`<div class="btns"><a class="k" data-lk="${esc(key(r))}" href="${kUrl(r)}" target="_blank" rel="noopener">카카오맵</a><a class="n" data-ln="${esc(key(r))}" href="${nUrl(r)}" target="_blank" rel="noopener">네이버지도</a><button type="button" data-c="${esc(r[2])}">주소 복사</button></div><button type="button" class="ft" data-f="${esc(key(r))}" aria-expanded="false">🍚 주변 식당 <small>가까운 순</small><span class="ar">▾</span></button><div class="fp" data-p="${esc(key(r))}" hidden><div class="kz"><h4 class="fh">반경 3km 음식점 · 불러오는 중…</h4></div></div>`:""}</article>`}).join(""):`<div class="empty">조건에 맞는 장소가 없어요. 검색어나 필터를 바꿔 보세요.</div>`;
+${nav?`<div class="btns"><a class="k" data-lk="${esc(key(r))}" href="${kUrl(r)}" target="_blank" rel="noopener">카카오맵</a><a class="n" data-ln="${esc(key(r))}" href="${nUrl(r)}" target="_blank" rel="noopener">네이버지도</a><button type="button" data-c="${esc(r[2])}">주소 복사</button></div><div class="fts">${Object.entries(CATS).map(([c,C])=>`<button type="button" class="ft" data-f="${esc(key(r))}" data-ct="${c}" aria-expanded="false">${C.i} ${C.t}</button>`).join("")}</div><div class="fp" data-p="${esc(key(r))}" hidden><div class="kz"></div></div>`:""}</article>`}).join(""):`<div class="empty">조건에 맞는 장소가 없어요. 검색어나 필터를 바꿔 보세요.</div>`;
   watchCards();
 }
 $("list").onclick=e=>{
@@ -288,7 +296,9 @@ $("list").onclick=e=>{
   if(mb){const box=mb.parentElement;box.querySelectorAll("[data-more]").forEach(x=>x.hidden=false);mb.remove();return}
   const fb=e.target.closest("[data-f]");
   if(fb){const k=fb.dataset.f;const p=[...document.querySelectorAll(".fp")].find(x=>x.dataset.p===k);const r=D.find(x=>key(x)===k);
-    if(p&&r){const open=p.hidden;if(open&&!p.dataset.ld){p.dataset.ld=1;nearby(r,p)}p.hidden=!open;fb.setAttribute("aria-expanded",open)}return}
+    if(p&&r){const ct=fb.dataset.ct||"fd";const same=!p.hidden&&p.dataset.ct===ct;fb.parentElement.querySelectorAll(".ft").forEach(b=>b.setAttribute("aria-expanded","false"));
+      if(same){p.hidden=true;return}p.dataset.ct=ct;p.hidden=false;fb.setAttribute("aria-expanded","true");
+      p.querySelector(".kz").innerHTML=`<h4 class="fh">주변 ${CATS[ct].n} · 불러오는 중…</h4>`;nearby(r,p,ct)}return}
   const c=e.target.closest("[data-c]");
   if(c){navigator.clipboard?.writeText(c.dataset.c).then(()=>toast("주소를 복사했어요"),()=>toast(c.dataset.c))}
 };
