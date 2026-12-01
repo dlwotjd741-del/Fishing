@@ -476,6 +476,19 @@ h1{background:none!important;color:#fff!important;-webkit-background-clip:border
 header{transition:padding .25s ease,box-shadow .25s ease!important}header .sub{transition:max-height .25s ease,opacity .2s ease!important}h1{transition:font-size .25s ease!important}html{overflow-anchor:none}
 #bgs .cl{animation-duration:120s!important}#bgs .swell{animation:none!important}#bgs .sp{animation:none!important}
 #bgs .wv{animation-duration:11s!important}
+
+/* 스크롤 시 최대 축소 */
+body.scrolled header{padding:6px max(4vw,12px) 6px!important}
+body.scrolled h1{font-size:16px!important;margin:0!important;gap:7px}
+body.scrolled h1 .logo{width:24px!important;height:24px!important;border-radius:8px!important}
+body.scrolled h1 .logo svg{width:14px;height:14px}
+body.scrolled .tchip,body.scrolled #tslot,body.scrolled .hsea,body.scrolled .hsun,body.scrolled #top3,body.scrolled #wbar{display:none!important}
+body.scrolled .srch{margin-top:6px!important}
+body.scrolled .srch input{min-height:36px!important;padding-top:7px!important;padding-bottom:7px!important;font-size:14px!important;border-radius:11px!important}
+body.scrolled .srch button{min-height:36px!important}
+body.scrolled .chips{margin-top:6px!important;padding:2px!important}
+body.scrolled .chip{min-height:30px!important;padding:4px 11px!important;font-size:13px!important}
+.srch input,.chip,h1 .logo{transition:all .2s ease}
 #gbw .gbf{box-shadow:0 8px 24px rgba(6,16,40,.12)}
 
 .c .mini,.c .chev{display:none}
