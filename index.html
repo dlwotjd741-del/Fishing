@@ -410,6 +410,7 @@ body.gbmode .tide,body.gbmode .news,body.gbmode .fpanel,body.gbmode .wx,body.gbm
 .sbr{display:flex;align-items:center;gap:8px;font-size:12.5px;margin:4px 0}.sbr .sl{flex:none;width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sbr .st{flex:1;height:10px;background:var(--bg);border-radius:5px;overflow:hidden}.sbr .st i{display:block;height:100%;background:#2b6cb0;border-radius:5px}.sbr .st i.c1{background:#3ddc84}.sbr .st i.c2{background:#8e8e93}.sbr .st i.c3{background:#5a7bd5}.sbr b{flex:none;min-width:30px;text-align:right}
 .srp{display:flex;align-items:center;gap:6px;padding:8px 0;border-top:1px solid var(--line);font-size:13px}.srp>div{flex:1;min-width:0}.srp button{flex:none;border:1px solid var(--line);background:var(--bg);color:inherit;border-radius:8px;padding:5px 8px;font:inherit;font-size:12px;cursor:pointer}.srp .sdl{background:#e5484d;color:#fff;border-color:transparent}
 .scx:empty{display:none}@media (max-width:520px){.ffoot .fleg{order:9;width:100%;justify-content:flex-end;gap:12px}}
+.tabbar button[hidden]{display:none!important}@media (min-width:900px){.tabbar{width:220px!important}}
 #gbw .gbf{box-shadow:0 8px 24px rgba(6,16,40,.12)}
 
 .c .mini,.c .chev{display:none}
@@ -513,7 +514,7 @@ body.gbmode .tide,body.gbmode .news,body.gbmode .fpanel,body.gbmode .wx,body.gbm
 <main id="list"></main>
 
 <section id="gbw" hidden><div class="gbtop"><h2 id="gbtt">💬 방명록<span id="gbadm" class="gbadm" hidden>관리자</span></h2><button type="button" id="gbref" class="gbref" aria-label="새로고침"><span>↻</span> 새로고침</button><button type="button" id="gbst" class="gbref gbst" hidden>📊 통계</button><p>조황이나 현장 소식을 나눠요. 욕설·광고·개인정보는 지워질 수 있어요.</p></div><div class="gbf"><div class="gbr"><input id="gbn" maxlength="12" placeholder="닉네임" autocomplete="nickname"><input id="gbp" maxlength="20" placeholder="장소(선택) 예: 정자항" list="spotdl"><datalist id="spotdl"></datalist></div><textarea id="gbt" maxlength="300" rows="3" placeholder="조황, 현장 상황, 하고 싶은 말을 남겨 주세요 (300자)"></textarea><input id="gbh" tabindex="-1" autocomplete="off" class="gbhp" aria-hidden="true"><div class="gbr"><label class="gbph">📷 사진<input type="file" accept="image/*" id="gbimg" multiple hidden></label><span id="gbpv" class="gbpv"></span><span id="gbs" class="gbsm"></span><button type="button" id="gbsend">남기기</button></div></div><div id="gbl"></div></section>
-<nav class="tabbar" role="tablist" aria-label="보기 전환"><button type="button" id="tabList" role="tab" aria-selected="true">📋<span>목록</span></button><button type="button" id="tabMap" role="tab" aria-selected="false">🗺<span>지도</span></button><button type="button" id="tabGb" role="tab" aria-selected="false">💬<span>방명록</span></button></nav>
+<nav class="tabbar" role="tablist" aria-label="보기 전환"><button type="button" id="tabList" role="tab" aria-selected="true">📋<span>목록</span></button><button type="button" id="tabMap" role="tab" aria-selected="false" hidden>🗺<span>지도</span></button><button type="button" id="tabGb" role="tab" aria-selected="false">💬<span>방명록</span></button></nav>
 
 <footer>
   <p>'지금'은 2027.4.21까지, '2027.4.22~'는 어촌·어항법 개정(법률 제21571호) 시행 후 기준이에요. 지정 어항구역 안에서 수산동식물을 잡으면 최대 200만원 과태료가 될 수 있고, 낚시 예외는 시행령에서 정해질 예정이라 '미정'으로 표시했어요. 출입통제 표지가 있는 곳은 언제든 불가, 금어기·금지체장은 모든 장소 공통이에요.</p>
@@ -740,7 +741,7 @@ const fa=$("foldAll");const faT=()=>{fa.textContent=FOLD?"▾ 전체 펼치기":
 $("top3").onclick=e=>{const b=e.target.closest("[data-t3]");if(!b)return;$("q").value=b.dataset.t3;st.q=b.dataset.t3;draw();const a=document.querySelector("#list article");if(a){a.classList.remove("fold");OPEN.add(a.dataset.ak);watchCards();paintGb();paintSc();a.scrollIntoView({block:"start",behavior:"smooth"})}};
 {const sb=$("sortSc");const upd=()=>{sb.setAttribute("aria-pressed",SORTSC);sb.textContent=SORTSC?"🎣 점수순 ✓":"🎣 점수순"};upd();sb.onclick=()=>{SORTSC=!SORTSC;try{localStorage.setItem("fishsort",SORTSC?"sc":"")}catch(e){}upd();draw();if(SORTSC)toast("오늘 출조점수가 높은 지역부터 보여요")}}
 $("tabMap").onclick=()=>setMap(true);$("tabList").onclick=()=>setMap(false);$("tabGb").onclick=()=>setView("gb");
-setTimeout(()=>{try{const qg=new URLSearchParams(location.search).get("gb");if(qg&&/^\d+$/.test(qg)){GBFOCUS=+qg;history.replaceState(history.state,"",location.pathname);setView("gb");return}const v=localStorage.getItem("fishview");if(v==="map")setMap(true);else if(v==="gb")setView("gb")}catch(e){}},300);
+setTimeout(()=>{try{const qg=new URLSearchParams(location.search).get("gb");if(qg&&/^\d+$/.test(qg)){GBFOCUS=+qg;history.replaceState(history.state,"",location.pathname);setView("gb");return}const v=localStorage.getItem("fishview");if(v==="gb")setView("gb")}catch(e){}},300);
 $("myloc").onclick=()=>{if(!navigator.geolocation){toast("위치를 쓸 수 없어요");return}navigator.geolocation.getCurrentPosition(p=>{if(!MAP)return;const pos=new kakao.maps.LatLng(p.coords.latitude,p.coords.longitude);
   if(MEDOT)MEDOT.setMap(null);const el=document.createElement("div");el.className="me-dot";MEDOT=new kakao.maps.CustomOverlay({position:pos,content:el,yAnchor:.5,zIndex:5});MEDOT.setMap(MAP);MAP.setLevel(7);MAP.panTo(pos)},()=>toast("위치 권한을 허용해 주세요"),{enableHighAccuracy:true,timeout:8000})};
 
