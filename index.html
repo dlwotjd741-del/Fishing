@@ -473,9 +473,7 @@ h1 .h1s{font-size:11.5px;font-weight:700;letter-spacing:0;margin-left:2px;align-
 #bgs svg{transform:none!important;transition:none!important;will-change:auto!important}
 header,header *{animation:none!important}
 h1{background:none!important;color:#fff!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;filter:none!important}
-body.scrolled header{padding-top:16px!important;padding-bottom:12px!important}
-body.scrolled header .sub{max-height:none!important;opacity:1!important}
-body.scrolled h1{font-size:22px!important}
+header{transition:padding .25s ease,box-shadow .25s ease!important}header .sub{transition:max-height .25s ease,opacity .2s ease!important}h1{transition:font-size .25s ease!important}html{overflow-anchor:none}
 #bgs .cl{animation-duration:120s!important}#bgs .swell{animation:none!important}#bgs .sp{animation:none!important}
 #bgs .wv{animation-duration:11s!important}
 #gbw .gbf{box-shadow:0 8px 24px rgba(6,16,40,.12)}
@@ -1234,6 +1232,8 @@ async function loadVisit(){try{
 draw();try{const y=+sessionStorage.getItem("fishY");if(y>0)setTimeout(()=>scrollTo(0,y),50)}catch(e){}setInterval(()=>{if(!document.hidden){watchCards();loadNews();loadWx().catch(()=>{});loadPS().catch(()=>{})}},600000);loadSheet();loadJH();loadNews();loadVisit();loadWx().catch(()=>{});setTimeout(()=>gbFetch().catch(()=>{}),1500);setTimeout(()=>loadPS().catch(()=>{}),900);setTimeout(loadOffWarn,2000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)watchCards()});
 
+/* ===== 스크롤 시 헤더 줄이기 (떨림 방지: 히스테리시스) ===== */
+(()=>{let sc=false,tk=false;const f=()=>{tk=false;const y=scrollY;if(!sc&&y>200){sc=true;document.body.classList.add("scrolled")}else if(sc&&y<30){sc=false;document.body.classList.remove("scrolled")}};addEventListener("scroll",()=>{if(!tk){tk=true;requestAnimationFrame(f)}},{passive:true});f()})();
 /* ===== 푸시 알림 ===== */
 const VAPID_PUB="BKHZFTF5zh4RILIGzeFVUXUGxVLrdCm5esZZXnDzrXXBRkdDiBefCuxva7WraiYz0hU-JH5r0sQnQRAzgS1WscM";
 const PUSHOK=location.protocol==="https:"&&/github\.io$/.test(location.hostname)&&"serviceWorker" in navigator;
