@@ -489,6 +489,15 @@ body.scrolled .srch button{min-height:36px!important}
 body.scrolled .chips{margin-top:6px!important;padding:2px!important}
 body.scrolled .chip{min-height:30px!important;padding:4px 11px!important;font-size:13px!important}
 .srch input,.chip,h1 .logo{transition:all .2s ease}
+
+/* ===== 애니메이션·무거운 효과 전부 끄기 (렉 방지) ===== */
+*,*::before,*::after{animation:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+header,header *,.srch input,.chip,h1,h1 .logo,header .sub{transition:none!important}
+.gbref.spin span{animation:gbsp .8s linear infinite!important}
+#bgs{transform:translateZ(0);contain:strict}
+#bgs .wv{opacity:1!important}#bgs .v0{transform:translate(0,40px)}#bgs .v1{transform:translate(-40px,85px);opacity:.75!important}#bgs .v2{transform:translate(-80px,-10px);opacity:.5!important}
+#bgs .cl{filter:none}
+.fpanel,.gbtop,.gbrank{background:light-dark(rgba(255,255,255,.95),rgba(14,26,44,.95))!important}
 #gbw .gbf{box-shadow:0 8px 24px rgba(6,16,40,.12)}
 
 .c .mini,.c .chev{display:none}
