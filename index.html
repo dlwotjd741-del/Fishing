@@ -411,6 +411,13 @@ body.gbmode .tide,body.gbmode .news,body.gbmode .fpanel,body.gbmode .wx,body.gbm
 .srp{display:flex;align-items:center;gap:6px;padding:8px 0;border-top:1px solid var(--line);font-size:13px}.srp>div{flex:1;min-width:0}.srp button{flex:none;border:1px solid var(--line);background:var(--bg);color:inherit;border-radius:8px;padding:5px 8px;font:inherit;font-size:12px;cursor:pointer}.srp .sdl{background:#e5484d;color:#fff;border-color:transparent}
 .scx:empty{display:none}@media (max-width:520px){.ffoot .fleg{order:9;width:100%;justify-content:flex-end;gap:12px}}
 .tabbar button[hidden]{display:none!important}@media (min-width:900px){.tabbar{width:220px!important}}
+.rxb{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.rx{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--bg);color:var(--mute);border-radius:999px;padding:4px 10px;font:inherit;font-size:12.5px;cursor:pointer;transition:transform .15s}.rx span{font-weight:700}.rx.on{background:light-dark(#fff1e6,#3a2a18);border-color:#ff9a5a;color:#d35400}.rx.pop{animation:rxp .35s ease}@keyframes rxp{50%{transform:scale(1.25)}}
+.gbre .rxb{margin-top:4px}.gbre .rx{padding:2px 8px;font-size:11.5px}
+.gbrank{margin-top:10px;padding:10px;border-radius:14px;background:light-dark(rgba(255,255,255,.9),rgba(14,26,44,.85));box-shadow:0 6px 18px rgba(6,16,40,.1)}.rkh{font-weight:900;font-size:14.5px;margin-bottom:8px}.rkh span{font-weight:500;font-size:11px;color:var(--mute);margin-left:4px}
+.rkl{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.rkl::-webkit-scrollbar{display:none}.rki{flex:0 0 132px;position:relative;border:0;padding:0;background:var(--card);border-radius:12px;overflow:hidden;text-align:left;color:inherit;font:inherit;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08)}.rki img{display:block;width:100%;height:110px;object-fit:cover;background:var(--bg)}.rki em{position:absolute;top:6px;left:6px;font-style:normal;font-size:20px;line-height:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}.rki em.m3,.rki em.m4,.rki em.m5{font-size:12px;font-weight:900;color:#fff;background:rgba(0,0,0,.55);border-radius:6px;padding:2px 6px}.rki span{display:block;padding:6px 8px;font-size:12px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wb,.dst{flex:none;font-size:11px;font-weight:800;border-radius:7px;padding:2px 5px}.wb:empty,.dst:empty{display:none}.wb.w2{background:#b4232a;color:#fff}.wb.w1{background:#e5484d;color:#fff}.wb.w0{background:#ffe1d6;color:#c2410c}.dst{background:light-dark(#eef3f8,#1d2c40);color:var(--ink);font-weight:700}
+.wbar{margin-top:8px;padding:8px 10px;border-radius:12px;background:rgba(229,72,77,.18);border:1px solid rgba(255,120,120,.45);color:#fff}.wbt{font-weight:900;font-size:13.5px;margin-bottom:4px}.wbl{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:3px 0}.wbl em{font-style:normal;font-size:11.5px;font-weight:900;padding:2px 7px;border-radius:6px;background:#e5484d}.wbl em.w2{background:#8f1219}.wbl em.w0{background:#c2410c}.wbl button{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:2px 9px;font:inherit;font-size:12px;cursor:pointer}.wbs{font-size:10.5px;opacity:.8;margin-top:3px}.wbo{font-size:12px;margin:2px 0 4px;line-height:1.45}
+@media (max-width:460px){.c .top .dst:not(:empty)~.chev{display:none}.c .mini em:last-child{display:none}.c .top .nm{min-width:64px}}
 #gbw .gbf{box-shadow:0 8px 24px rgba(6,16,40,.12)}
 
 .c .mini,.c .chev{display:none}
@@ -500,20 +507,20 @@ body.gbmode .tide,body.gbmode .news,body.gbmode .fpanel,body.gbmode .wx,body.gbm
   <div class="htop"><div class="htl"><h1><span class="logo"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4l1 3H9z" fill="#fff"/><path d="M9 7h6l1.6 12H7.4z" fill="#fff"/><path d="M8.6 11h6.8l.4 3H8.2z" fill="#ff5f6d" opacity=".9"/><path d="M2 21c2.5-1.6 4.5-1.6 7 0s4.5 1.6 7 0 4.5-1.6 6 0" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></span>전국 바다낚시 지도</h1>
   <p class="sub">동·남·서해·제주·울릉 23개 권역 · <span id="src">저장된 자료(2026-11-30)</span><span class="vrow"><span id="vis" class="vis" hidden></span><button type="button" id="inst" class="inst" hidden>📲 앱 설치</button><button type="button" id="pushb" class="inst pushb" hidden>🔔 알림</button></span></p></div><div id="tslot"></div><button type="button" id="tchip" class="tchip" aria-label="물때표 보기"><span class="ti">🌊</span><b id="tchipv"></b><small>물때표</small></button></div>
   <div class="srch"><input id="q" type="search" placeholder="장소, 주소, 방파제, 갯바위…" autocomplete="off" aria-label="검색"><button id="clr" type="button">지우기</button></div>
-  <div class="chips" id="regs" role="group" aria-label="지역"></div><div id="top3" class="top3" hidden></div>
+  <div class="chips" id="regs" role="group" aria-label="지역"></div><div id="top3" class="top3" hidden></div><div id="wbar" class="wbar" hidden></div>
 </header>
 <div class="tide tt" id="tidebox"><div class="tth"><div class="tdm"><b id="mul"></b><span id="mulsub"></span></div><a href="https://www.badatime.com" target="_blank" rel="noopener">상세</a></div><div class="mstrip" id="mstrip"></div></div>
 <details class="news" id="news" hidden><summary><span class="nl">📰 실시간 낚시뉴스</span><span id="nh" class="nh"></span></summary><ol id="nlist"></ol><p class="sm">구글 뉴스 검색(바다낚시·낚시객·낚시금지·낚시어선·갯바위) 최근 2주, 시트가 1시간마다 갱신</p></details>
 <section class="fpanel" aria-label="필터">
   <div class="frow"><span class="flab">종류</span><div class="seg" id="types" role="group" aria-label="종류"></div></div>
   <div class="frow"><span class="flab">낚시</span><div class="seg" id="stats" role="group" aria-label="낚시 가능 여부"></div></div>
-  <div class="ffoot mapbar"><div class="count" id="cnt"></div><button type="button" id="sortSc" class="fold-all" aria-pressed="false">🎣 점수순</button><button type="button" id="foldAll" class="fold-all"></button><div class="fleg"><span><i style="background:#1fa463"></i>가능</span><span><i style="background:#f5a524"></i>조건부</span><span><i style="background:#e5484d"></i>불가</span></div></div>
+  <div class="ffoot mapbar"><div class="count" id="cnt"></div><button type="button" id="sortNear" class="fold-all" aria-pressed="false">📍 가까운순</button><button type="button" id="sortSc" class="fold-all" aria-pressed="false">🎣 점수순</button><button type="button" id="foldAll" class="fold-all"></button><div class="fleg"><span><i style="background:#1fa463"></i>가능</span><span><i style="background:#f5a524"></i>조건부</span><span><i style="background:#e5484d"></i>불가</span></div></div>
 </section>
 <div id="mapw" hidden><div id="map"></div><div class="mapctl"><button type="button" id="myloc">📍 내 위치</button><span id="mapst"></span></div></div>
 
 <main id="list"></main>
 
-<section id="gbw" hidden><div class="gbtop"><h2 id="gbtt">💬 방명록<span id="gbadm" class="gbadm" hidden>관리자</span></h2><button type="button" id="gbref" class="gbref" aria-label="새로고침"><span>↻</span> 새로고침</button><button type="button" id="gbst" class="gbref gbst" hidden>📊 통계</button><p>조황이나 현장 소식을 나눠요. 욕설·광고·개인정보는 지워질 수 있어요.</p></div><div class="gbf"><div class="gbr"><input id="gbn" maxlength="12" placeholder="닉네임" autocomplete="nickname"><input id="gbp" maxlength="20" placeholder="장소(선택) 예: 정자항" list="spotdl"><datalist id="spotdl"></datalist></div><textarea id="gbt" maxlength="300" rows="3" placeholder="조황, 현장 상황, 하고 싶은 말을 남겨 주세요 (300자)"></textarea><input id="gbh" tabindex="-1" autocomplete="off" class="gbhp" aria-hidden="true"><div class="gbr"><label class="gbph">📷 사진<input type="file" accept="image/*" id="gbimg" multiple hidden></label><span id="gbpv" class="gbpv"></span><span id="gbs" class="gbsm"></span><button type="button" id="gbsend">남기기</button></div></div><div id="gbl"></div></section>
+<section id="gbw" hidden><div class="gbtop"><h2 id="gbtt">💬 방명록<span id="gbadm" class="gbadm" hidden>관리자</span></h2><button type="button" id="gbref" class="gbref" aria-label="새로고침"><span>↻</span> 새로고침</button><button type="button" id="gbst" class="gbref gbst" hidden>📊 통계</button><p>조황이나 현장 소식을 나눠요. 욕설·광고·개인정보는 지워질 수 있어요.</p></div><div class="gbf"><div class="gbr"><input id="gbn" maxlength="12" placeholder="닉네임" autocomplete="nickname"><input id="gbp" maxlength="20" placeholder="장소(선택) 예: 정자항" list="spotdl"><datalist id="spotdl"></datalist></div><textarea id="gbt" maxlength="300" rows="3" placeholder="조황, 현장 상황, 하고 싶은 말을 남겨 주세요 (300자)"></textarea><input id="gbh" tabindex="-1" autocomplete="off" class="gbhp" aria-hidden="true"><div class="gbr"><label class="gbph">📷 사진<input type="file" accept="image/*" id="gbimg" multiple hidden></label><span id="gbpv" class="gbpv"></span><span id="gbs" class="gbsm"></span><button type="button" id="gbsend">남기기</button></div></div><div id="gbrank" class="gbrank" hidden></div><div id="gbl"></div></section>
 <nav class="tabbar" role="tablist" aria-label="보기 전환"><button type="button" id="tabList" role="tab" aria-selected="true">📋<span>목록</span></button><button type="button" id="tabMap" role="tab" aria-selected="false" hidden>🗺<span>지도</span></button><button type="button" id="tabGb" role="tab" aria-selected="false">💬<span>방명록</span></button></nav>
 
 <footer>
@@ -533,6 +540,11 @@ const cls=s=>s.startsWith("가능")?"ok":s.startsWith("불가")?"no":"cau";
 const col={ok:"#1fa463",cau:"#f5a524",no:"#e5484d"};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const PVS=new Set();function pvHit(k){if(PVS.has(k))return;PVS.add(k);const r=D.find(x=>key(x)===k);if(!r)return;appsUrl().then(u=>{if(u)fetch(u,{method:"POST",mode:"no-cors",body:new URLSearchParams({a:"view",s:r[1]})})}).catch(()=>{})}
+let NEAR=false,MYPOS=null;const dist=(a,b,c,d)=>hv(a,b,c,d);
+const posOf=r=>{const g=GEO0[key(r)];if(g)return g;const c=GC[key(r)];if(c)return [+c.y,+c.x];const z=WX[r[0]];return z?[z[0],z[1]]:null};
+const kmOf=r=>{if(!MYPOS)return null;const p=posOf(r);return p?dist(MYPOS[0],MYPOS[1],p[0],p[1]):null};
+const fkm=v=>v<1?Math.round(v*1000)+"m":v<10?v.toFixed(1)+"km":Math.round(v)+"km";
+function paintDist(){document.querySelectorAll(".dst[data-dk]").forEach(el=>{if(!NEAR||!MYPOS){el.textContent="";return}const r=D.find(x=>key(x)===el.dataset.dk);const v=r&&kmOf(r);el.textContent=v==null?"":fkm(v)})}
 let SORTSC=false;try{SORTSC=localStorage.getItem("fishsort")==="sc"}catch(e){}
 function paintSc(){document.querySelectorAll(".sb[data-k]").forEach(el=>{const r=D.find(x=>key(x)===el.dataset.k);const v=r?PSc(r):null;if(v==null){el.textContent="";el.className="sb";return}el.textContent=v;el.className="sb "+scCls(v);el.title="오늘 출조점수 "+v+"점 ("+scTxt(v)+")"});
   document.querySelectorAll(".scx[data-sx]").forEach(el=>{const p=PS[el.dataset.sx];if(p){el.innerHTML=scHtml(null,p.t,p.n);return}const r=D.find(x=>key(x)===el.dataset.sx);const w=r&&WN[r[0]];el.innerHTML=w?scHtml(w):""});
@@ -738,8 +750,11 @@ function setMap(on){MAPON=on;$("gbw").hidden=true;document.body.classList.remove
   if(on){mapDraw();setTimeout(()=>MAP&&MAP.relayout(),50);$("mapw").scrollIntoView({block:"start"})}}
 function goCard(r){setMap(false);setTimeout(()=>{const s=document.querySelector(`.star[data-k="${CSS.escape(key(r))}"]`);const a=s&&s.closest("article");if(a){a.scrollIntoView({behavior:"smooth",block:"start"});a.classList.add("hl");setTimeout(()=>a.classList.remove("hl"),1600)}},60)}
 const fa=$("foldAll");const faT=()=>{fa.textContent=FOLD?"▾ 전체 펼치기":"▴ 전체 접기"};faT();fa.onclick=()=>{FOLD=!FOLD;OPEN.clear();try{localStorage.setItem("fishfold",FOLD?"1":"0")}catch(e){}faT();draw()};
+$("wbar").onclick=e=>{const b=e.target.closest("[data-wr]");if(!b)return;const c=[...document.querySelectorAll("#regs .chip")].find(x=>x.dataset.v===b.dataset.wr);if(c){c.click();c.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})}};
 $("top3").onclick=e=>{const b=e.target.closest("[data-t3]");if(!b)return;$("q").value=b.dataset.t3;st.q=b.dataset.t3;draw();const a=document.querySelector("#list article");if(a){a.classList.remove("fold");OPEN.add(a.dataset.ak);watchCards();paintGb();paintSc();a.scrollIntoView({block:"start",behavior:"smooth"})}};
-{const sb=$("sortSc");const upd=()=>{sb.setAttribute("aria-pressed",SORTSC);sb.textContent=SORTSC?"🎣 점수순 ✓":"🎣 점수순"};upd();sb.onclick=()=>{SORTSC=!SORTSC;try{localStorage.setItem("fishsort",SORTSC?"sc":"")}catch(e){}upd();draw();if(SORTSC)toast("오늘 출조점수가 높은 지역부터 보여요")}}
+{const sb=$("sortSc"),nb=$("sortNear");const upd=()=>{sb.setAttribute("aria-pressed",SORTSC);sb.textContent=SORTSC?"🎣 점수순 ✓":"🎣 점수순";nb.setAttribute("aria-pressed",NEAR);nb.textContent=NEAR?"📍 가까운순 ✓":"📍 가까운순"};upd();
+  nb.onclick=()=>{if(NEAR){NEAR=false;upd();draw();return}if(!navigator.geolocation){toast("이 기기는 위치를 지원하지 않아요");return}nb.textContent="📍 위치 찾는 중…";navigator.geolocation.getCurrentPosition(p=>{MYPOS=[p.coords.latitude,p.coords.longitude];NEAR=true;SORTSC=false;try{localStorage.setItem("fishsort","")}catch(e){}upd();draw();window.scrollTo({top:$("list").offsetTop-120,behavior:"smooth"});toast("내 위치에서 가까운 순으로 보여요")},()=>{upd();toast("위치 권한이 필요해요. 브라우저 설정에서 위치를 허용해 주세요")},{enableHighAccuracy:false,timeout:10000,maximumAge:300000})};
+  sb.onclick=()=>{NEAR=false;SORTSC=!SORTSC;try{localStorage.setItem("fishsort",SORTSC?"sc":"")}catch(e){}upd();draw();if(SORTSC)toast("오늘 출조점수가 높은 지역부터 보여요")}}
 $("tabMap").onclick=()=>setMap(true);$("tabList").onclick=()=>setMap(false);$("tabGb").onclick=()=>setView("gb");
 setTimeout(()=>{try{const qg=new URLSearchParams(location.search).get("gb");if(qg&&/^\d+$/.test(qg)){GBFOCUS=+qg;history.replaceState(history.state,"",location.pathname);setView("gb");return}const v=localStorage.getItem("fishview");if(v==="gb")setView("gb")}catch(e){}},300);
 $("myloc").onclick=()=>{if(!navigator.geolocation){toast("위치를 쓸 수 없어요");return}navigator.geolocation.getCurrentPosition(p=>{if(!MAP)return;const pos=new kakao.maps.LatLng(p.coords.latitude,p.coords.longitude);
@@ -912,19 +927,19 @@ function draw(){drawWx();if(!TYPE.includes(st.t))st.t="전체";
     if(st.s==="all"&&r[4].startsWith("불가")&&r[5].startsWith("불가")&&!q)return false;
     if(q&&!(r[1]+" "+r[2]+" "+r[3]+" "+r[7]+" "+r[8]+" "+r[0]).toLowerCase().includes(q))return false;
     return true});
-  if(SORTSC){const sc=r=>{const v=PSc(r);return v==null?-1:v};out.sort((a,b)=>sc(b)-sc(a))}
+  if(NEAR&&MYPOS){const km=r=>{const v=kmOf(r);return v==null?1e9:v};out.sort((a,b)=>km(a)-km(b))}else if(SORTSC){const sc=r=>{const v=PSc(r);return v==null?-1:v};out.sort((a,b)=>sc(b)-sc(a))}
   LAST=out;if(MAPON)mapDraw();
   $("cnt").textContent=`${out.length}곳`+(st.s==="all"&&!q?" · 불가 장소는 숨김":"");
   $("list").innerHTML=out.length?out.map(r=>{
     const a=cls(r[4]),b=cls(r[5]),nav=r[8]&&r[8]!=="-"?r[8].split(" / ")[0]:"";
     const qq=encodeURIComponent((nav||r[1])+(nav&&nav.includes(r[0])?"":" "+r[0]));
-    return `<article class="c${FOLD&&!OPEN.has(key(r))?" fold":""}" data-ak="${esc(key(r))}"><div class="top"><span class="dot" style="background:${col[b]}"></span><div class="nm">${esc(r[1])}</div><span class="mini"><em class="${a}">지금 ${esc(String(r[4]).split(/[ (]/)[0])}</em><em class="${b}">27~ ${esc(String(r[5]).split(/[ (]/)[0])}</em></span><span class="gbb" data-gk="${esc(key(r))}"></span><span class="sb" data-k="${esc(key(r))}" data-rg="${esc(r[0])}"></span><span class="rg">${esc(r[0])}</span><button type="button" class="star" data-k="${esc(key(r))}" aria-pressed="${fav.has(key(r))}" aria-label="즐겨찾기">★</button><span class="chev" aria-hidden="true">▾</span></div>
+    return `<article class="c${FOLD&&!OPEN.has(key(r))?" fold":""}" data-ak="${esc(key(r))}"><div class="top"><span class="dot" style="background:${col[b]}"></span><div class="nm">${esc(r[1])}</div><span class="mini"><em class="${a}">지금 ${esc(String(r[4]).split(/[ (]/)[0])}</em><em class="${b}">27~ ${esc(String(r[5]).split(/[ (]/)[0])}</em></span><span class="gbb" data-gk="${esc(key(r))}"></span><span class="wb" data-wk="${esc(key(r))}"></span><span class="sb" data-k="${esc(key(r))}" data-rg="${esc(r[0])}"></span><span class="dst" data-dk="${esc(key(r))}"></span><span class="rg">${esc(r[0])}</span><button type="button" class="star" data-k="${esc(key(r))}" aria-pressed="${fav.has(key(r))}" aria-label="즐겨찾기">★</button><span class="chev" aria-hidden="true">▾</span></div>
 <div class="ad" data-ad="${esc(key(r))}">${esc(adOf(r))}</div>
 <div class="st"><button type="button" class="s ${a}" data-law="now" data-lk2="${esc(key(r))}">지금 <i>ⓘ</i><b>${esc(r[4])}</b></button><button type="button" class="s ${b}" data-law="fut" data-lk2="${esc(key(r))}">2027.4.22~ <i>ⓘ</i><b>${esc(r[5])}</b></button></div>
 <div class="scx" data-sx="${esc(key(r))}"></div><div class="cw" data-w="${esc(key(r))}">${PW[key(r)]?pwHtml(PW[key(r)].w):pwHtml(null)}</div><div class="gbs" data-gs="${esc(key(r))}"></div>
 ${fishHtml(r)}${`<div class="dpi" data-d="${esc(key(r))}"></div><div class="fxi" data-x="${esc(key(r))}"></div>`+jhHtml(r)}<div class="meta">${esc(r[3])} · ${esc(r[6])}</div>${r[7]?`<div class="nt">${esc(r[7])}</div>`:""}
 ${nav?`<div class="btns"><a class="k" data-lk="${esc(key(r))}" href="${kUrl(r)}" target="_blank" rel="noopener">카카오맵</a><a class="n" data-ln="${esc(key(r))}" href="${nUrl(r)}" target="_blank" rel="noopener">네이버지도</a><button type="button" data-c="${esc(r[2])}">주소 복사</button></div><div class="fts">${Object.entries(CATS).map(([c,C])=>`<button type="button" class="ft" data-f="${esc(key(r))}" data-ct="${c}" aria-expanded="false">${C.i} ${C.t}</button>`).join("")}</div><div class="fp" data-p="${esc(key(r))}" hidden><div class="kz"></div></div>`:""}</article>`}).join(""):`<div class="empty">조건에 맞는 장소가 없어요. 검색어나 필터를 바꿔 보세요.</div>`;
-  watchCards();paintSc();paintGb();
+  watchCards();paintSc();paintGb();paintWarn();paintDist();
 }
 $("list").onclick=e=>{
   const tp=e.target.closest(".c > .top");if(tp&&!e.target.closest(".star")){const a=tp.parentElement,k=a.dataset.ak;if(k){const f=a.classList.toggle("fold");f?OPEN.delete(k):OPEN.add(k);if(!f){watchCards();paintGb();pvHit(k)}}return}
@@ -994,8 +1009,23 @@ async function loadPS(){const cells=[...new Set(D.map(r=>cellOf(key(r))).filter(
     try{M=arr(await getJ(`https://marine-api.open-meteo.com/v1/marine?latitude=${la}&longitude=${lo}&cell_selection=sea&current=sea_surface_temperature&hourly=wave_height&forecast_days=2&timezone=Asia%2FSeoul`))}catch(e){}
     part.forEach((c,j)=>{const a=A&&A[j],m=M&&M[j];if(a&&a.hourly)PCW[c]={a:{},ah:a.hourly,m:(m&&m.current)||{},mh:(m&&m.hourly)||null}})}
   if(need.length){try{localStorage.setItem("pscache",JSON.stringify({t:cache&&!need.length?cache.t:Date.now(),w:PCW}))}catch(e){try{localStorage.removeItem("pscache")}catch(x){}}}
-  D.forEach(r=>{const k=key(r),c=cellOf(k),w=c&&PCW[c];if(!w)return;const km=kMul(r),t=fScore(w,0,km);if(t)PS[k]={t,n:fScore(w,1,km)}});
-  if(SORTSC)draw();else paintSc()}
+  D.forEach(r=>{const k=key(r),c=cellOf(k),w=c&&PCW[c];if(!w)return;const km=kMul(r),t=fScore(w,0,km);if(t){const wr=warnOf(w);if(wr&&wr.lv>=1&&wr.when==="오늘"){t.sc=Math.min(t.sc,wr.lv>=2?10:25)}PS[k]={t,n:fScore(w,1,km)}}});
+  if(SORTSC||NEAR)draw();else{paintSc();paintWarn()}}
+function warnOf(w){if(!w||w.err||!w.ah||!w.ah.time)return null;const ah=w.ah,mh=w.mh,now=Date.now();let run=0,mws=0,mg=0,mwv=0,first=null,lv=0;
+  ah.time.forEach((tm,i)=>{const t=Date.parse(tm+":00+09:00");if(t<now-3600e3||t>now+48*3600e3)return;const ws=ah.wind_speed_10m[i]||0,g=(ah.wind_gusts_10m||[])[i]||0,mi=mh&&mh.time?mh.time.indexOf(tm):-1,wv=mi>=0?(mh.wave_height[mi]||0):0;
+    run=ws>=14?run+1:0;mws=Math.max(mws,ws);mg=Math.max(mg,g);mwv=Math.max(mwv,wv);
+    const l=(ws>=21||wv>5)?2:((run>=3)||wv>3)?1:0;if(l>lv)lv=l;if(l&&first==null)first=t});
+  const kind=lv?"풍랑":mg>=20?"강풍":"";if(!lv&&kind)lv=.5;if(!lv)return null;
+  const d=new Date((first||now)+9*3600e3).toISOString().slice(0,10),td=new Date(now+9*3600e3).toISOString().slice(0,10);
+  return {lv,kind,txt:lv>=2?"풍랑경보급":lv>=1?"풍랑주의보급":"강풍 주의",when:first&&d!==td?"내일":"오늘",ws:mws,wv:mwv,g:mg}}
+const WRN=r=>{const c=cellOf(key(r)),w=c&&PCW[c];return w?warnOf(w):warnOf(WN[r[0]])};
+let OFFW="";async function loadOffWarn(){try{const k=fxKey();if(!k)return;const j=await getJ(`https://apis.data.go.kr/1360000/WthrWrnInfoService/getPwnStatus?serviceKey=${encodeURIComponent(k)}&dataType=JSON&numOfRows=10&pageNo=1`);
+  const it=j&&j.response&&j.response.body&&j.response.body.items&&j.response.body.items.item;const x=Array.isArray(it)?it[0]:it;if(x&&x.t6){OFFW=String(x.t6).replace(/\r/g,"");paintWarn()}}catch(e){}}
+function paintWarn(){const bar=$("wbar");if(!bar)return;const L=REGS.map(rg=>[rg,warnOf(WN[rg])]).filter(x=>x[1]);
+  const off=OFFW?OFFW.split("\n").map(t=>t.trim()).filter(t=>/풍랑|강풍|태풍/.test(t)).slice(0,4):[];
+  if(!L.length&&!off.length){bar.hidden=true}else{bar.hidden=false;const g={};L.forEach(([rg,w])=>{const k=w.txt+" ("+w.when+")";(g[k]=g[k]||[]).push(rg)});
+    bar.innerHTML=`<div class="wbt">⚠️ 기상 경고</div>${off.length?`<div class="wbo"><b>기상청 특보</b> ${off.map(esc).join("<br>")}</div>`:""}${Object.entries(g).sort((a,b)=>b[0].localeCompare(a[0])).map(([k,rs])=>`<div class="wbl"><em class="${/경보/.test(k)?"w2":/주의보/.test(k)?"w1":"w0"}">${esc(k)}</em>${rs.map(r=>`<button type="button" data-wr="${esc(r)}">${esc(r)}</button>`).join("")}</div>`).join("")}<div class="wbs">${L.length?"예보(바람·파고) 기준 자동 판단이에요. 출조 전 기상청 특보를 꼭 확인하세요.":""}</div>`}
+  document.querySelectorAll(".wb[data-wk]").forEach(el=>{const r=D.find(x=>key(x)===el.dataset.wk);const w=r&&WRN(r);if(!w){el.textContent="";el.className="wb";return}el.textContent="⚠"+(w.lv>=1?"풍랑":"강풍");el.className="wb "+(w.lv>=2?"w2":w.lv>=1?"w1":"w0");el.title=w.txt+" ("+w.when+") 풍속 최대 "+f1(w.ws)+"m/s · 파고 "+f1(w.wv)+"m"})}
 const PSc=r=>{const p=PS[key(r)];return p?p.t.sc:RS(r[0])};
 function scHtml(w,t0,n0){const t=t0||fScore(w,0),n=t0?n0:fScore(w,1);if(!t)return "";
   const why=[];if(t.pt.a<=9)why.push("바람 강함");else if(t.pt.a>=26)why.push("바람 잔잔");if(t.pt.b<=5)why.push("파도 높음");else if(t.pt.b>=20)why.push("파도 낮음");if(t.pt.e<=3)why.push("비 예보");if(t.pt.c>=20)why.push(t.md+" 물때 적당");else if(t.pt.c<=10)why.push(t.md+" 물살 약함");if(t.sst!=null)why.push("수온 "+f1(t.sst)+"°");
@@ -1034,7 +1064,7 @@ async function loadWx(){const ks=Object.keys(WX);const la=ks.map(k=>WX[k][0]).jo
   try{M=arr(await getJ(`https://marine-api.open-meteo.com/v1/marine?latitude=${la}&longitude=${lo}&cell_selection=sea&current=wave_height,wave_period,sea_surface_temperature&hourly=wave_height&forecast_days=3&timezone=Asia%2FSeoul`))}catch(e){WERR=String(e&&e.message||e)}
   ks.forEach((k,i)=>{const a=A&&A[i],m=M&&M[i];if(!a&&!m){if(!WN[k])WN[k]={err:1};return}WN[k]={a:(a&&a.current)||{},ah:(a&&a.hourly)||null,m:(m&&m.current)||{},mh:(m&&m.hourly)||null}});
   if($("wxt"))$("wxt").textContent=ks.some(k=>WN[k]&&!WN[k].err)?"갱신 "+new Date().toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"}):"";
-  drawWx();if(SORTSC)draw();else paintSc()}
+  drawWx();if(SORTSC||NEAR)draw();else{paintSc();paintWarn()}}
 const csv=s=>{const out=[];let row=[],cur="",q=false;for(let i=0;i<s.length;i++){const c=s[i];
   if(q){if(c==='"'){if(s[i+1]==='"'){cur+='"';i++}else q=false}else cur+=c}
   else if(c==='"')q=true;else if(c===","){row.push(cur);cur=""}else if(c==="\n"){row.push(cur);out.push(row);row=[];cur=""}else if(c!=="\r")cur+=c}
@@ -1055,13 +1085,15 @@ const RE=/^↪(\d+)$/,DEL="(삭제된 글)";
 const GBD=(()=>{const g=n=>{const c="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789",a=new Uint32Array(n);crypto.getRandomValues(a);return[...a].map(x=>c[x%c.length]).join("")};let d="",k="";try{d=localStorage.getItem("gbdev")||"";k=localStorage.getItem("gbkey")||"";if(!/^[A-Za-z0-9]{16,40}$/.test(d)||!/^[A-Za-z0-9]{20,64}$/.test(k)){d=g(20);k=g(32);localStorage.setItem("gbdev",d);localStorage.setItem("gbkey",k)}}catch(e){d=g(20);k=g(32)}return{d,k}})();
 let GBA="";try{GBA=localStorage.getItem("gbadmin")||""}catch(e){}
 async function gbAct(o){const u=await appsUrl();if(!u)throw 0;await fetch(u,{method:"POST",mode:"no-cors",body:new URLSearchParams(GBA?{...o,d:GBD.d,k:GBD.k,ak:GBA}:{...o,d:GBD.d,k:GBD.k})})}
+const RXK=[["l","👍","좋아요"],["b","🐟","대박"],["g","🤝","공감"]];let GBRX=new Set();try{GBRX=new Set(JSON.parse(localStorage.getItem("gbrx")||"[]"))}catch(e){}
+const rxHtml=r=>`<div class="rxb">${RXK.map(([k,e,t])=>{const n=(r.rx||{})[k]||0,on=GBRX.has(r.id+":"+k);return `<button type="button" class="rx${on?" on":""}" data-rx="${k}" aria-pressed="${on}" title="${t}">${e}<span>${n?n:t}</span></button>`}).join("")}</div>`;
 let GBREP=new Set();try{GBREP=new Set(JSON.parse(localStorage.getItem("gbrep")||"[]"))}catch(e){}
 function gbItem(r,isRe){if(r.x===DEL)return `<p class="gbdel">삭제된 글이에요</p>`;
-  if(r.rc>=3&&!GBA)return `<p class="gbdel">🚨 신고가 많아 가려진 글이에요</p>`;return `<div class="gh"><b>${esc(r.n||"익명")}</b>${!isRe&&r.p?`<span class="gp">📍 ${esc(r.p)}</span>`:""}<span>${esc(ago(r.t)||r.t)}</span></div>${r.x==="📷"&&r.f.length?"":`<p>${esc(r.x)}</p>`}${r.f.length?`<div class="gbims n${r.f.length}">${r.f.map((f,i)=>`<img class="gbim" loading="lazy" alt="사진" src="https://drive.google.com/thumbnail?id=${f}&sz=w${r.f.length>1?400:600}" data-fs="${r.f.join(",")}" data-i="${i}">`).join("")}</div>`:""}${r.o===GBD.d||GBA?`<div class="gbme">${GBA&&r.rc?`<span class="gbrc">🚨${r.rc}</span>`:""}<button type="button" class="gbed">수정</button><button type="button" class="gbdl">삭제</button></div>`:`<div class="gbme"><button type="button" class="gbrpt"${GBREP.has(r.id)?" disabled":""}>${GBREP.has(r.id)?"신고함":"신고"}</button></div>`}`}
+  if(r.rc>=3&&!GBA)return `<p class="gbdel">🚨 신고가 많아 가려진 글이에요</p>`;return `<div class="gh"><b>${esc(r.n||"익명")}</b>${!isRe&&r.p?`<span class="gp">📍 ${esc(r.p)}</span>`:""}<span>${esc(ago(r.t)||r.t)}</span></div>${r.x==="📷"&&r.f.length?"":`<p>${esc(r.x)}</p>`}${r.f.length?`<div class="gbims n${r.f.length}">${r.f.map((f,i)=>`<img class="gbim" loading="lazy" alt="사진" src="https://drive.google.com/thumbnail?id=${f}&sz=w${r.f.length>1?400:600}" data-fs="${r.f.join(",")}" data-i="${i}">`).join("")}</div>`:""}${rxHtml(r)}${r.o===GBD.d||GBA?`<div class="gbme">${GBA&&r.rc?`<span class="gbrc">🚨${r.rc}</span>`:""}<button type="button" class="gbed">수정</button><button type="button" class="gbdl">삭제</button></div>`:`<div class="gbme"><button type="button" class="gbrpt"${GBREP.has(r.id)?" disabled":""}>${GBREP.has(r.id)?"신고함":"신고"}</button></div>`}`}
 let GBALL=[],GBAT=0;
 async function gbFetch(force){if(!force&&GBALL.length&&Date.now()-GBAT<60000)return GBALL;
-  const res=await fetch(`https://docs.google.com/spreadsheets/d/${SID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent("방명록")}&range=A2:G2000&_=${Date.now()}`);
-  GBALL=csv(await res.text()).map((r,i)=>({id:i+2,t:r[0]||"",n:r[1]||"",x:r[2]||"",p:r[3]||"",f:(r[4]||"").split(",").map(x=>x.trim()).filter(x=>/^[\w-]{20,80}$/.test(x)).slice(0,4),o:(r[5]||"").trim(),rc:+(r[6]||0)||0})).filter(r=>r.x);GBAT=Date.now();paintGb();return GBALL}
+  const res=await fetch(`https://docs.google.com/spreadsheets/d/${SID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent("방명록")}&range=A2:H2000&_=${Date.now()}`);
+  GBALL=csv(await res.text()).map((r,i)=>({id:i+2,t:r[0]||"",n:r[1]||"",x:r[2]||"",p:r[3]||"",f:(r[4]||"").split(",").map(x=>x.trim()).filter(x=>/^[\w-]{20,80}$/.test(x)).slice(0,4),o:(r[5]||"").trim(),rc:+(r[6]||0)||0,rx:(()=>{const a=String(r[7]||"").replace(/^'/,"").split("|").map(n=>+n||0);return{l:a[0]||0,b:a[1]||0,g:a[2]||0}})()})).filter(r=>r.x);GBAT=Date.now();paintGb();return GBALL}
 const npn=s=>String(s||"").replace(/\s+/g,"").toLowerCase();
 function spotPosts(r){const nm=npn(r[1]).replace(/\(.*$/,"");if(nm.length<2)return[];
   return GBALL.filter(g=>g.x!==DEL&&!/^↪/.test(g.p)&&(()=>{const pp=npn(g.p);return (pp.length>=2&&(pp.includes(nm)||nm.includes(pp)))||(nm.length>=3&&npn(g.x).includes(nm))})()).reverse()}
@@ -1070,13 +1102,18 @@ function paintGb(){if(!GBALL.length)return;const now=Date.now();
   document.querySelectorAll(".gbs[data-gs]").forEach(el=>{const r=D.find(x=>key(x)===el.dataset.gs);if(!r)return;const L=spotPosts(r);
     el.innerHTML=`<div class="gbsh"><b>💬 방명록 조황</b>${L.length?` <span>${L.length}건</span>`:""}<button type="button" class="gbw" data-gw="${esc(r[1])}">✍ 조황 남기기</button></div>${L.length?L.slice(0,3).map(g=>`<button type="button" class="gbit" data-gid="${g.id}">${g.f.length?`<img src="https://drive.google.com/thumbnail?id=${g.f[0]}&sz=w120" alt="" loading="lazy">`:""}<span><b>${esc(g.n||"익명")}</b> <i>${esc(ago(g.t)||g.t)}</i><br>${esc(g.x==="📷"?"사진을 올렸어요":g.x.slice(0,70))}</span></button>`).join("")+(L.length>3?`<button type="button" class="gbmore" data-gid="${L[0].id}">방명록에서 더 보기 ›</button>`:""):`<div class="gbs0">아직 이 장소 조황이 없어요. 첫 조황을 남겨 주세요!</div>`}`});
   const dl=$("spotdl");if(dl&&!dl.dataset.f&&D.length){dl.dataset.f=1;dl.innerHTML=[...new Set(D.map(r=>r[1]))].map(n=>`<option value="${esc(n)}">`).join("")}}
+function gbRank(){const el=$("gbrank");if(!el)return;const sc=g=>(g.rx?g.rx.l+g.rx.b*2+g.rx.g:0),now=Date.now(),ts=g=>Date.parse(String(g.t).replace(" ","T")+":00+09:00")||0;
+  const base=GBALL.filter(g=>g.f&&g.f.length&&g.x!==DEL&&!(g.rc>=3&&!GBA));
+  let lab="이번 주",L=base.filter(g=>now-ts(g)<7*864e5);if(L.filter(sc).length<1){lab="최근 30일";L=base.filter(g=>now-ts(g)<30*864e5)}
+  L=L.sort((a,b)=>sc(b)-sc(a)||ts(b)-ts(a)).slice(0,6);if(!L.length){el.hidden=true;return}el.hidden=false;
+  el.innerHTML=`<div class="rkh">🏆 ${lab} 조과 사진 랭킹 <span>👍1 · 🐟2 · 🤝1점</span></div><div class="rkl">${L.map((g,i)=>`<button type="button" class="rki" data-rk="${g.id}"><img src="https://drive.google.com/thumbnail?id=${g.f[0]}&sz=w300" alt="" loading="lazy"><em class="m${i}">${["🥇","🥈","🥉"][i]||i+1}</em><span><b>${esc(g.n||"익명")}</b>${g.p&&!/^↪/.test(g.p)?` · ${esc(g.p)}`:""}<br>❤ ${sc(g)}점</span></button>`).join("")}</div>`}
 let GBFOCUS=0;function gbFocus(){if(!GBFOCUS)return;const el=document.querySelector(`#gbl [data-id="${GBFOCUS}"]`);if(!el)return;GBFOCUS=0;setTimeout(()=>{el.scrollIntoView({block:"center",behavior:"smooth"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),2400)},120)}
 let GBLAST=0;async function loadGb(){const L=$("gbl");const rb=$("gbref");rb.classList.add("spin");rb.disabled=true;try{const all=(await gbFetch(true)).map(r=>({...r}));
   const byId={},reps={},top=[];all.forEach(r=>byId[r.id]=r);
   all.forEach(r=>{const m=RE.exec(r.p.trim());if(m&&byId[m[1]]){let root=byId[m[1]];while(root.par)root=byId[root.par];r.par=root.id;(reps[root.id]=reps[root.id]||[]).push(r)}else top.push(r)});
   const rows=top.reverse().filter(r=>r.x!==DEL||(reps[r.id]||[]).some(x=>x.x!==DEL)).slice(0,200);Object.keys(reps).forEach(k=>reps[k]=reps[k].filter(x=>x.x!==DEL));
   L.innerHTML=rows.length?rows.map(r=>{const rs=reps[r.id]||[];return `<div class="gbi" data-id="${r.id}">${gbItem(r)}<div class="gba">${r.x===DEL?"":`<button type="button" class="gbrb">💬 답글${rs.length?` ${rs.length}`:""}</button>`}</div>${rs.length?`<div class="gbrs">${rs.map(x=>`<div class="gbre" data-id="${x.id}">${gbItem(x,1)}</div>`).join("")}</div>`:""}</div>`}).join(""):`<div class="gbe">아직 글이 없어요. 첫 글을 남겨 주세요!</div>`}catch(e){L.innerHTML=`<div class="gbe">방명록을 불러오지 못했어요</div>`}
-  gbFocus();
+  gbRank();gbFocus();
   setTimeout(()=>{rb.classList.remove("spin");rb.disabled=false},400);GBLAST=Date.now();
   const u=await appsUrl();if(!u){$("gbs").textContent="글쓰기 준비 중이에요";$("gbsend").disabled=true}}
 $("gbref").onclick=()=>{loadGb().then(()=>toast("방명록을 새로 불러왔어요"))};
@@ -1130,7 +1167,13 @@ $("gbl").addEventListener("click",async e=>{const im=e.target.closest(".gbim");i
   car.addEventListener("scroll",()=>{const k=Math.round(car.scrollLeft/car.clientWidth);if(cn)cn.textContent=`${k+1} / ${fs.length}`;ds.forEach((d,i)=>d.classList.toggle("on",i===k))},{passive:true});
   let sx=0,sy=0,hz=null;car.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;hz=null},{passive:true});
   car.addEventListener("touchmove",e=>{const dx=e.touches[0].clientX-sx,dy=e.touches[0].clientY-sy;if(hz===null&&(Math.abs(dx)>6||Math.abs(dy)>6))hz=Math.abs(dx)>Math.abs(dy);if(hz)e.stopPropagation()},{passive:true});
-  bx.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft")car.scrollBy({left:(e.key==="ArrowRight"?1:-1)*car.clientWidth,behavior:"smooth"})})}return}const rp=e.target.closest(".gbrpt");if(rp){const own=rp.closest(".gbre")||rp.closest(".gbi"),id=+own.dataset.id;
+  bx.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft")car.scrollBy({left:(e.key==="ArrowRight"?1:-1)*car.clientWidth,behavior:"smooth"})})}return}const rxb=e.target.closest(".rx");if(rxb){const own=rxb.closest(".gbre")||rxb.closest(".gbi"),id=+own.dataset.id,k=rxb.dataset.rx,tag=id+":"+k,on=!GBRX.has(tag);
+    on?GBRX.add(tag):GBRX.delete(tag);try{localStorage.setItem("gbrx",JSON.stringify([...GBRX].slice(-800)))}catch(x){}
+    const g=GBALL.find(x=>x.id===id);if(g){g.rx=g.rx||{l:0,b:0,g:0};g.rx[k]=Math.max(0,(g.rx[k]||0)+(on?1:-1))}
+    const n=g?g.rx[k]:0,t=RXK.find(x=>x[0]===k);rxb.classList.toggle("on",on);rxb.setAttribute("aria-pressed",on);rxb.querySelector("span").textContent=n?n:t[2];if(on){rxb.classList.remove("pop");void rxb.offsetWidth;rxb.classList.add("pop")}
+    gbRank();gbAct({a:"react",r:id,w:k}).catch(()=>toast("반응을 못 보냈어요"));return}
+  const rk=e.target.closest("[data-rk]");if(rk){GBFOCUS=+rk.dataset.rk;gbFocus();return}
+  const rp=e.target.closest(".gbrpt");if(rp){const own=rp.closest(".gbre")||rp.closest(".gbi"),id=+own.dataset.id;
     const bx=openSheet(`<h3>🚨 이 글 신고하기</h3><p class="pmu">신고가 3번 쌓이면 자동으로 가려지고, 관리자가 확인해요.</p><div class="rpw">${["욕설·비방","광고·홍보","음란·불쾌","개인정보 노출","도배","기타"].map(w=>`<button type="button" data-w="${w}">${w}</button>`).join("")}</div>`,"half");
     bx.addEventListener("click",async ev=>{const b=ev.target.closest("[data-w]");if(!b)return;bx.querySelectorAll("[data-w]").forEach(x=>x.disabled=true);
       try{await gbAct({a:"report",r:id,w:b.dataset.w});GBREP.add(id);try{localStorage.setItem("gbrep",JSON.stringify([...GBREP].slice(-300)))}catch(x){}rp.textContent="신고함";rp.disabled=true;toast("신고했어요. 확인 후 처리할게요");document.querySelector(".lawbg")?.click()}catch(x){toast("신고를 못 보냈어요. 잠시 뒤 다시 해 주세요");bx.querySelectorAll("[data-w]").forEach(x=>x.disabled=false)}});return}
@@ -1165,7 +1208,7 @@ async function loadVisit(){try{
   const el=document.getElementById("vis");if(!el||!(j.total>=0))return;
   el.innerHTML=`<i></i>오늘 <b>${Number(j.today).toLocaleString()}</b><span>·</span>누적 <b>${Number(j.total).toLocaleString()}</b>`;el.hidden=false;
 }catch(e){}}
-draw();try{const y=+sessionStorage.getItem("fishY");if(y>0)setTimeout(()=>scrollTo(0,y),50)}catch(e){}setInterval(()=>{if(!document.hidden){watchCards();loadNews();loadWx().catch(()=>{});loadPS().catch(()=>{})}},600000);loadSheet();loadJH();loadNews();loadVisit();loadWx().catch(()=>{});setTimeout(()=>gbFetch().catch(()=>{}),1500);setTimeout(()=>loadPS().catch(()=>{}),900);
+draw();try{const y=+sessionStorage.getItem("fishY");if(y>0)setTimeout(()=>scrollTo(0,y),50)}catch(e){}setInterval(()=>{if(!document.hidden){watchCards();loadNews();loadWx().catch(()=>{});loadPS().catch(()=>{})}},600000);loadSheet();loadJH();loadNews();loadVisit();loadWx().catch(()=>{});setTimeout(()=>gbFetch().catch(()=>{}),1500);setTimeout(()=>loadPS().catch(()=>{}),900);setTimeout(loadOffWarn,2000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)watchCards()});
 /* ===== 푸시 알림 ===== */
 const VAPID_PUB="BKHZFTF5zh4RILIGzeFVUXUGxVLrdCm5esZZXnDzrXXBRkdDiBefCuxva7WraiYz0hU-JH5r0sQnQRAzgS1WscM";
