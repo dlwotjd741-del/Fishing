@@ -1,5 +1,5 @@
 // 바다낚시 지도 – 오프라인·설치·푸시 알림용 서비스워커
-const C = "bada-v2";
+const C = "bada-v3";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(C).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C && k !== "bada-meta").map(k => caches.delete(k)))).then(() => self.clients.claim())); });
@@ -20,7 +20,7 @@ self.addEventListener("push", e => {
       if (t) await new Promise(r => setTimeout(r, 2000));
       try { if (m.u) { const L = await (await fetch(m.u + "?a=noti&d=" + encodeURIComponent(m.d || "") + "&_=" + Date.now())).json(); pick = (L || []).find(x => !seen.includes(x.id)) || null; } } catch (x) {}
     }
-    const n = pick || { id: "x" + Date.now(), title: "바다낚시 지도", body: "새 소식이 있어요. 눌러서 확인해 보세요", url: "./" };
+    const n = pick || { id: "x" + Date.now(), title: "낚시각?", body: "새 소식이 있어요. 눌러서 확인해 보세요", url: "./" };
     m.seen = [n.id].concat(seen).slice(0, 80); await saveMeta(m);
     await self.registration.showNotification(n.title, { body: n.body, icon: "icon-192.png", badge: "icon-192.png", tag: n.id, data: { url: n.url || "./" } });
   })());
