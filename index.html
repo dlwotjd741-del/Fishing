@@ -376,6 +376,9 @@ body.gbmode .tide,body.gbmode .news,body.gbmode .fpanel,body.gbmode .wx,body.gbm
 .gba{display:flex;justify-content:flex-end;margin-top:4px}.gbrb{border:0;background:none;color:var(--sea2);font:inherit;font-size:12.5px;font-weight:700;padding:4px 2px;cursor:pointer}
 .gbrs{margin-top:6px;border-top:1px dashed var(--line);padding-top:4px;display:flex;flex-direction:column}.gbre{position:relative;padding:6px 0 6px 18px}.gbre::before{content:"↳";position:absolute;left:2px;top:6px;color:var(--mute)}.gbre+.gbre{border-top:1px solid var(--line)}.gbre .gh b{font-size:13px}.gbre p{font-size:13.5px}
 .gbrf{margin-top:8px;padding:8px;border-radius:12px;background:var(--bg);display:flex;flex-direction:column;gap:6px}.gbrf input,.gbrf textarea{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px;background:var(--card);color:inherit;resize:vertical}.gbrf .rc{border:1px solid var(--line);background:var(--card);color:inherit;border-radius:10px;padding:7px 12px;font:inherit;font-size:13px}.gbrf .rsb{border:0;border-radius:10px;background:var(--sea2);color:#fff;font-weight:800;padding:7px 14px;font:inherit;font-size:13px;font-weight:800}.gbrf .rsb:disabled{opacity:.5}
+.gbph{flex:none;display:inline-flex;align-items:center;gap:4px;padding:8px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:13px;font-weight:700;cursor:pointer;color:inherit}
+.gbpv{flex:none;position:relative;display:inline-flex;align-items:center;font-size:12px;color:var(--mute)}.gbpv:empty{display:none}.gbpv img{width:44px;height:44px;object-fit:cover;border-radius:8px;display:block}.gbpx{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;border:0;background:#333;color:#fff;font-size:13px;line-height:20px;padding:0;cursor:pointer}
+.gbim{display:block;margin-top:8px;max-width:100%;max-height:260px;border-radius:12px;object-fit:cover;cursor:zoom-in;background:var(--bg)}.gbre .gbim{max-height:180px}.gbbig{display:block;width:100%;height:auto;border-radius:12px}
 #gbw .gbf{box-shadow:0 8px 24px rgba(6,16,40,.12)}
 
 .c .mini,.c .chev{display:none}
@@ -478,7 +481,7 @@ body.gbmode .tide,body.gbmode .news,body.gbmode .fpanel,body.gbmode .wx,body.gbm
 
 <main id="list"></main>
 
-<section id="gbw" hidden><div class="gbtop"><h2>💬 방명록</h2><p>조황이나 현장 소식을 나눠요. 욕설·광고·개인정보는 지워질 수 있어요.</p></div><div class="gbf"><div class="gbr"><input id="gbn" maxlength="12" placeholder="닉네임" autocomplete="nickname"><input id="gbp" maxlength="20" placeholder="장소(선택) 예: 정자항"></div><textarea id="gbt" maxlength="300" rows="3" placeholder="조황, 현장 상황, 하고 싶은 말을 남겨 주세요 (300자)"></textarea><input id="gbh" tabindex="-1" autocomplete="off" class="gbhp" aria-hidden="true"><div class="gbr"><span id="gbs" class="gbsm"></span><button type="button" id="gbsend">남기기</button></div></div><div id="gbl"></div></section>
+<section id="gbw" hidden><div class="gbtop"><h2>💬 방명록</h2><p>조황이나 현장 소식을 나눠요. 욕설·광고·개인정보는 지워질 수 있어요.</p></div><div class="gbf"><div class="gbr"><input id="gbn" maxlength="12" placeholder="닉네임" autocomplete="nickname"><input id="gbp" maxlength="20" placeholder="장소(선택) 예: 정자항"></div><textarea id="gbt" maxlength="300" rows="3" placeholder="조황, 현장 상황, 하고 싶은 말을 남겨 주세요 (300자)"></textarea><input id="gbh" tabindex="-1" autocomplete="off" class="gbhp" aria-hidden="true"><div class="gbr"><label class="gbph">📷 사진<input type="file" accept="image/*" id="gbimg" hidden></label><span id="gbpv" class="gbpv"></span><span id="gbs" class="gbsm"></span><button type="button" id="gbsend">남기기</button></div></div><div id="gbl"></div></section>
 <nav class="tabbar" role="tablist" aria-label="보기 전환"><button type="button" id="tabList" role="tab" aria-selected="true">📋<span>목록</span></button><button type="button" id="tabMap" role="tab" aria-selected="false">🗺<span>지도</span></button><button type="button" id="tabGb" role="tab" aria-selected="false">💬<span>방명록</span></button></nav>
 
 <footer>
@@ -972,30 +975,33 @@ let APPU=null;function appsUrl(){if(!APPU)APPU=fetch(`https://docs.google.com/sp
 /* ===== 방명록 ===== */
 let GBT=0;
 const RE=/^↪(\d+)$/;
-function gbItem(r,isRe){return `<div class="gh"><b>${esc(r.n||"익명")}</b>${!isRe&&r.p?`<span class="gp">📍 ${esc(r.p)}</span>`:""}<span>${esc(ago(r.t)||r.t)}</span></div><p>${esc(r.x)}</p>`}
-async function loadGb(){const L=$("gbl");try{const res=await fetch(`https://docs.google.com/spreadsheets/d/${SID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent("방명록")}&range=A2:D2000&_=${Date.now()}`);
-  const all=csv(await res.text()).map((r,i)=>({id:i+2,t:r[0]||"",n:r[1]||"",x:r[2]||"",p:r[3]||""})).filter(r=>r.x);
+function gbItem(r,isRe){return `<div class="gh"><b>${esc(r.n||"익명")}</b>${!isRe&&r.p?`<span class="gp">📍 ${esc(r.p)}</span>`:""}<span>${esc(ago(r.t)||r.t)}</span></div>${r.x==="📷"&&r.f?"":`<p>${esc(r.x)}</p>`}${r.f?`<img class="gbim" loading="lazy" alt="사진" src="https://drive.google.com/thumbnail?id=${r.f}&sz=w600" data-f="${r.f}">`:""}`}
+async function loadGb(){const L=$("gbl");try{const res=await fetch(`https://docs.google.com/spreadsheets/d/${SID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent("방명록")}&range=A2:E2000&_=${Date.now()}`);
+  const all=csv(await res.text()).map((r,i)=>({id:i+2,t:r[0]||"",n:r[1]||"",x:r[2]||"",p:r[3]||"",f:/^[\w-]{20,80}$/.test((r[4]||"").trim())?r[4].trim():""})).filter(r=>r.x);
   const byId={},reps={},top=[];all.forEach(r=>byId[r.id]=r);
   all.forEach(r=>{const m=RE.exec(r.p.trim());if(m&&byId[m[1]]){let root=byId[m[1]];while(root.par)root=byId[root.par];r.par=root.id;(reps[root.id]=reps[root.id]||[]).push(r)}else top.push(r)});
   const rows=top.reverse().slice(0,200);
   L.innerHTML=rows.length?rows.map(r=>{const rs=reps[r.id]||[];return `<div class="gbi" data-id="${r.id}">${gbItem(r)}<div class="gba"><button type="button" class="gbrb">💬 답글${rs.length?` ${rs.length}`:""}</button></div>${rs.length?`<div class="gbrs">${rs.map(x=>`<div class="gbre">${gbItem(x,1)}</div>`).join("")}</div>`:""}</div>`}).join(""):`<div class="gbe">아직 글이 없어요. 첫 글을 남겨 주세요!</div>`}catch(e){L.innerHTML=`<div class="gbe">방명록을 불러오지 못했어요</div>`}
   const u=await appsUrl();if(!u){$("gbs").textContent="글쓰기 준비 중이에요";$("gbsend").disabled=true}}
 try{$("gbn").value=localStorage.getItem("gbnick")||""}catch(e){}
-async function gbPost(n,tx,pl,st){if(!tx){st.textContent="내용을 입력해 주세요";return false}if(Date.now()-GBT<30000){st.textContent="30초 뒤에 다시 남길 수 있어요";return false}
+function gbShrink(file){return new Promise((ok,no)=>{if(!file||!/^image\//.test(file.type))return no();const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const M=1280,k=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);let q=.82,d=c.toDataURL("image/jpeg",q);while(d.length>900000&&q>.4){q-=.12;d=c.toDataURL("image/jpeg",q)}ok(d)};im.onerror=()=>{URL.revokeObjectURL(u);no()};im.src=u})}
+function gbPick(inp,pv,set){inp.onchange=async()=>{const f=inp.files[0];inp.value="";if(!f)return;pv.innerHTML="줄이는 중…";try{const d=await gbShrink(f);set(d);pv.innerHTML=`<img src="${d}" alt=""><button type="button" class="gbpx" aria-label="사진 빼기">×</button>`;pv.querySelector(".gbpx").onclick=()=>{set("");pv.innerHTML=""}}catch(e){set("");pv.textContent="사진을 못 읽었어요"}}}
+let GBI="";gbPick($("gbimg"),$("gbpv"),d=>GBI=d);
+async function gbPost(n,tx,pl,st,img=""){if(!tx&&!img){st.textContent="내용이나 사진을 넣어 주세요";return false}if(Date.now()-GBT<30000){st.textContent="30초 뒤에 다시 남길 수 있어요";return false}
   st.textContent="올리는 중…";
-  try{const GB_URL=await appsUrl();if(!GB_URL)throw 0;await fetch(GB_URL,{method:"POST",mode:"no-cors",body:new URLSearchParams({n:n||"익명",t:tx,p:pl})});GBT=Date.now();try{localStorage.setItem("gbnick",n)}catch(e){}
-    st.textContent="남겼어요!";setTimeout(loadGb,1500);return true}catch(e){st.textContent="못 올렸어요. 잠시 뒤 다시 해 주세요";return false}}
+  try{const GB_URL=await appsUrl();if(!GB_URL)throw 0;await fetch(GB_URL,{method:"POST",mode:"no-cors",body:new URLSearchParams(img?{n:n||"익명",t:tx,p:pl,i:img}:{n:n||"익명",t:tx,p:pl})});GBT=Date.now();try{localStorage.setItem("gbnick",n)}catch(e){}
+    st.textContent="남겼어요!";setTimeout(loadGb,img?3500:1500);return true}catch(e){st.textContent="못 올렸어요. 잠시 뒤 다시 해 주세요";return false}}
 $("gbsend").onclick=async()=>{if($("gbh").value)return;const n=$("gbn").value.trim(),tx=$("gbt").value.trim();let pl=$("gbp").value.trim();if(pl.startsWith("↪"))pl=pl.slice(1);
-  $("gbsend").disabled=true;if(await gbPost(n,tx,pl,$("gbs")))$("gbt").value="";$("gbsend").disabled=false};
-$("gbl").addEventListener("click",async e=>{const it=e.target.closest(".gbi");if(!it)return;
+  $("gbsend").disabled=true;if(await gbPost(n,tx,pl,$("gbs"),GBI)){$("gbt").value="";GBI="";$("gbpv").innerHTML=""}$("gbsend").disabled=false};
+$("gbl").addEventListener("click",async e=>{const im=e.target.closest(".gbim");if(im){openSheet(`<div class="pvh"><button class="x" data-x="1" aria-label="닫기">×</button><h3>📷 사진</h3></div><img class="gbbig" alt="사진" src="https://drive.google.com/thumbnail?id=${im.dataset.f}&sz=w1600">`,"half");return}const it=e.target.closest(".gbi");if(!it)return;
   if(e.target.closest(".gbrb")){const f=it.querySelector(".gbrf");if(f){f.remove();return}
     $("gbl").querySelectorAll(".gbrf").forEach(x=>x.remove());
     const nk=($("gbn").value||(()=>{try{return localStorage.getItem("gbnick")||""}catch(e){return""}})()).trim();
-    it.insertAdjacentHTML("beforeend",`<div class="gbrf"><div class="gbr"><input class="rn" maxlength="12" placeholder="닉네임" value="${esc(nk)}"></div><div class="gbr"><textarea class="rt" maxlength="300" rows="2" placeholder="답글을 남겨 주세요 (300자)"></textarea></div><div class="gbr"><span class="gbsm rs"></span><button type="button" class="rc">취소</button><button type="button" class="rsb">등록</button></div></div>`);
-    it.querySelector(".rt").focus();return}
+    it.insertAdjacentHTML("beforeend",`<div class="gbrf"><div class="gbr"><input class="rn" maxlength="12" placeholder="닉네임" value="${esc(nk)}"></div><div class="gbr"><textarea class="rt" maxlength="300" rows="2" placeholder="답글을 남겨 주세요 (300자)"></textarea></div><div class="gbr"><label class="gbph">📷<input type="file" accept="image/*" class="ri" hidden></label><span class="gbpv rp"></span><span class="gbsm rs"></span><button type="button" class="rc">취소</button><button type="button" class="rsb">등록</button></div></div>`);
+    {const f=it.querySelector(".gbrf");f._img="";gbPick(f.querySelector(".ri"),f.querySelector(".rp"),d=>f._img=d)}it.querySelector(".rt").focus();return}
   if(e.target.closest(".rc")){it.querySelector(".gbrf")?.remove();return}
   if(e.target.closest(".rsb")){const f=it.querySelector(".gbrf"),bt=f.querySelector(".rsb");bt.disabled=true;
-    if(await gbPost(f.querySelector(".rn").value.trim(),f.querySelector(".rt").value.trim(),"↪"+it.dataset.id,f.querySelector(".rs")))setTimeout(()=>f.remove(),900);bt.disabled=false}});
+    if(await gbPost(f.querySelector(".rn").value.trim(),f.querySelector(".rt").value.trim(),"↪"+it.dataset.id,f.querySelector(".rs"),f._img))setTimeout(()=>f.remove(),900);bt.disabled=false}});
 
 async function loadVisit(){try{
   const u=await appsUrl();if(!u)return;
