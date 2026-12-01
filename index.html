@@ -1320,7 +1320,7 @@ async function shareCard(k){const r=D.find(x=>key(x)===k);if(!r)return;const p=P
   g.font=F(38,600);g.globalAlpha=.9;g.fillText(r[0]+(String(r[4]).startsWith("불가")?" · ⛔ 낚시 불가 구역":""),70,312);g.globalAlpha=1;
   const col={s5:"#12a150",s4:"#3fb65f",s3:"#f0a000",s2:"#f07a20",s1:"#e5484d"};
   if(v!=null){g.fillStyle="#fff";g.beginPath();g.arc(250,560,165,0,7);g.fill();g.fillStyle=col[scCls(v)];g.beginPath();g.arc(250,560,148,0,7);g.fill();
-    g.fillStyle="#fff";g.textAlign="center";g.font=F(150,900);g.fillText(v,250,478);g.font=F(40,800);g.fillText("점 · "+scTxt(v),250,640);g.textAlign="left"}
+    g.fillStyle="#fff";g.textAlign="center";g.font=F(150,900);g.fillText(v,250,468);g.font=F(40,800);g.fillText(scTxt(v),250,636);g.textAlign="left"}
   g.fillStyle="#fff";const L=[];if(t){L.push(`바람 ${f1(t.ws)}m/s · 파고 ${t.wv!=null?f1(t.wv):"–"}m`);if(t.sst!=null)L.push(`수온 ${f1(t.sst)}°C · ${t.md||""}`);if(t.bw)L.push(`추천 시간 ${String(t.bw[0]).padStart(2,"0")}~${String(t.bw[1]).padStart(2,"0")}시`);if(n)L.push(`내일 ${n.sc}점 (${scTxt(n.sc)})`)}
   g.font=F(40,700);L.forEach((x,i)=>g.fillText(x,470,440+i*66));
   if(t&&t.slx&&t.slx.length){const bx=70,by=930,bw=W-140,bh=110,cw=bw/t.slx.length;t.slx.forEach((o,i)=>{const h=Math.max(8,o.s/100*bh);g.fillStyle="rgba(255,255,255,.25)";g.fillRect(bx+i*cw+8,by-bh,cw-16,bh);g.fillStyle=col[scCls(o.s)];g.fillRect(bx+i*cw+8,by-h,cw-16,h);g.fillStyle="#fff";g.font=F(26,700);g.textAlign="center";g.fillText(o.h+"시",bx+i*cw+cw/2,by+8);g.textAlign="left"});g.font=F(28,700);g.fillText("오늘 시간대별",70,780)}
