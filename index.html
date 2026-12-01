@@ -702,13 +702,13 @@ function openInfo(r,pos){if(MINFO)MINFO.setMap(null);const d=document.createElem
   d.innerHTML=`<b>${esc(r[1])}</b><div class="ms">${esc(r[0])} · ${esc(r[3])}<br>지금 ${esc(r[4])} · 2027.4.22~ ${esc(r[5])}</div><div class="mb"><button type="button" data-go="1">카드 보기</button><a href="${kUrl(r)}" target="_blank" rel="noopener">카카오맵</a></div>`;
   d.onclick=e=>{e.stopPropagation();if(e.target.closest("[data-go]"))goCard(r)};
   MINFO=new kakao.maps.CustomOverlay({position:pos,content:d,yAnchor:1,zIndex:10});MINFO.setMap(MAP);MAP.panTo(pos)}
-function setView(v){if(v==="gb"){MAPON=false;$("mapw").hidden=true;$("list").hidden=true;$("gbw").hidden=false;document.body.classList.remove("mapmode");document.body.classList.add("gbmode");["tabList","tabMap"].forEach(i=>$(i).setAttribute("aria-selected",false));$("tabGb").setAttribute("aria-selected",true);loadGb();window.scrollTo(0,0);return}setMap(v==="map")}
+function setView(v){if(v==="gb"){MAPON=false;$("mapw").hidden=true;$("list").hidden=true;$("gbw").hidden=false;document.body.classList.remove("mapmode");document.body.classList.add("gbmode");["tabList","tabMap"].forEach(i=>$(i).setAttribute("aria-selected",false));$("tabGb").setAttribute("aria-selected",true);try{localStorage.setItem("fishview","gb")}catch(e){}loadGb();window.scrollTo(0,0);return}setMap(v==="map")}
 function setMap(on){MAPON=on;$("gbw").hidden=true;document.body.classList.remove("gbmode");$("tabGb").setAttribute("aria-selected",false);$("mapw").hidden=!on;$("list").hidden=on;document.body.classList.toggle("mapmode",on);$("tabMap").setAttribute("aria-selected",on);$("tabList").setAttribute("aria-selected",!on);try{localStorage.setItem("fishview",on?"map":"list")}catch(e){}
   if(on){mapDraw();setTimeout(()=>MAP&&MAP.relayout(),50);$("mapw").scrollIntoView({block:"start"})}}
 function goCard(r){setMap(false);setTimeout(()=>{const s=document.querySelector(`.star[data-k="${CSS.escape(key(r))}"]`);const a=s&&s.closest("article");if(a){a.scrollIntoView({behavior:"smooth",block:"start"});a.classList.add("hl");setTimeout(()=>a.classList.remove("hl"),1600)}},60)}
 const fa=$("foldAll");const faT=()=>{fa.textContent=FOLD?"▾ 전체 펼치기":"▴ 전체 접기"};faT();fa.onclick=()=>{FOLD=!FOLD;OPEN.clear();try{localStorage.setItem("fishfold",FOLD?"1":"0")}catch(e){}faT();draw()};
 $("tabMap").onclick=()=>setMap(true);$("tabList").onclick=()=>setMap(false);$("tabGb").onclick=()=>setView("gb");
-setTimeout(()=>{try{if(localStorage.getItem("fishview")==="map")setMap(true)}catch(e){}},300);
+setTimeout(()=>{try{const v=localStorage.getItem("fishview");if(v==="map")setMap(true);else if(v==="gb")setView("gb")}catch(e){}},300);
 $("myloc").onclick=()=>{if(!navigator.geolocation){toast("위치를 쓸 수 없어요");return}navigator.geolocation.getCurrentPosition(p=>{if(!MAP)return;const pos=new kakao.maps.LatLng(p.coords.latitude,p.coords.longitude);
   if(MEDOT)MEDOT.setMap(null);const el=document.createElement("div");el.className="me-dot";MEDOT=new kakao.maps.CustomOverlay({position:pos,content:el,yAnchor:.5,zIndex:5});MEDOT.setMap(MAP);MAP.setLevel(7);MAP.panTo(pos)},()=>toast("위치 권한을 허용해 주세요"),{enableHighAccuracy:true,timeout:8000})};
 
