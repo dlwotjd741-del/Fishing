@@ -529,6 +529,7 @@ header,header *,.srch input,.chip,h1,h1 .logo,header .sub{transition:none!import
 .c.fold .rg{font-size:11px}
 @media (max-width:420px){.c.fold .rg{display:none}}
 .fold-all{flex:none;border:1px solid var(--line);background:light-dark(#fff,#13243a);color:var(--ink);font:inherit;font-size:12px;font-weight:700;padding:5px 10px;border-radius:9px;cursor:pointer}
+.here{margin:10px 12px 0;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#e8f6ff,#fff);border:1px solid #cfe6f7;color:#12324a}.here:empty{display:none}.herego{width:100%;min-height:46px;border:1px dashed #7cb7e3;background:#f3faff;color:#0b5c99;border-radius:12px;font:inherit;font-weight:800;font-size:15px;cursor:pointer}.hh{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:800;color:#0b6fb8}.hh button{border:0;background:none;font-size:18px;cursor:pointer;color:#0b6fb8;min-width:36px;min-height:32px}.hm{display:flex;align-items:center;gap:6px;margin-top:2px;flex-wrap:wrap}.hm b{font-size:19px}.hsc{font-size:12.5px;color:#4a6a82}.hs{font-size:13px;color:#4a6a82;margin-top:2px}.hno{color:#d13a3f}.hwx{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;font-size:13px}.hwx b{font-size:15px}.ha{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.ha button{min-height:38px;border:1px solid #bcd9ee;background:#fff;color:#0b4f82;border-radius:999px;padding:4px 12px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}.ha button[aria-pressed="true"]{background:#ffd34d;border-color:#f0b800;color:#5a3d00}.hn{display:flex;gap:6px;overflow-x:auto;margin-top:8px;align-items:center;scrollbar-width:none;white-space:nowrap}.hn>span{font-size:12px;color:#4a6a82;flex:none}.hn button{flex:none;border:1px solid #d7e8f4;background:#fff;border-radius:999px;padding:4px 10px;font:inherit;font-size:12.5px;cursor:pointer;color:#12324a}.hn i{font-style:normal;color:#6b8aa0}.hn em{font-style:normal;color:#fff;border-radius:6px;padding:0 4px;font-weight:800}
 </style>
 <script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=56cd6a050aa6b8ae139f7609e3640b31&libraries=services&autoload=false"></script>
 </head>
@@ -567,6 +568,7 @@ header,header *,.srch input,.chip,h1,h1 .logo,header .sub{transition:none!import
 </header>
 <div class="tide tt" id="tidebox"><div class="tth"><div class="tdm"><b id="mul"></b><span id="mulsub"></span></div><a href="https://www.badatime.com" target="_blank" rel="noopener">상세</a></div><div class="mstrip" id="mstrip"></div></div>
 <details class="news" id="news" hidden><summary><span class="nl">📰 실시간 낚시뉴스</span><span id="nh" class="nh"></span></summary><ol id="nlist"></ol><p class="sm">구글 뉴스 검색(바다낚시·낚시객·낚시금지·낚시어선·갯바위) 최근 2주, 시트가 1시간마다 갱신</p></details>
+<section id="here" class="here" aria-label="내 위치 낚시터"></section>
 <section class="fpanel" aria-label="필터">
   <div class="frow"><span class="flab">종류</span><div class="seg" id="types" role="group" aria-label="종류"></div></div>
   <div class="frow"><span class="flab">낚시</span><div class="seg" id="stats" role="group" aria-label="낚시 가능 여부"></div></div>
@@ -602,7 +604,7 @@ const kmOf=r=>{if(!MYPOS)return null;const p=posOf(r);return p?dist(MYPOS[0],MYP
 const fkm=v=>v<1?Math.round(v*1000)+"m":v<10?v.toFixed(1)+"km":Math.round(v)+"km";
 function paintDist(){document.querySelectorAll(".dst[data-dk]").forEach(el=>{if(!NEAR||!MYPOS){el.textContent="";return}const r=D.find(x=>key(x)===el.dataset.dk);const v=r&&kmOf(r);el.textContent=v==null?"":fkm(v)})}
 let SORTSC=false;try{SORTSC=localStorage.getItem("fishsort")==="sc"}catch(e){}
-function paintSc(){document.querySelectorAll(".sb[data-k]").forEach(el=>{const r=D.find(x=>key(x)===el.dataset.k);const v=r?PSc(r):null;if(v==null){el.textContent="";el.className="sb";return}el.textContent=v;el.className="sb "+scCls(v);el.title="오늘 출조점수 "+v+"점 ("+scTxt(v)+")"});
+function paintSc(){if(MYPOS&&window.paintHere)paintHere();document.querySelectorAll(".sb[data-k]").forEach(el=>{const r=D.find(x=>key(x)===el.dataset.k);const v=r?PSc(r):null;if(v==null){el.textContent="";el.className="sb";return}el.textContent=v;el.className="sb "+scCls(v);el.title="오늘 출조점수 "+v+"점 ("+scTxt(v)+")"});
   document.querySelectorAll(".scx[data-sx]").forEach(el=>{const p=PS[el.dataset.sx];if(p){el.innerHTML=scHtml(null,p.t,p.n);return}const r=D.find(x=>key(x)===el.dataset.sx);const w=r&&WN[r[0]];el.innerHTML=w?scHtml(w):""});
   const tp=$("top3");if(!tp)return;const pool=st.r!=="전체"&&st.r!=="★ 즐겨찾기"?D.filter(r=>r[0]===st.r):st.r==="★ 즐겨찾기"?D.filter(r=>fav.has(key(r))):D;
   const L=pool.filter(r=>PS[key(r)]&&!String(r[4]).startsWith("불가")).sort((a,b)=>PS[key(b)].t.sc-PS[key(a)].t.sc).slice(0,5);
@@ -1268,6 +1270,29 @@ async function loadVisit(){try{
   const el=document.getElementById("vis");if(!el||!(j.total>=0))return;
   el.innerHTML=`<i></i>오늘 <b>${Number(j.today).toLocaleString()}</b><span>·</span>누적 <b>${Number(j.total).toLocaleString()}</b>`;el.hidden=false;
 }catch(e){}}
+
+/* ===== 📍 지금 내 위치 낚시터 ===== */
+function hereFind(quiet){const el=$("here");if(!navigator.geolocation){if(!quiet)toast("이 기기는 위치를 지원하지 않아요");return}
+  const b=$("hereGo")||$("hereRe");if(b&&!quiet){b.disabled=true;b.textContent="📍 위치 찾는 중…"}
+  navigator.geolocation.getCurrentPosition(p=>{MYPOS=[p.coords.latitude,p.coords.longitude];try{localStorage.setItem("herego","1")}catch(e){}paintHere();if(NEAR)draw();else paintDist()},
+    e=>{if(!quiet)toast(e&&e.code===1?"위치 권한이 필요해요. 브라우저 설정에서 위치를 허용해 주세요":"위치를 못 찾았어요. 잠시 뒤 다시 해 주세요");paintHere()},{enableHighAccuracy:true,timeout:12000,maximumAge:60000})}
+function paintHere(){const el=$("here");if(!el)return;
+  if(!MYPOS||!D.length){el.innerHTML=`<button type="button" class="herego" id="hereGo">📍 지금 내 위치의 항구·해변 찾기</button>`;return}
+  const L=D.map(r=>[r,kmOf(r)]).filter(x=>x[1]!=null).sort((a,b)=>a[1]-b[1]);if(!L.length){el.innerHTML="";return}
+  const [r,km]=L[0],k=key(r),at=km<=1.5,p=PS[k],t=p&&p.t,v=PSc(r),no=String(r[4]).startsWith("불가");
+  el.innerHTML=`<div class="hh"><span>📍 ${at?"지금 계신 곳":"가장 가까운 낚시터"}</span><button type="button" id="hereRe" aria-label="위치 다시 찾기">↻</button></div>
+<div class="hm"><b>${esc(r[1])}</b>${v!=null?`<span class="sb ${scCls(v)}" title="오늘 출조점수">${v}</span><span class="hsc">${scTxt(v)}</span>`:""}</div>
+<div class="hs">${esc(r[0])} · ${at?"현재 위치":"여기서 "+fkm(km)}${no?` · <b class="hno">⛔ 낚시 불가 구역</b>`:""}</div>
+${t?`<div class="hwx"><span>바람 <b>${f1(t.ws)}</b>m/s</span><span>파고 <b>${t.wv!=null?f1(t.wv):"–"}</b>m</span><span>수온 <b>${t.sst!=null?f1(t.sst):"–"}</b>°C</span>${t.md?`<span>${esc(t.md)}</span>`:""}</div>`:""}
+<div class="ha"><button type="button" data-h3="${esc(r[1])}">자세히 보기</button><button type="button" data-gw="${esc(r[1])}">✍ 조황 남기기</button><button type="button" data-hfav="${esc(k)}" aria-pressed="${fav.has(k)}">${fav.has(k)?"★ 즐겨찾기됨":"☆ 즐겨찾기"}</button></div>
+${L.length>1?`<div class="hn"><span>근처</span>${L.slice(1,5).map(([r2,k2])=>{const v2=PSc(r2);return `<button type="button" data-h3="${esc(r2[1])}">${esc(r2[1].replace(/\(.*$/,""))} <i>${fkm(k2)}</i>${v2!=null?` <em class="${scCls(v2)}">${v2}</em>`:""}</button>`}).join("")}</div>`:""}`}
+$("here").onclick=e=>{const t=e.target;
+  if(t.closest("#hereGo")||t.closest("#hereRe")){hereFind();return}
+  const h=t.closest("[data-h3]");if(h){$("q").value=h.dataset.h3;st.q=h.dataset.h3;draw();const a=document.querySelector("#list article");if(a){a.classList.remove("fold");OPEN.add(a.dataset.ak);watchCards();paintGb();paintSc();a.scrollIntoView({block:"start",behavior:"smooth"})}return}
+  const gw=t.closest("[data-gw]");if(gw){setView("gb");$("gbp").value=gw.dataset.gw;setTimeout(()=>{$("gbt").focus();$("gbt").scrollIntoView({block:"center"})},200);return}
+  const f=t.closest("[data-hfav]");if(f){const k=f.dataset.hfav;fav.has(k)?fav.delete(k):fav.add(k);try{localStorage.setItem("fishfav",JSON.stringify([...fav]))}catch(x){}pushFavSync();paintHere();if(st.r==="★ 즐겨찾기")draw();toast(fav.has(k)?"즐겨찾기에 넣었어요":"즐겨찾기에서 뺐어요")}};
+paintHere();
+(async()=>{let ok=false;try{ok=localStorage.getItem("herego")==="1"}catch(e){}try{const q=await navigator.permissions.query({name:"geolocation"});if(q.state==="granted")ok=true;if(q.state==="denied")ok=false}catch(e){}if(ok)hereFind(true)})();
 draw();try{const y=+sessionStorage.getItem("fishY");if(y>0)setTimeout(()=>scrollTo(0,y),50)}catch(e){}setInterval(()=>{if(!document.hidden){watchCards();loadNews();loadWx().catch(()=>{});loadPS().catch(()=>{})}},600000);loadSheet();loadJH();loadNews();loadVisit();loadWx().catch(()=>{});setTimeout(()=>gbFetch().catch(()=>{}),1500);setTimeout(()=>loadPS().catch(()=>{}),900);setTimeout(loadOffWarn,2000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)watchCards()});
 
