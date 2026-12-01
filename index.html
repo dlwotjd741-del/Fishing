@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>전국 바다낚시 지도</title>
-<meta name="theme-color" content="#0b3d66">
+<meta name="theme-color" content="#0e1638">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="바다낚시">
@@ -383,6 +386,7 @@ body.gbmode .tide,body.gbmode .news,body.gbmode .fpanel,body.gbmode .wx,body.gbm
 .gbme{display:flex;gap:2px;justify-content:flex-end;margin-top:2px}.gbme button{border:0;background:none;color:var(--mute);font:inherit;font-size:12px;padding:3px 6px;cursor:pointer;border-radius:6px}.gbme button.warn{background:#e5484d;color:#fff;font-weight:700}.gbi>.gbme{position:absolute;top:8px;right:8px;margin:0}.gbi{position:relative}.gbi>.gh{padding-right:84px}.gbre>.gbme{position:absolute;top:4px;right:0;margin:0}.gbre>.gh{padding-right:84px}.gbef{display:flex;flex-direction:column;gap:6px;margin-top:6px}.gbef textarea{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px;background:var(--bg);color:inherit;resize:vertical}.gbef .rc{border:1px solid var(--line);background:var(--card);color:inherit;border-radius:10px;padding:7px 12px;font:inherit;font-size:13px}.gbef .rsb{border:0;border-radius:10px;background:var(--sea2);color:#fff;padding:7px 14px;font:inherit;font-size:13px;font-weight:800}.gbdel{margin:0;color:var(--mute);font-size:13px;font-style:italic}
 .gbadm{margin-left:8px;font-size:11px;font-weight:800;color:#fff;background:#e5484d;border-radius:6px;padding:2px 6px;vertical-align:3px}#gbtt{user-select:none;-webkit-user-select:none;cursor:default}.gbak{display:flex;gap:6px;margin-top:8px}.gbak input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px;background:var(--bg);color:inherit}.gbak button{border:0;border-radius:10px;padding:8px 12px;font:inherit;font-size:13px;font-weight:700;background:var(--bg);color:inherit}.gbak .ok{background:var(--sea2);color:#fff}
 .gbtop{position:relative}.gbtop h2{padding-right:96px}.gbref{position:absolute;top:10px;right:10px;display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--card);color:inherit;border-radius:999px;padding:5px 11px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}.gbref span{display:inline-block;font-size:15px;line-height:1}.gbref.spin span{animation:gbsp .8s linear infinite}.gbref:disabled{opacity:.7}@keyframes gbsp{to{transform:rotate(360deg)}}
+.vrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.vrow:has(>[hidden]+[hidden]){display:none}.inst{display:inline-flex;align-items:center;gap:4px;margin:8px 0 2px;padding:3px 10px;border-radius:999px;border:0;background:linear-gradient(135deg,#ffb36b,#ff6f61);color:#fff;font:inherit;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 3px 10px rgba(255,111,97,.4);vertical-align:middle}.insg{margin:8px 0 14px;padding-left:20px;line-height:1.9;font-size:15px}.x2{width:100%;padding:12px;border:0;border-radius:12px;background:var(--sea2);color:#fff;font:inherit;font-weight:800;font-size:15px}
 #gbw .gbf{box-shadow:0 8px 24px rgba(6,16,40,.12)}
 
 .c .mini,.c .chev{display:none}
@@ -470,7 +474,7 @@ body.gbmode .tide,body.gbmode .news,body.gbmode .fpanel,body.gbmode .wx,body.gbm
 <header>
   <div class="hsea" aria-hidden="true"><svg viewBox="0 0 1600 120" preserveAspectRatio="none"><g class="hw a"><path d="M0 30 Q50.0 20 100.0 30 T200 30 T300 30 T400 30 T500 30 T600 30 T700 30 T800 30 T900 30 T1000 30 T1100 30 T1200 30 T1300 30 T1400 30 T1500 30 T1600 30 T1700 30 T1800 30 T1900 30 T2000 30 T2100 30 T2200 30 T2300 30 T2400 30 T2500 30 T2600 30 T2700 30 T2800 30 T2900 30 T3000 30 T3100 30 T3200 30 T3300 30 T3400 30 V120 H0Z" fill="#3b4f9a" opacity=".55"/></g><g class="hw b" transform="translate(0 22)"><path d="M0 30 Q75.0 16 150.0 30 T300 30 T450 30 T600 30 T750 30 T900 30 T1050 30 T1200 30 T1350 30 T1500 30 T1650 30 T1800 30 T1950 30 T2100 30 T2250 30 T2400 30 T2550 30 T2700 30 T2850 30 T3000 30 T3150 30 T3300 30 T3450 30 V120 H0Z" fill="#1d3570" opacity=".85"/><path d="M0 30 Q75.0 16 150.0 30 T300 30 T450 30 T600 30 T750 30 T900 30 T1050 30 T1200 30 T1350 30 T1500 30 T1650 30 T1800 30 T1950 30 T2100 30 T2250 30 T2400 30 T2550 30 T2700 30 T2850 30 T3000 30 T3150 30 T3300 30 T3450 30" fill="none" stroke="#ffd6a8" stroke-width="2" opacity=".55"/></g><g class="hw c" transform="translate(0 48)"><path d="M0 30 Q40.0 21 80.0 30 T160 30 T240 30 T320 30 T400 30 T480 30 T560 30 T640 30 T720 30 T800 30 T880 30 T960 30 T1040 30 T1120 30 T1200 30 T1280 30 T1360 30 T1440 30 T1520 30 T1600 30 T1680 30 T1760 30 T1840 30 T1920 30 T2000 30 T2080 30 T2160 30 T2240 30 T2320 30 T2400 30 T2480 30 T2560 30 T2640 30 T2720 30 T2800 30 T2880 30 T2960 30 T3040 30 T3120 30 T3200 30 T3280 30 T3360 30 T3440 30 V120 H0Z" fill="#0e2350" opacity=".95"/></g></svg><i class="hsun"></i><i class="hsp s1"></i><i class="hsp s2"></i><i class="hsp s3"></i></div>
   <div class="htop"><div class="htl"><h1><span class="logo"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4l1 3H9z" fill="#fff"/><path d="M9 7h6l1.6 12H7.4z" fill="#fff"/><path d="M8.6 11h6.8l.4 3H8.2z" fill="#ff5f6d" opacity=".9"/><path d="M2 21c2.5-1.6 4.5-1.6 7 0s4.5 1.6 7 0 4.5-1.6 6 0" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></span>전국 바다낚시 지도</h1>
-  <p class="sub">동·남·서해·제주·울릉 23개 권역 · <span id="src">저장된 자료(2026-11-30)</span><span id="vis" class="vis" hidden></span></p></div><div id="tslot"></div><button type="button" id="tchip" class="tchip" aria-label="물때표 보기"><span class="ti">🌊</span><b id="tchipv"></b><small>물때표</small></button></div>
+  <p class="sub">동·남·서해·제주·울릉 23개 권역 · <span id="src">저장된 자료(2026-11-30)</span><span class="vrow"><span id="vis" class="vis" hidden></span><button type="button" id="inst" class="inst" hidden>📲 앱 설치</button></span></p></div><div id="tslot"></div><button type="button" id="tchip" class="tchip" aria-label="물때표 보기"><span class="ti">🌊</span><b id="tchipv"></b><small>물때표</small></button></div>
   <div class="srch"><input id="q" type="search" placeholder="장소, 주소, 방파제, 갯바위…" autocomplete="off" aria-label="검색"><button id="clr" type="button">지우기</button></div>
   <div class="chips" id="regs" role="group" aria-label="지역"></div>
 </header>
@@ -1050,6 +1054,16 @@ async function loadVisit(){try{
 }catch(e){}}
 draw();try{const y=+sessionStorage.getItem("fishY");if(y>0)setTimeout(()=>scrollTo(0,y),50)}catch(e){}setInterval(()=>{if(!document.hidden){watchCards();loadNews()}},600000);loadSheet();loadJH();loadNews();loadVisit();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)watchCards()});
+/* ===== 앱 설치(PWA) ===== */
+(()=>{const ok=location.protocol==="https:"&&/github\.io$/.test(location.hostname);if(!ok)return;
+  try{navigator.serviceWorker&&navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
+  const sa=matchMedia("(display-mode: standalone)").matches||navigator.standalone;if(sa)return;
+  const b=$("inst");let dp=null;const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),inapp=/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent);
+  addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;b.hidden=false});
+  addEventListener("appinstalled",()=>{b.hidden=true;toast("앱이 설치됐어요! 홈 화면 아이콘으로 열어 보세요")});
+  if(ios||inapp)b.hidden=false;
+  b.onclick=async()=>{if(dp){dp.prompt();const r=await dp.userChoice;dp=null;if(r.outcome==="accepted")b.hidden=true;return}
+    openSheet(`<h3>📲 앱으로 설치하기</h3>${inapp?`<p>지금은 카톡·네이버 같은 앱 안의 브라우저라 설치가 안 돼요.<br>오른쪽 위 ⋮(또는 공유) → <b>다른 브라우저로 열기</b>로 ${ios?"사파리":"크롬"}에서 열어 주세요.</p>`:ios?`<ol class="insg"><li>사파리 아래쪽 <b>공유 버튼(□↑)</b>을 눌러요</li><li><b>홈 화면에 추가</b>를 눌러요</li><li>오른쪽 위 <b>추가</b>를 누르면 끝!</li></ol>`:`<ol class="insg"><li>크롬 오른쪽 위 <b>⋮</b>를 눌러요</li><li><b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 눌러요</li><li><b>설치</b>를 누르면 끝!</li></ol>`}<button class="x2" data-x="1">확인</button>`,"half")}})();
 
 }
 </script>

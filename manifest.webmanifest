@@ -1,0 +1,18 @@
+{
+  "name": "전국 바다낚시 지도",
+  "short_name": "바다낚시",
+  "description": "전국 항구·방파제·갯바위 낚시 가능 여부, 물때, 날씨, 조황을 한눈에",
+  "lang": "ko",
+  "start_url": "./?app=1",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1a3a",
+  "theme_color": "#0e1638",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
