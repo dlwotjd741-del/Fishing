@@ -543,6 +543,7 @@ body.gbmode .here{display:none!important}.gearw{margin:12px max(4vw,14px) 90px}@
 .gsea{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;white-space:nowrap;gap:5px!important;font-size:12.5px!important;margin-top:8px!important}.gsea::-webkit-scrollbar{display:none}.gsea button{flex:none;font-size:12.5px!important;padding:3px 10px!important;min-height:30px!important;font-weight:700!important}
 @media (min-width:700px){.gch{flex-wrap:wrap;overflow:visible}}
 .aifab{position:fixed;right:14px;bottom:84px;z-index:60;display:flex;align-items:center;gap:4px;border:0;border-radius:999px;padding:10px 14px;background:#0b6fb8;color:#fff;font:inherit;font-weight:800;font-size:14px;box-shadow:0 6px 18px rgba(6,30,60,.35);cursor:pointer}.aifab span{font-size:13px}.aifab[aria-expanded="true"]{background:#12324a}.aib{position:fixed;right:12px;bottom:136px;z-index:61;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 200px));display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 40px rgba(6,30,60,.35);overflow:hidden}.aib[hidden]{display:none}.aih{display:flex;align-items:center;gap:6px;padding:10px 12px;background:#0b6fb8;color:#fff}.aih small{flex:1;opacity:.8;font-size:11.5px}.aih button{border:0;background:none;color:#fff;font-size:16px;min-width:32px;min-height:32px;cursor:pointer}.aibl{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px}.bm{max-width:88%;padding:9px 11px;border-radius:14px 14px 14px 4px;background:light-dark(#f1f5f9,#1b2d45);font-size:14px;line-height:1.55;align-self:flex-start}.bm.me{align-self:flex-end;background:#0b6fb8;color:#fff;border-radius:14px 14px 4px 14px}.bm .s5t,.bm .s4t{color:#12a150}.bm .s3t{color:#c98400}.bm .s2t{color:#e0701a}.bm .s1t{color:#e5484d}.bbt{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}.bbt button,.aich button{border:1px solid #bcd9ee;background:var(--card);color:#0b4f82;border-radius:999px;padding:4px 10px;min-height:30px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}.aich{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;padding:6px 10px;border-top:1px solid var(--line);white-space:nowrap}.aich::-webkit-scrollbar{display:none}.aich button{flex:none}.aif{display:flex;gap:6px;padding:8px 10px 10px}.aif input{flex:1;min-width:0;min-height:40px;border:1px solid var(--line);border-radius:12px;padding:0 10px;font:inherit;font-size:16px;background:var(--bg,#fff);color:var(--ink)}.aif button{border:0;border-radius:12px;background:#0b6fb8;color:#fff;font:inherit;font-weight:800;padding:0 14px;min-height:40px;cursor:pointer}@media (min-width:900px){.aifab{bottom:24px;right:24px}.aib{bottom:80px;right:24px}}
+.dragx{cursor:grabbing!important;user-select:none}.dragx *{pointer-events:none}@media (hover:hover) and (pointer:fine){.chips,.seg,.mstrip,.top3,.rkl,.gsea{cursor:grab}}
 </style>
 <script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=56cd6a050aa6b8ae139f7609e3640b31&libraries=services&autoload=false"></script>
 </head>
@@ -1527,6 +1528,18 @@ if(matchMedia("(display-mode: standalone)").matches||navigator.standalone)setTim
     openSheet(`<h3>📲 앱으로 설치하기</h3>${inapp?`<p>지금은 카톡·네이버 같은 앱 안의 브라우저라 설치가 안 돼요.<br>오른쪽 위 ⋮(또는 공유) → <b>다른 브라우저로 열기</b>로 ${ios?"사파리":"크롬"}에서 열어 주세요.</p>`:ios?`<ol class="insg"><li>사파리 아래쪽 <b>공유 버튼(□↑)</b>을 눌러요</li><li><b>홈 화면에 추가</b>를 눌러요</li><li>오른쪽 위 <b>추가</b>를 누르면 끝!</li></ol>`:`<ol class="insg"><li>크롬 오른쪽 위 <b>⋮</b>를 눌러요</li><li><b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 눌러요</li><li><b>설치</b>를 누르면 끝!</li></ol>`}<button class="x2" data-x="1">확인</button>`,"half")}})();
 
 }
+
+/* PC: 가로 스크롤 줄을 마우스로 끌기 + 휠로 넘기기 */
+(function(){
+  const hs=el=>{for(let e=el;e&&e!==document.body;e=e.parentElement){if(e.scrollWidth>e.clientWidth+2){const o=getComputedStyle(e).overflowX;if(o==="auto"||o==="scroll")return e}}return null};
+  let d=null;
+  document.addEventListener("pointerdown",ev=>{if(ev.pointerType!=="mouse"||ev.button!==0)return;if(ev.target.closest("input,textarea,select"))return;const e=hs(ev.target);if(!e)return;d={e,x:ev.clientX,sl:e.scrollLeft,m:false}},true);
+  document.addEventListener("pointermove",ev=>{if(!d)return;const dx=ev.clientX-d.x;if(!d.m&&Math.abs(dx)>5){d.m=true;d.e.classList.add("dragx")}if(d.m){d.e.scrollLeft=d.sl-dx;ev.preventDefault()}},true);
+  const up=()=>{if(!d)return;const w=d;d=null;if(w.m){w.e.classList.remove("dragx");const k=ev=>{ev.stopPropagation();ev.preventDefault()};document.addEventListener("click",k,{capture:true,once:true});setTimeout(()=>document.removeEventListener("click",k,true),50)}};
+  document.addEventListener("pointerup",up,true);document.addEventListener("pointercancel",up,true);
+  document.addEventListener("dragstart",ev=>{if(d&&d.m)ev.preventDefault()},true);
+  document.addEventListener("wheel",ev=>{if(ev.ctrlKey||Math.abs(ev.deltaX)>Math.abs(ev.deltaY))return;const e=hs(ev.target);if(!e)return;const max=e.scrollWidth-e.clientWidth;if((ev.deltaY>0&&e.scrollLeft>=max-1)||(ev.deltaY<0&&e.scrollLeft<=0))return;e.scrollLeft+=ev.deltaY;ev.preventDefault()},{passive:false});
+})();
 </script>
 </body>
 </html>
