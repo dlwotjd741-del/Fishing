@@ -1412,6 +1412,7 @@ paintHere();
 (async()=>{let ok=false;try{ok=localStorage.getItem("herego")==="1"}catch(e){}try{const q=await navigator.permissions.query({name:"geolocation"});if(q.state==="granted")ok=true;if(q.state==="denied")ok=false}catch(e){}if(ok)hereFind(true)})();
 /* ===== 🤖 낚시각 도우미 (무료 Q&A 봇, 앱 데이터 기반) ===== */
 const BOT={open:false,log:[]};
+const jo=(w,a,b)=>{const c=String(w).replace(/\(.*?\)/g,"").trim().slice(-1).charCodeAt(0);const has=c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28>0;if(a==="으로")return w+(has&&(c-0xAC00)%28!==8?"으로":"로");return w+(has?a:b)};
 const bn=s=>String(s||"").replace(/\(.*?\)/g,"").replace(/[\s·.,!?~]/g,"");
 const SPEC={"감성돔":"float","벵에돔":"float","참돔":"boat","고등어":"float","전갱이":"light","볼락":"light","학꽁치":"light","보리멸":"cast","도다리":"cast","가자미":"cast","무늬오징어":"egi","오징어":"egi","한치":"egi","갑오징어":"jjugap","쭈꾸미":"jjugap","주꾸미":"jjugap","문어":"jjugap","농어":"lure","삼치":"lure","부시리":"shorejig","방어":"shorejig","우럭":"rock","쏨뱅이":"rock","광어":"rock","노래미":"rock","갈치":"boat"};
 const MKW=[["egi",/에깅|에기|무늬/],["jjugap",/쭈갑|쭈꾸미|주꾸미|갑오징어/],["light",/라이트|볼락|아징|전갱이/],["shorejig",/쇼어지깅|부시리|방어|지깅/],["rock",/록피시|락피시|우럭|쏨뱅이|텍사스|다운샷/],["lure",/루어|농어|삼치|미노우|씨배스/],["boat",/선상|배낚시|낚싯배|타이라바|갈치/],["cast",/원투|서프|보리멸|도다리|가자미/],["float",/찌낚시|찌|릴찌|감성돔|벵에돔|밑밥|크릴/]];
@@ -1428,7 +1429,7 @@ function botAns(q){q=String(q||"").trim();if(!q)return null;const tm=/내일/.te
     if(t){a+=`<br>바람 최대 ${f1(t.ws)}m/s · 파고 ${t.wv!=null?f1(t.wv)+"m":"–"}${t.sst!=null?` · 수온 ${f1(t.sst)}°C`:""} · ${esc(t.md||"")}`;if(t.bw)a+=`<br>⏰ 추천 시간 ${hhmm(t.bw[0])}~${hhmm(t.bw[1])}시`;if(t.wdir==="on")a+="<br>바다에서 육지로 부는 바람이라 파도가 높아질 수 있어요.";}
     if(w)a+=`<br>⚠️ ${esc(w.txt)} (${esc(w.when)}) — 무리하지 마세요.`;
     if(no)a+=`<br>⛔ 이곳은 <b>낚시 불가 구역</b>으로 표시돼 있어요. 다른 곳을 추천해요.`;
-    const sp=Object.keys(SPEC).find(f=>q.includes(f));if(sp&&!no)a+=`<br>🎣 ${sp}는 ${GEAR[SPEC[sp]].n} 세팅을 많이 써요.`;
+    const sp=Object.keys(SPEC).find(f=>q.includes(f));if(sp&&!no)a+=`<br>🎣 ${esc(jo(sp,"은","는"))} ${esc(GEAR[SPEC[sp]].n)} 세팅을 많이 써요.`;
     return {a,btn:[["📋 카드 보기","place:"+pl[1]],["📤 공유","share:"+k]]}}
   // 2) 장비
   const mk=MKW.find(([m,re])=>re.test(q));
@@ -1438,7 +1439,7 @@ function botAns(q){q=String(q||"").trim();if(!q)return null;const tm=/내일/.te
     return {a,btn:[["🎒 장비 탭에서 자세히","gear:"+m+":"+lv]]}}
   // 3) 어종 → 방법
   const sp=Object.keys(SPEC).find(f=>q.includes(f));
-  if(sp&&/어떻게|뭐로|방법|잡|채비|미끼/.test(q)){const g=GEAR[SPEC[sp]],x=g.L[0];return {a:`🐟 <b>${sp}</b>는 보통 <b>${esc(g.n)}</b>으로 노려요.<br>장소: ${esc(g.where)}<br>입문 채비: ${esc(x.rig)}<br>💡 ${esc(x.tip)}`,btn:[["🎒 장비 탭에서 자세히","gear:"+SPEC[sp]+":0"]]}}
+  if(sp&&/어떻게|뭐로|방법|잡|채비|미끼/.test(q)){const g=GEAR[SPEC[sp]],x=g.L[0];return {a:`🐟 <b>${esc(jo(sp,"은","는"))}</b> 보통 <b>${esc(jo(g.n,"으로"))}</b> 노려요.<br>장소: ${esc(g.where)}<br>입문 채비: ${esc(x.rig)}<br>💡 ${esc(x.tip)}`,btn:[["🎒 장비 탭에서 자세히","gear:"+SPEC[sp]+":0"]]}}
   // 4) 물때
   if(/물때|사리|조금|물살|만조|간조/.test(q)){const L=[...Array(5)].map((_,i)=>{const d=new Date(Date.now()+9*3600e3+i*864e5),md=mulddae(lunarDay(new Date(d.toISOString().slice(0,10)+"T12:00:00+09:00")));return `${i===0?"오늘":i===1?"내일":(d.getUTCMonth()+1)+"/"+d.getUTCDate()} <b>${md}</b>`});
     return {a:`🌊 물때 (전국 공통 음력 기준)<br>${L.join(" · ")}<br>보통 3~10물 사이가 물살이 적당해요. 사리(7~8물)는 물살이 세고, 조금은 약해요. 만조·간조 시각은 장소 카드에서 확인하세요.`}}
