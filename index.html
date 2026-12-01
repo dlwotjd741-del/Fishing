@@ -535,6 +535,7 @@ header,header *,.srch input,.chip,h1,h1 .logo,header .sub{transition:none!import
 .here{padding:8px 10px!important}.h1{display:flex;align-items:center;gap:4px}.h1 .htg{flex:1;min-width:0;display:flex;align-items:center;gap:6px;border:0;background:none;padding:0;cursor:pointer;color:#12324a;font:inherit;text-align:left;min-height:34px}.h1 .htg small{flex:none;font-size:11.5px;font-weight:800;color:#0b6fb8}.h1 .htg b{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.h1 .htg .sb{flex:none}.h1>button:not(.htg){flex:none;border:0;background:none;color:#0b6fb8;font-size:16px;min-width:32px;min-height:32px;cursor:pointer}.h2{font-size:12.5px;color:#4a6a82;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.h3{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;margin-top:6px;white-space:nowrap}.h3::-webkit-scrollbar{display:none}.h3 button{flex:none;min-height:32px;border:1px solid #bcd9ee;background:#fff;color:#0b4f82;border-radius:999px;padding:2px 10px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}.h3 button[aria-pressed="true"]{background:#ffd34d;border-color:#f0b800;color:#5a3d00}.h3 .hnb{font-weight:500;color:#12324a;border-color:#d7e8f4}.h3 i{font-style:normal;color:#6b8aa0}.h3 em{font-style:normal;color:#fff;border-radius:6px;padding:0 4px;font-weight:800}.herego{min-height:40px!important;font-size:14px!important}
 .here{margin:10px max(4vw,14px) 0;box-sizing:border-box}@media (min-width:900px){.here{width:var(--W);margin:12px auto 0!important}.herego{width:auto!important;padding:0 18px}}
 .here:has(.herego){background:none;border:0;padding:0!important;box-shadow:none}.here .herego{background:rgba(255,255,255,.92)}
+.slg{margin:-2px 0 8px;padding:8px 10px;border-radius:12px;background:light-dark(#f4f8fc,#13243a)}.slh{font-size:12px;font-weight:800}.slh small{font-weight:500;color:var(--mute);margin-left:4px}.slr{display:flex;align-items:flex-end;gap:6px;margin-top:6px}.sll{flex:none;width:30px;font-size:11.5px;color:var(--mute);padding-bottom:14px}.slb{flex:1;display:flex;gap:3px;align-items:flex-end}.slc{flex:1;display:flex;flex-direction:column;align-items:center}.slc i{display:block;width:100%;max-width:26px;border-radius:4px 4px 2px 2px;min-height:3px;height:0}.slc{height:52px;justify-content:flex-end}.slc i{flex:none}.slc small{font-size:10px;color:var(--mute);line-height:12px}.slc i.s5{background:#12a150}.slc i.s4{background:#3fb65f}.slc i.s3{background:#f0a000}.slc i.s2{background:#f07a20}.slc i.s1{background:#e5484d}.shr{display:block;width:100%;min-height:40px;margin:0 0 8px;border:0;border-radius:12px;background:#fee500;color:#191600;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
 </style>
 <script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=56cd6a050aa6b8ae139f7609e3640b31&libraries=services&autoload=false"></script>
 </head>
@@ -610,7 +611,7 @@ const fkm=v=>v<1?Math.round(v*1000)+"m":v<10?v.toFixed(1)+"km":Math.round(v)+"km
 function paintDist(){document.querySelectorAll(".dst[data-dk]").forEach(el=>{if(!NEAR||!MYPOS){el.textContent="";return}const r=D.find(x=>key(x)===el.dataset.dk);const v=r&&kmOf(r);el.textContent=v==null?"":fkm(v)})}
 let SORTSC=false;try{SORTSC=localStorage.getItem("fishsort")==="sc"}catch(e){}
 function paintSc(){if(MYPOS&&window.paintHere)paintHere();document.querySelectorAll(".sb[data-k]").forEach(el=>{const r=D.find(x=>key(x)===el.dataset.k);const v=r?PSc(r):null;if(v==null){el.textContent="";el.className="sb";return}el.textContent=v;el.className="sb "+scCls(v);el.title="오늘 출조점수 "+v+"점 ("+scTxt(v)+")"});
-  document.querySelectorAll(".scx[data-sx]").forEach(el=>{const p=PS[el.dataset.sx];if(p){el.innerHTML=scHtml(null,p.t,p.n);return}const r=D.find(x=>key(x)===el.dataset.sx);const w=r&&WN[r[0]];el.innerHTML=w?scHtml(w):""});
+  document.querySelectorAll(".scx[data-sx]").forEach(el=>{const p=PS[el.dataset.sx];if(p){el.innerHTML=scHtml(null,p.t,p.n,el.dataset.sx);return}const r=D.find(x=>key(x)===el.dataset.sx);const w=r&&WN[r[0]];el.innerHTML=w?scHtml(w):""});
   const tp=$("top3");if(!tp)return;const pool=st.r!=="전체"&&st.r!=="★ 즐겨찾기"?D.filter(r=>r[0]===st.r):st.r==="★ 즐겨찾기"?D.filter(r=>fav.has(key(r))):D;
   const L=pool.filter(r=>PS[key(r)]&&!String(r[4]).startsWith("불가")).sort((a,b)=>PS[key(b)].t.sc-PS[key(a)].t.sc).slice(0,5);
   if(!L.length){tp.hidden=true;return}tp.hidden=false;tp.innerHTML=`<span class="t3l">🎣 오늘 추천${st.r!=="전체"?" · "+esc(st.r):""}</span>${L.map(r=>{const v=PS[key(r)].t.sc;return `<button type="button" class="t3 ${scCls(v)}" data-t3="${esc(r[1])}">${esc(r[1].replace(/\(.*$/,""))} <b>${v}</b></button>`}).join("")}`}
@@ -1066,7 +1067,8 @@ function fScore(w,i=0,km=1,face=null){if(!w||w.err)return null;const ss=slots(w)
   const rn=dayRain(w,d);
   const sst=w.m?w.m.sea_surface_temperature:null;const f=sst==null?9:sst>=16?15:sst>=13?12:sst>=10?8:4;
   const on=day.length?day.filter(s=>dirMul(s.wd,face)>1).length/day.length:0,off=day.length?day.filter(s=>dirMul(s.wd,face)<1).length/day.length:0;
-  return {sc:Math.max(0,Math.min(100,Math.round(a+b+c+e+f))),ws:x.ws*sh,wg:(x.wg==null?x.ws:x.wg)*sh,wv:x.wv==null?null:x.wv*km,md,rp:rn?rn.p:null,sst,bw:best?[best.h0,Math.min(24,best.h1)]:null,wdir:on>=.5?"on":off>=.5?"off":"",pt:{a,b,c,e,f}}}
+  const slx=sl.map(o=>({h:o.h,s:Math.max(0,Math.min(100,Math.round(o.a+o.b+o.e+c+f)))}));
+  return {slx,sc:Math.max(0,Math.min(100,Math.round(a+b+c+e+f))),ws:x.ws*sh,wg:(x.wg==null?x.ws:x.wg)*sh,wv:x.wv==null?null:x.wv*km,md,rp:rn?rn.p:null,sst,bw:best?[best.h0,Math.min(24,best.h1)]:null,wdir:on>=.5?"on":off>=.5?"off":"",pt:{a,b,c,e,f}}}
 /* 국립해양조사원 바다낚시지수를 점수에 30% 반영 */
 const FXV={"매우좋음":95,"좋음":78,"보통":58,"나쁨":35,"매우나쁨":15};
 let FXM=null;
@@ -1118,9 +1120,9 @@ function paintWarn(){const bar=$("wbar");if(!bar)return;const L=REGS.map(rg=>[rg
     bar.innerHTML=`<button type="button" class="wbt" data-wtg="1">⚠️ 기상 경고 <span>${sum}</span><i>${WBOPEN?"접기 ▴":"펼치기 ▾"}</i></button><div class="wbd">${off.length?`<div class="wbo"><b>기상청 특보</b> ${off.map(esc).join("<br>")}</div>`:""}${Object.entries(g).sort((a,b)=>b[0].localeCompare(a[0])).map(([k,rs])=>`<div class="wbl"><em class="${/경보/.test(k)?"w2":/주의보/.test(k)?"w1":"w0"}">${esc(k)}</em>${rs.map(r=>`<button type="button" data-wr="${esc(r)}">${esc(r)}</button>`).join("")}</div>`).join("")}<div class="wbs">${L.length?"지역 버튼은 예보(바람·파고) 기준 자동 판단이에요. 출조 전 기상청 특보를 꼭 확인하세요.":""}</div></div>`}
   document.querySelectorAll(".wb[data-wk]").forEach(el=>{const r=D.find(x=>key(x)===el.dataset.wk);const w=r&&WRN(r);if(!w){el.textContent="";el.className="wb";return}el.textContent="⚠"+(w.lv>=1?"풍랑":"강풍");el.className="wb "+(w.lv>=2?"w2":w.lv>=1?"w1":"w0");el.title=w.txt+" ("+w.when+") 풍속 최대 "+f1(w.ws)+"m/s · 파고 "+f1(w.wv)+"m"})}
 const PSc=r=>{const p=PS[key(r)];return p?p.t.sc:RS(r[0])};
-function scHtml(w,t0,n0){const t=t0||fScore(w,0),n=t0?n0:fScore(w,1);if(!t)return "";
+function scHtml(w,t0,n0,k){const t=t0||fScore(w,0),n=t0?n0:fScore(w,1);if(!t)return "";
   const why=[];if(t.pt.a<=9)why.push("바람 강함");else if(t.pt.a>=26)why.push("바람 잔잔");if(t.pt.b<=5)why.push("파도 높음");else if(t.pt.b>=20)why.push("파도 낮음");if(t.pt.e<=3)why.push("비 예보");if(t.pt.c>=20)why.push(t.md+" 물때 적당");else if(t.pt.c<=10)why.push(t.md+" 물살 약함");if(t.wdir==="on")why.push("바다→육지 바람");else if(t.wdir==="off")why.push("육지→바다 바람(파도 잔잔)");if(t.sst!=null)why.push("수온 "+f1(t.sst)+"°");if(t.bw)why.push(`추천 ${String(t.bw[0]).padStart(2,"0")}~${String(t.bw[1]).padStart(2,"0")}시`);if(t.fx)why.push("국립해양조사원 지수 "+(Object.entries(FXV).find(([k,v])=>v<=t.fx.v+8)||["",""])[0]+" 반영");
-  return `<div class="scb"><div class="scm ${scCls(t.sc)}"><b>${t.sc}</b><span>점</span></div><div class="sci"><div class="sct">🎣 오늘 출조점수 <em class="${scCls(t.sc)}">${scTxt(t.sc)}</em></div><div class="scs">${scStar(t.sc)}${n?` · 내일 <b>${n.sc}</b>점`:""}</div><div class="scw">${why.join(" · ")}</div></div></div>`}
+  return `<div class="scb"><div class="scm ${scCls(t.sc)}"><b>${t.sc}</b><span>점</span></div><div class="sci"><div class="sct">🎣 오늘 출조점수 <em class="${scCls(t.sc)}">${scTxt(t.sc)}</em></div><div class="scs">${scStar(t.sc)}${n?` · 내일 <b>${n.sc}</b>점`:""}</div><div class="scw">${why.join(" · ")}</div></div></div>${slGraph(t,n)}${k?`<button type="button" class="shr" data-shr="${esc(k)}">📤 카톡으로 공유</button>`:""}`}
 function slots(w){const ah=w.ah,mh=w.mh;if(!ah||!ah.time)return [];const out=[];
   ah.time.forEach((tm,i)=>{const h=+tm.slice(11,13);if(h%3)return;const mi=mh&&mh.time?mh.time.indexOf(tm):-1;
     out.push({t:tm,h,d:tm.slice(0,10),ws:ah.wind_speed_10m[i],wd:ah.wind_direction_10m[i],wg:ah.wind_gusts_10m[i],pp:ah.precipitation_probability?ah.precipitation_probability[i]:null,wv:mi>=0?mh.wave_height[mi]:null})});return out}
@@ -1302,6 +1304,35 @@ async function loadVisit(){try{
   el.innerHTML=`<i></i>오늘 <b>${Number(j.today).toLocaleString()}</b><span>·</span>누적 <b>${Number(j.total).toLocaleString()}</b>`;el.hidden=false;
 }catch(e){}}
 
+
+/* ===== 시간대별 점수 그래프 ===== */
+function slGraph(t,n){const row=(x,lab)=>x&&x.slx&&x.slx.length?`<div class="slr"><span class="sll">${lab}</span><div class="slb">${x.slx.map(o=>`<div class="slc" title="${String(o.h).padStart(2,"0")}시 ${o.s}점"><i class="${scCls(o.s)}" style="height:${Math.max(3,Math.round(o.s*.38))}px"></i><small>${o.h}</small></div>`).join("")}</div></div>`:"";
+  const r1=row(t,"오늘"),r2=row(n,"내일");return r1||r2?`<div class="slg"><div class="slh">⏱ 시간대별 점수 <small>3시간 단위 · 바람·파도·비 기준</small></div>${r1}${r2}</div>`:""}
+/* ===== 카톡 공유 카드 ===== */
+async function shareCard(k){const r=D.find(x=>key(x)===k);if(!r)return;const p=PS[k],t=p&&p.t,n=p&&p.n,v=t?t.sc:PSc(r);
+  const W=1080,H=1080,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
+  const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,"#0b4f9c");bg.addColorStop(.55,"#1a86d6");bg.addColorStop(1,"#5fd0d8");g.fillStyle=bg;g.fillRect(0,0,W,H);
+  g.fillStyle="rgba(255,255,255,.12)";for(let y=760;y<H;y+=60){g.beginPath();g.moveTo(0,y);for(let x=0;x<=W;x+=40)g.lineTo(x,y+Math.sin(x/60+y)*10);g.lineTo(W,H);g.lineTo(0,H);g.fill()}
+  const F=(sz,w)=>`${w||700} ${sz}px "Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif`;
+  g.fillStyle="#fff";g.textBaseline="top";g.font=F(44,800);g.fillText("🎣 낚시각?",70,64);
+  const dt=new Date(Date.now()+9*3600e3),ds=`${dt.getUTCMonth()+1}월 ${dt.getUTCDate()}일 ${"일월화수목금토"[dt.getUTCDay()]}요일`;g.font=F(34,600);g.globalAlpha=.85;g.fillText(ds,70,126);g.globalAlpha=1;
+  let nm=r[1];g.font=F(84,900);while(g.measureText(nm).width>W-140&&nm.length>4)nm=nm.slice(0,-1);if(nm!==r[1])nm=nm.slice(0,-1)+"…";g.fillText(nm,70,210);
+  g.font=F(38,600);g.globalAlpha=.9;g.fillText(r[0]+(String(r[4]).startsWith("불가")?" · ⛔ 낚시 불가 구역":""),70,312);g.globalAlpha=1;
+  const col={s5:"#12a150",s4:"#3fb65f",s3:"#f0a000",s2:"#f07a20",s1:"#e5484d"};
+  if(v!=null){g.fillStyle="#fff";g.beginPath();g.arc(250,560,165,0,7);g.fill();g.fillStyle=col[scCls(v)];g.beginPath();g.arc(250,560,148,0,7);g.fill();
+    g.fillStyle="#fff";g.textAlign="center";g.font=F(150,900);g.fillText(v,250,478);g.font=F(40,800);g.fillText("점 · "+scTxt(v),250,640);g.textAlign="left"}
+  g.fillStyle="#fff";const L=[];if(t){L.push(`바람 ${f1(t.ws)}m/s · 파고 ${t.wv!=null?f1(t.wv):"–"}m`);if(t.sst!=null)L.push(`수온 ${f1(t.sst)}°C · ${t.md||""}`);if(t.bw)L.push(`추천 시간 ${String(t.bw[0]).padStart(2,"0")}~${String(t.bw[1]).padStart(2,"0")}시`);if(n)L.push(`내일 ${n.sc}점 (${scTxt(n.sc)})`)}
+  g.font=F(40,700);L.forEach((x,i)=>g.fillText(x,470,440+i*66));
+  if(t&&t.slx&&t.slx.length){const bx=70,by=930,bw=W-140,bh=110,cw=bw/t.slx.length;t.slx.forEach((o,i)=>{const h=Math.max(8,o.s/100*bh);g.fillStyle="rgba(255,255,255,.25)";g.fillRect(bx+i*cw+8,by-bh,cw-16,bh);g.fillStyle=col[scCls(o.s)];g.fillRect(bx+i*cw+8,by-h,cw-16,h);g.fillStyle="#fff";g.font=F(26,700);g.textAlign="center";g.fillText(o.h+"시",bx+i*cw+cw/2,by+8);g.textAlign="left"});g.font=F(28,700);g.fillText("오늘 시간대별",70,780)}
+  g.font=F(30,700);g.textAlign="right";g.globalAlpha=.9;g.fillText("dlwotjd741-del.github.io/Fishing",W-60,H-56);g.textAlign="left";g.globalAlpha=1;
+  const url=location.origin+location.pathname+"?q="+encodeURIComponent(r[1]);
+  const txt=`🎣 낚시각? ${ds}\n${r[1]}${v!=null?` 출조점수 ${v}점(${scTxt(v)})`:""}${t&&t.bw?`\n추천 ${String(t.bw[0]).padStart(2,"0")}~${String(t.bw[1]).padStart(2,"0")}시`:""}${t?` · 바람 ${f1(t.ws)}m/s · 파고 ${t.wv!=null?f1(t.wv):"–"}m`:""}\n`;
+  const blob=await new Promise(ok=>c.toBlob(ok,"image/png"));const file=new File([blob],"낚시각_"+r[1].replace(/[^\w가-힣]/g,"")+".png",{type:"image/png"});
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:txt+url});return}if(navigator.share){await navigator.share({title:"낚시각?",text:txt,url});return}}catch(e){if(e&&e.name==="AbortError")return}
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove();
+  try{await navigator.clipboard.writeText(txt+url);toast("이미지를 저장하고 글은 복사했어요. 카톡에 붙여 넣어 주세요")}catch(e){toast("이미지를 저장했어요")}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-shr]");if(!b)return;e.stopPropagation();b.disabled=true;shareCard(b.dataset.shr).finally(()=>b.disabled=false)},true);
+try{const q=new URLSearchParams(location.search).get("q");if(q){setTimeout(()=>{$("q").value=q;st.q=q;draw();const a=document.querySelector("#list article");if(a){a.classList.remove("fold");OPEN.add(a.dataset.ak);watchCards();paintGb();paintSc();a.scrollIntoView({block:"start"})}},600)}}catch(e){}
 /* ===== 📍 지금 내 위치 낚시터 ===== */
 function hereFind(quiet){const el=$("here");if(!navigator.geolocation){if(!quiet)toast("이 기기는 위치를 지원하지 않아요");return}
   const b=$("hereGo")||$("hereRe");if(b&&!quiet){b.disabled=true;b.textContent="📍 위치 찾는 중…"}
@@ -1315,7 +1346,7 @@ function paintHere(){const el=$("here");if(!el)return;
   if(fd){el.innerHTML=`<button type="button" class="hfold" id="hereTg" aria-expanded="false"><span>📍 <b>${esc(r[1].replace(/\(.*$/,""))}</b> · ${at?"현재 위치":fkm(km)}</span>${v!=null?`<span class="sb ${scCls(v)}">${v}</span>`:""}<i>▾</i></button>`;return}
   el.innerHTML=`<div class="h1"><button type="button" class="htg" id="hereTg" aria-expanded="true" aria-label="접기"><small>📍 ${at?"지금 여기":"가까운 곳"}</small><b>${esc(r[1].replace(/\(.*$/,""))}</b>${v!=null?`<span class="sb ${scCls(v)}" title="오늘 출조점수 ${scTxt(v)}">${v}</span>`:""}</button><button type="button" id="hereRe" aria-label="위치 다시 찾기">↻</button><button type="button" class="hup" data-fold="1" aria-label="접기">▴</button></div>
 <div class="h2">${esc(r[0])} · ${at?"현재 위치":fkm(km)}${t?` · 바람 ${f1(t.ws)} · 파고 ${t.wv!=null?f1(t.wv):"–"}m${t.sst!=null?` · ${f1(t.sst)}°`:""}`:""}${no?` · <b class="hno">⛔불가</b>`:""}</div>
-<div class="h3"><button type="button" data-h3="${esc(r[1])}">자세히</button><button type="button" data-gw="${esc(r[1])}">✍ 조황</button><button type="button" data-hfav="${esc(k)}" aria-pressed="${fav.has(k)}" aria-label="즐겨찾기">${fav.has(k)?"★":"☆"}</button>${L.slice(1,5).map(([r2,k2])=>{const v2=PSc(r2);return `<button type="button" class="hnb" data-h3="${esc(r2[1])}">${esc(r2[1].replace(/\(.*$/,""))} <i>${fkm(k2)}</i>${v2!=null?` <em class="${scCls(v2)}">${v2}</em>`:""}</button>`}).join("")}</div>`}
+<div class="h3"><button type="button" data-h3="${esc(r[1])}">자세히</button><button type="button" data-gw="${esc(r[1])}">✍ 조황</button><button type="button" data-shr="${esc(k)}">📤 공유</button><button type="button" data-hfav="${esc(k)}" aria-pressed="${fav.has(k)}" aria-label="즐겨찾기">${fav.has(k)?"★":"☆"}</button>${L.slice(1,5).map(([r2,k2])=>{const v2=PSc(r2);return `<button type="button" class="hnb" data-h3="${esc(r2[1])}">${esc(r2[1].replace(/\(.*$/,""))} <i>${fkm(k2)}</i>${v2!=null?` <em class="${scCls(v2)}">${v2}</em>`:""}</button>`}).join("")}</div>`}
 $("here").onclick=e=>{const t=e.target;
   if(t.closest("#hereTg")||t.closest("[data-fold]")){let fd=false;try{fd=localStorage.getItem("herefold")==="1";localStorage.setItem("herefold",fd?"":"1")}catch(x){}paintHere();return}
   if(t.closest("#hereGo")||t.closest("#hereRe")){hereFind();return}
