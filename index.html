@@ -542,6 +542,7 @@ body.gbmode .here{display:none!important}.gearw{margin:12px max(4vw,14px) 90px}@
 .gbr button{font:inherit;font-weight:700;font-size:12.5px;color:var(--ink);background:light-dark(#eef3f8,#1d3352);border:1px solid transparent;border-radius:999px;padding:4px 11px;min-height:32px;cursor:pointer}.gbr button[aria-pressed="true"]{background:#0b6fb8;color:#fff}.gbp{margin-top:8px;padding:10px 12px;border-radius:12px;border:1px solid #bcd9ee;background:light-dark(#f6fbff,#13243a)}.gbh{display:flex;align-items:center;justify-content:space-between}.gbh b{font-size:14px}.gbh button{border:0;background:none;font-size:16px;color:var(--mute);cursor:pointer;min-width:32px;min-height:32px}.gbp a{display:flex;align-items:center;gap:8px;margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none;border:1px solid var(--line)}.gbp a.on{border-color:#0b6fb8;box-shadow:0 0 0 1px #0b6fb8 inset}.gbp a span{flex:1;min-width:0}.gbp a b{display:block;font-size:13.5px}.gbp a small{display:block;font-size:12px;color:var(--mute)}.gbp a i{font-style:normal;color:#0b6fb8;font-weight:800}.gbp a em{flex:none;font-style:normal;font-size:11px;font-weight:800;border-radius:6px;padding:2px 6px;color:#fff}.gbp em.lv0{background:#3fb65f}.gbp em.lv1{background:#f0a000}.gbp em.lv2{background:#7b5cff}.gbp a.gall{justify-content:center;font-weight:800;font-size:13px;color:#0b6fb8;background:none;border-style:dashed}
 .gsea{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;white-space:nowrap;gap:5px!important;font-size:12.5px!important;margin-top:8px!important}.gsea::-webkit-scrollbar{display:none}.gsea button{flex:none;font-size:12.5px!important;padding:3px 10px!important;min-height:30px!important;font-weight:700!important}
 @media (min-width:700px){.gch{flex-wrap:wrap;overflow:visible}}
+.aifab{position:fixed;right:14px;bottom:84px;z-index:60;display:flex;align-items:center;gap:4px;border:0;border-radius:999px;padding:10px 14px;background:#0b6fb8;color:#fff;font:inherit;font-weight:800;font-size:14px;box-shadow:0 6px 18px rgba(6,30,60,.35);cursor:pointer}.aifab span{font-size:13px}.aifab[aria-expanded="true"]{background:#12324a}.aib{position:fixed;right:12px;bottom:136px;z-index:61;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 200px));display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 40px rgba(6,30,60,.35);overflow:hidden}.aib[hidden]{display:none}.aih{display:flex;align-items:center;gap:6px;padding:10px 12px;background:#0b6fb8;color:#fff}.aih small{flex:1;opacity:.8;font-size:11.5px}.aih button{border:0;background:none;color:#fff;font-size:16px;min-width:32px;min-height:32px;cursor:pointer}.aibl{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px}.bm{max-width:88%;padding:9px 11px;border-radius:14px 14px 14px 4px;background:light-dark(#f1f5f9,#1b2d45);font-size:14px;line-height:1.55;align-self:flex-start}.bm.me{align-self:flex-end;background:#0b6fb8;color:#fff;border-radius:14px 14px 4px 14px}.bm .s5t,.bm .s4t{color:#12a150}.bm .s3t{color:#c98400}.bm .s2t{color:#e0701a}.bm .s1t{color:#e5484d}.bbt{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}.bbt button,.aich button{border:1px solid #bcd9ee;background:var(--card);color:#0b4f82;border-radius:999px;padding:4px 10px;min-height:30px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}.aich{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;padding:6px 10px;border-top:1px solid var(--line);white-space:nowrap}.aich::-webkit-scrollbar{display:none}.aich button{flex:none}.aif{display:flex;gap:6px;padding:8px 10px 10px}.aif input{flex:1;min-width:0;min-height:40px;border:1px solid var(--line);border-radius:12px;padding:0 10px;font:inherit;font-size:16px;background:var(--bg,#fff);color:var(--ink)}.aif button{border:0;border-radius:12px;background:#0b6fb8;color:#fff;font:inherit;font-weight:800;padding:0 14px;min-height:40px;cursor:pointer}@media (min-width:900px){.aifab{bottom:24px;right:24px}.aib{bottom:80px;right:24px}}
 </style>
 <script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=56cd6a050aa6b8ae139f7609e3640b31&libraries=services&autoload=false"></script>
 </head>
@@ -1409,6 +1410,73 @@ $("here").onclick=e=>{const t=e.target;
   const f=t.closest("[data-hfav]");if(f){const k=f.dataset.hfav;fav.has(k)?fav.delete(k):fav.add(k);try{localStorage.setItem("fishfav",JSON.stringify([...fav]))}catch(x){}pushFavSync();paintHere();if(st.r==="★ 즐겨찾기")draw();toast(fav.has(k)?"즐겨찾기에 넣었어요":"즐겨찾기에서 뺐어요")}};
 paintHere();
 (async()=>{let ok=false;try{ok=localStorage.getItem("herego")==="1"}catch(e){}try{const q=await navigator.permissions.query({name:"geolocation"});if(q.state==="granted")ok=true;if(q.state==="denied")ok=false}catch(e){}if(ok)hereFind(true)})();
+/* ===== 🤖 낚시각 도우미 (무료 Q&A 봇, 앱 데이터 기반) ===== */
+const BOT={open:false,log:[]};
+const bn=s=>String(s||"").replace(/\(.*?\)/g,"").replace(/[\s·.,!?~]/g,"");
+const SPEC={"감성돔":"float","벵에돔":"float","참돔":"boat","고등어":"float","전갱이":"light","볼락":"light","학꽁치":"light","보리멸":"cast","도다리":"cast","가자미":"cast","무늬오징어":"egi","오징어":"egi","한치":"egi","갑오징어":"jjugap","쭈꾸미":"jjugap","주꾸미":"jjugap","문어":"jjugap","농어":"lure","삼치":"lure","부시리":"shorejig","방어":"shorejig","우럭":"rock","쏨뱅이":"rock","광어":"rock","노래미":"rock","갈치":"boat"};
+const MKW=[["egi",/에깅|에기|무늬/],["jjugap",/쭈갑|쭈꾸미|주꾸미|갑오징어/],["light",/라이트|볼락|아징|전갱이/],["shorejig",/쇼어지깅|부시리|방어|지깅/],["rock",/록피시|락피시|우럭|쏨뱅이|텍사스|다운샷/],["lure",/루어|농어|삼치|미노우|씨배스/],["boat",/선상|배낚시|낚싯배|타이라바|갈치/],["cast",/원투|서프|보리멸|도다리|가자미/],["float",/찌낚시|찌|릴찌|감성돔|벵에돔|밑밥|크릴/]];
+function botPlace(q){const z=bn(q);let best=null;D.forEach(r=>{const b=bn(r[1]);if(b.length<2)return;let w=0;if(z.includes(b))w=b.length+10;else{const st=b.replace(/(항|해수욕장|해변|방파제|포구|갯바위|선착장)$/,"");if(st.length>=2&&z.includes(st))w=st.length}if(w&&(!best||w>best.w||(w===best.w&&r[1].length<best.r[1].length)))best={r,w}});return best&&best.r}
+function botRegion(q){const z=bn(q);return REGS.find(rg=>rg.split("·").some(p=>p.length>=2&&z.includes(p)))||null}
+function botLevel(q){return /숙련|고수|상급|프로/.test(q)?2:/중급|중수/.test(q)?1:0}
+function hhmm(t){return String(t).padStart(2,"0")}
+function botAns(q){q=String(q||"").trim();if(!q)return null;const tm=/내일/.test(q)?1:0,day=tm?"내일":"오늘";
+  const pl=botPlace(q),rg=botRegion(q);
+  // 1) 특정 장소
+  if(pl&&!/장비|세팅|채비|루어|추천 장비/.test(q)){const k=key(pl),p=PS[k],t=p&&(tm?p.n:p.t),v=t?t.sc:PSc(pl),no=String(pl[4]).startsWith("불가"),w=WRN(pl);
+    let a=`<b>${esc(pl[1])}</b> (${esc(pl[0])})`;
+    if(v!=null)a+=`<br>${day} 출조점수 <b class="${scCls(v)}t">${v}점 · ${scTxt(v)}</b>`;else a+=`<br>${day} 점수는 아직 계산 중이에요. 잠시 뒤 다시 물어봐 주세요.`;
+    if(t){a+=`<br>바람 최대 ${f1(t.ws)}m/s · 파고 ${t.wv!=null?f1(t.wv)+"m":"–"}${t.sst!=null?` · 수온 ${f1(t.sst)}°C`:""} · ${esc(t.md||"")}`;if(t.bw)a+=`<br>⏰ 추천 시간 ${hhmm(t.bw[0])}~${hhmm(t.bw[1])}시`;if(t.wdir==="on")a+="<br>바다에서 육지로 부는 바람이라 파도가 높아질 수 있어요.";}
+    if(w)a+=`<br>⚠️ ${esc(w.txt)} (${esc(w.when)}) — 무리하지 마세요.`;
+    if(no)a+=`<br>⛔ 이곳은 <b>낚시 불가 구역</b>으로 표시돼 있어요. 다른 곳을 추천해요.`;
+    const sp=Object.keys(SPEC).find(f=>q.includes(f));if(sp&&!no)a+=`<br>🎣 ${sp}는 ${GEAR[SPEC[sp]].n} 세팅을 많이 써요.`;
+    return {a,btn:[["📋 카드 보기","place:"+pl[1]],["📤 공유","share:"+k]]}}
+  // 2) 장비
+  const mk=MKW.find(([m,re])=>re.test(q));
+  if(/장비|세팅|채비|낚싯대|릴|로드|입문|초보|뭐 ?사|뭘 ?사|추천.*(대|릴)|루어/.test(q)&&mk||(/장비|세팅|채비|낚싯대|로드/.test(q))){const m=mk?mk[0]:(()=>{const sp=Object.keys(SPEC).find(f=>q.includes(f));return sp?SPEC[sp]:"float"})(),lv=botLevel(q),g=GEAR[m],x=g.L[lv];
+    let a=`${g.ico} <b>${esc(g.n)} · ${GLV[lv]}</b> 기본 세팅<br>• 낚싯대: ${esc(x.rod)}<br>• 릴: ${esc(x.reel)}<br>• 줄: ${esc(x.line)}<br>• 채비: ${esc(x.rig)}<br>• 예산(대략): ${esc(x.cost)}<br>💡 ${esc(x.tip)}`;
+    const P=GEARP[m]&&GEARP[m].p[lv];if(P&&P.length)a+=`<br>👍 추천 제품: ${P.map(([n])=>esc(n)).join(", ")}`;
+    return {a,btn:[["🎒 장비 탭에서 자세히","gear:"+m+":"+lv]]}}
+  // 3) 어종 → 방법
+  const sp=Object.keys(SPEC).find(f=>q.includes(f));
+  if(sp&&/어떻게|뭐로|방법|잡|채비|미끼/.test(q)){const g=GEAR[SPEC[sp]],x=g.L[0];return {a:`🐟 <b>${sp}</b>는 보통 <b>${esc(g.n)}</b>으로 노려요.<br>장소: ${esc(g.where)}<br>입문 채비: ${esc(x.rig)}<br>💡 ${esc(x.tip)}`,btn:[["🎒 장비 탭에서 자세히","gear:"+SPEC[sp]+":0"]]}}
+  // 4) 물때
+  if(/물때|사리|조금|물살|만조|간조/.test(q)){const L=[...Array(5)].map((_,i)=>{const d=new Date(Date.now()+9*3600e3+i*864e5),md=mulddae(lunarDay(new Date(d.toISOString().slice(0,10)+"T12:00:00+09:00")));return `${i===0?"오늘":i===1?"내일":(d.getUTCMonth()+1)+"/"+d.getUTCDate()} <b>${md}</b>`});
+    return {a:`🌊 물때 (전국 공통 음력 기준)<br>${L.join(" · ")}<br>보통 3~10물 사이가 물살이 적당해요. 사리(7~8물)는 물살이 세고, 조금은 약해요. 만조·간조 시각은 장소 카드에서 확인하세요.`}}
+  // 5) 특보·위험
+  if(/특보|경보|주의보|풍랑|위험|태풍|강풍|파도 ?높/.test(q)){const L=REGS.map(r=>[r,warnOf(WN[r])]).filter(x=>x[1]);const off=OFFW?OFFW.split("\n").map(t=>t.trim()).filter(t=>/풍랑|강풍|태풍/.test(t)).slice(0,3):[];
+    let a=off.length?`📢 <b>기상청 특보</b><br>${off.map(esc).join("<br>")}`:"📢 기상청 풍랑·강풍 특보는 지금 없어요.";
+    if(L.length)a+=`<br><br>⚠️ <b>예보상 경고</b><br>${L.map(([r,w])=>`${esc(r)}: ${esc(w.txt)} (${esc(w.when)})`).join("<br>")}`;else a+="<br>예보상 풍랑·강풍 경고 지역도 없어요.";
+    return {a}}
+  // 6) 이번 달
+  if(/이번 ?달|요즘|요새|제철|시즌|뭐 ?잡|무슨 ?낚시|뭐하|뭘 ?하/.test(q)){const mo=new Date(Date.now()+9*3600e3).getUTCMonth()+1,rec=GSEA[mo]||[];
+    return {a:`📅 <b>${mo}월</b>에 좋은 낚시<br>${rec.map(k=>`${GEAR[k].ico} <b>${esc(GEAR[k].n)}</b> — ${esc(GEAR[k].fish)}`).join("<br>")}`,btn:rec.map(k=>[GEAR[k].ico+" "+GEAR[k].n.replace(/\(.*\)/,"")+" 장비","gear:"+k+":0"])}}
+  // 7) 추천 장소 (지역/근처)
+  if(/추천|어디|좋은 ?곳|갈 ?만|가볼|포인트|점수|순위|top|베스트|근처|가까운|주변/.test(q)||rg){const near=/근처|가까운|주변|내 ?위치/.test(q);
+    if(near&&!MYPOS){return {a:"📍 내 위치를 먼저 찾아야 근처를 추천할 수 있어요.",btn:[["📍 내 위치 찾기","here"]]}}
+    let L=D.filter(r=>!String(r[4]).startsWith("불가")&&(!rg||r[0]===rg));
+    if(near)L=L.map(r=>[r,kmOf(r)]).filter(x=>x[1]!=null&&x[1]<=30).map(x=>x[0]);
+    L=L.map(r=>{const p=PS[key(r)],t=p&&(tm?p.n:p.t);return [r,t?t.sc:null]}).filter(x=>x[1]!=null).sort((a,b)=>b[1]-a[1]).slice(0,5);
+    if(!L.length)return {a:"아직 점수를 계산하는 중이에요. 잠시 뒤 다시 물어봐 주세요."};
+    return {a:`🏆 ${day} ${near?"내 근처(30km)":rg?esc(rg):"전국"} 추천 TOP ${L.length}<br>${L.map(([r,v],i)=>`${i+1}. <b>${esc(r[1])}</b> ${rg?"":"("+esc(r[0])+") "}<b class="${scCls(v)}t">${v}점</b>`).join("<br>")}`,btn:L.slice(0,3).map(([r])=>["📋 "+r[1].replace(/\(.*\)/,""),"place:"+r[1]])}}
+  // 8) 안전
+  if(/안전|구명|조끼|테트라|사고|미끄/.test(q))return {a:"🦺 <b>안전 수칙</b><br>• 갯바위·테트라포드에선 구명조끼 필수<br>• 미끄럼 방지 신발(갯바위는 펠트·스파이크)<br>• 너울·강풍 예보 땐 갯바위 금지, 2인 이상 출조<br>• 해양 사고 신고는 <b>122</b>(해양경찰)"};
+  if(/안녕|하이|hello|hi\b/i.test(q))return {a:"안녕하세요! 🎣 낚시각? 도우미예요. 장소 점수, 근처 추천, 물때, 장비 세팅을 물어보세요."};
+  return {a:"잘 이해하지 못했어요 😅 이렇게 물어보세요:<br>• \"정자항 내일 어때?\"<br>• \"울산 오늘 추천\" / \"근처 추천\"<br>• \"에깅 입문 장비\"<br>• \"감성돔 어떻게 잡아?\"<br>• \"이번 주 물때\" / \"특보 있어?\""}}
+function botPaint(){const el=$("aib");if(!el)return;const L=$("aibl");L.innerHTML=BOT.log.map(m=>m.me?`<div class="bm me">${esc(m.t)}</div>`:`<div class="bm">${m.a}${m.btn&&m.btn.length?`<div class="bbt">${m.btn.map(([n,v])=>`<button type="button" data-bact="${esc(v)}">${esc(n)}</button>`).join("")}</div>`:""}</div>`).join("");L.scrollTop=L.scrollHeight}
+function botAsk(q){q=String(q||"").trim();if(!q)return;BOT.log.push({me:1,t:q});const r=botAns(q)||{a:"…"};BOT.log.push(r);if(BOT.log.length>40)BOT.log=BOT.log.slice(-40);botPaint()}
+function botOpen(on){BOT.open=on;const el=$("aib");el.hidden=!on;$("aifab").setAttribute("aria-expanded",on);if(on){if(!BOT.log.length)BOT.log.push({a:"🎣 무엇이든 물어보세요! 앱 안의 점수·날씨·물때·장비 정보로 답해 드려요."});botPaint();setTimeout(()=>$("aiq").focus(),50)}}
+(()=>{const fab=document.createElement("button");fab.type="button";fab.id="aifab";fab.className="aifab";fab.setAttribute("aria-label","낚시각 도우미에게 물어보기");fab.setAttribute("aria-expanded","false");fab.innerHTML="🤖<span>물어보기</span>";document.body.appendChild(fab);
+  const p=document.createElement("section");p.id="aib";p.className="aib";p.hidden=true;p.setAttribute("aria-label","낚시각 도우미");
+  p.innerHTML=`<div class="aih"><b>🤖 낚시각 도우미</b><small>앱 데이터로 답해요 · AI 아님</small><button type="button" id="aix" aria-label="닫기">✕</button></div><div id="aibl" class="aibl" aria-live="polite"></div><div class="aich">${["근처 추천","울산 오늘 추천","정자항 내일 어때?","에깅 입문 장비","이번 달 뭐 잡아?","물때","특보 있어?"].map(t=>`<button type="button" data-bq="${t}">${t}</button>`).join("")}</div><form id="aif" class="aif"><input id="aiq" maxlength="60" placeholder="예: 방어진항 오늘 어때?" autocomplete="off" aria-label="질문"><button type="submit">보내기</button></form>`;
+  document.body.appendChild(p);
+  fab.onclick=()=>botOpen(!BOT.open);$("aix").onclick=()=>botOpen(false);
+  $("aif").onsubmit=e=>{e.preventDefault();const i=$("aiq");botAsk(i.value);i.value=""};
+  p.addEventListener("click",e=>{const b=e.target.closest("[data-bq]");if(b){botAsk(b.dataset.bq);return}
+    const a=e.target.closest("[data-bact]");if(!a)return;const v=a.dataset.bact;
+    if(v.startsWith("place:")){const n=v.slice(6);botOpen(false);setMap(false);$("q").value=n;st.q=n;draw();const ar=document.querySelector("#list article");if(ar){ar.classList.remove("fold");OPEN.add(ar.dataset.ak);watchCards();paintGb();paintSc();ar.scrollIntoView({block:"start",behavior:"smooth"})}}
+    else if(v.startsWith("gear:")){const [,m,l]=v.split(":");GS=m;GL=+l||0;try{localStorage.setItem("fishgear",JSON.stringify({s:GS,l:GL}))}catch(x){}botOpen(false);setView("gear")}
+    else if(v.startsWith("share:")){shareCard(v.slice(6))}
+    else if(v==="here"){botOpen(false);setMap(false);hereFind();window.scrollTo(0,0)}})})();
 draw();try{const y=+sessionStorage.getItem("fishY");if(y>0)setTimeout(()=>scrollTo(0,y),50)}catch(e){}setInterval(()=>{if(!document.hidden){watchCards();loadNews();loadWx().catch(()=>{});loadPS().catch(()=>{})}},600000);loadSheet();loadJH();loadNews();loadVisit();loadWx().catch(()=>{});setTimeout(()=>gbFetch().catch(()=>{}),1500);setTimeout(()=>loadPS().catch(()=>{}),900);setTimeout(loadOffWarn,2000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)watchCards()});
 
