@@ -1179,6 +1179,8 @@ setInterval(()=>{if(!$("gbw").hidden&&!document.hidden&&!document.querySelector(
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!$("gbw").hidden&&Date.now()-GBLAST>20000&&!document.querySelector("#gbl .gbrf,#gbl .gbef"))loadGb()});
 try{$("gbn").value=localStorage.getItem("gbnick")||""}catch(e){}
 $("gbadm").hidden=!GBA;$("gbst").hidden=!GBA;
+const instHtml=st=>{const N=v=>(+v||0).toLocaleString(),td=new Date(Date.now()+9*3600e3).toISOString().slice(0,10),ds=st.days||{},L=[];for(let i=13;i>=0;i--){const d=new Date(Date.now()+9*3600e3-i*864e5).toISOString().slice(0,10);L.push([d,ds[d]||0])}const mx=Math.max(1,...L.map(x=>x[1]));
+  return `<h4>📲 앱 설치(다운로드) <small>12/1 오후부터 기록</small></h4><div class="stk"><div><b>${N(st.total)}</b><span>누적 설치</span></div><div><b>${N(ds[td])}</b><span>오늘 설치</span></div><div><b>${N(st.and)}</b><span>안드로이드</span></div><div><b>${N(st.ios)}</b><span>아이폰</span></div></div><div class="sch sm">${L.map(([d,v])=>`<div class="sc1${d===td?" td":""}" title="${d} · ${v}건"><i style="height:${v?Math.max(6,Math.round(v*100/mx)):0}%"></i><span>${d===td?"오늘":d.slice(8,10)}</span></div>`).join("")}</div>`};
 $("gbst").onclick=async()=>{const box=openSheet(`<h3>📊 관리자 통계</h3><div class="sts">불러오는 중…</div>`,"half big");const el=box.querySelector(".sts");
   let j=null;try{const u=await appsUrl();j=await (await fetch(u+"?a=stats&ak="+encodeURIComponent(GBA)+"&_="+Date.now())).json()}catch(e){}
   if(!j||j.err){el.innerHTML=`<p class="pmu">${j&&j.err==="auth"?"관리자 키가 맞지 않아요. 관리자 모드를 다시 켜 주세요.":"통계를 못 불러왔어요."}</p>`;return}
@@ -1192,7 +1194,7 @@ $("gbst").onclick=async()=>{const box=openSheet(`<h3>📊 관리자 통계</h3><
   GBALL.forEach(g=>{const d=String(g.t).slice(0,10);if(d in gd&&g.x!==DEL)gd[d]++});const gmx=Math.max(1,...Object.values(gd));
   const reps=GBALL.filter(g=>g.rc>0&&g.x!==DEL).sort((a,b)=>b.rc-a.rc);
   const app=sum("app"),web=sum("web"),and=sum("and"),ios=sum("ios"),pcs=sum("pc"),osT=Math.max(1,and+ios+pcs);
-  el.innerHTML=`<div class="stk"><div><b>${N(j.today.n)}</b><span>오늘 방문</span></div><div><b>${N(j.today.t)}</b><span>누적 방문</span></div><div><b>${N(avg)}</b><span>하루 평균(30일)</span></div><div><b>${N(j.subs)}</b><span>알림 구독</span></div></div>
+  el.innerHTML=`<div class="stk"><div><b>${N(j.today.n)}</b><span>오늘 방문</span></div><div><b>${N(j.today.t)}</b><span>누적 방문</span></div><div><b>${N(avg)}</b><span>하루 평균(30일)</span></div><div><b>${N(j.subs)}</b><span>알림 구독</span></div></div>${instHtml(j.inst||{})}
 <h4>📈 날짜별 방문자 <small>최근 ${L.length}일</small></h4><div class="sch">${L.map(x=>`<div class="sc1${x.today?" td":""}" title="${esc(x.d)} · ${x.n}명"><i style="height:${Math.max(3,Math.round(x.n*100/mx))}%"></i><span>${x.today?"오늘":esc(String(x.d).slice(8,10))}</span></div>`).join("")}</div>
 <h4>📱 접속 방법 <small>30일 · 새로 기록되는 날부터</small></h4>${app+web?`<div class="spl"><i style="width:${pc(app,web)}%"></i></div><div class="spt"><span>🏠 홈 화면 앱 <b>${pc(app,web)}%</b> (${N(app)})</span><span>🌐 브라우저 <b>${100-pc(app,web)}%</b> (${N(web)})</span></div>
 ${bar("안드로이드",and,osT,"c1")}${bar("아이폰",ios,osT,"c2")}${bar("PC",pcs,osT,"c3")}`:`<p class="pmu">오늘부터 기록돼요. 내일 다시 확인해 주세요.</p>`}
@@ -1299,6 +1301,10 @@ ${GBA?`<div class="pnt"><b>📢 공지 보내기 (관리자)</b><input class="nt
     if(e.target.closest(".nts")){const t=box.querySelector(".ntb").value.trim(),tt=box.querySelector(".ntt").value.trim(),stl=box.querySelector(".nst");if(!t){stl.textContent="내용을 입력해 주세요";return}
       const b=e.target.closest(".nts");b.disabled=true;stl.textContent="보내는 중…";try{const u=await appsUrl();await fetch(u,{method:"POST",mode:"no-cors",body:new URLSearchParams({a:"notice",ak:GBA,nt:tt,t})});stl.textContent="보냈어요!";box.querySelector(".ntb").value=""}catch(x){stl.textContent="못 보냈어요"}b.disabled=false}})}
 $("pushb").onclick=pushSheet;pushBtn();if(PUSHON&&PUSHOK)navigator.serviceWorker.ready.then(r=>r.pushManager.getSubscription()).then(s=>{if(!s){PUSHON=false;try{localStorage.removeItem("pushon")}catch(e){}pushBtn()}else pushMeta()}).catch(()=>{});
+/* ===== 설치 횟수 기록 ===== */
+function instHit(){try{if(localStorage.getItem("instd"))return;localStorage.setItem("instd","1")}catch(e){return}const ua=navigator.userAgent,o=/iphone|ipad|ipod/i.test(ua)?"ios":/android/i.test(ua)?"and":"pc";appsUrl().then(u=>{if(u)fetch(u,{method:"POST",mode:"no-cors",body:new URLSearchParams({a:"inst",o})})}).catch(()=>{})}
+addEventListener("appinstalled",instHit);
+if(matchMedia("(display-mode: standalone)").matches||navigator.standalone)setTimeout(instHit,3000);
 /* ===== 앱 설치(PWA) ===== */
 (()=>{const ok=location.protocol==="https:"&&/github\.io$/.test(location.hostname);if(!ok)return;
   try{navigator.serviceWorker&&navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
