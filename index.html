@@ -536,6 +536,7 @@ header,header *,.srch input,.chip,h1,h1 .logo,header .sub{transition:none!import
 .here{margin:10px max(4vw,14px) 0;box-sizing:border-box}@media (min-width:900px){.here{width:var(--W);margin:12px auto 0!important}.herego{width:auto!important;padding:0 18px}}
 .here:has(.herego){background:none;border:0;padding:0!important;box-shadow:none}.here .herego{background:rgba(255,255,255,.92)}
 .slg{margin:-2px 0 8px;padding:8px 10px;border-radius:12px;background:light-dark(#f4f8fc,#13243a)}.slh{font-size:12px;font-weight:800}.slh small{font-weight:500;color:var(--mute);margin-left:4px}.slr{display:flex;align-items:flex-end;gap:6px;margin-top:6px}.sll{flex:none;width:30px;font-size:11.5px;color:var(--mute);padding-bottom:14px}.slb{flex:1;display:flex;gap:3px;align-items:flex-end}.slc{flex:1;display:flex;flex-direction:column;align-items:center}.slc i{display:block;width:100%;max-width:26px;border-radius:4px 4px 2px 2px;min-height:3px;height:0}.slc{height:52px;justify-content:flex-end}.slc i{flex:none}.slc small{font-size:10px;color:var(--mute);line-height:12px}.slc i.s5{background:#12a150}.slc i.s4{background:#3fb65f}.slc i.s3{background:#f0a000}.slc i.s2{background:#f07a20}.slc i.s1{background:#e5484d}.shr{display:block;width:100%;min-height:40px;margin:0 0 8px;border:0;border-radius:12px;background:#fee500;color:#191600;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+body.gbmode .here{display:none!important}.gearw{margin:12px max(4vw,14px) 90px}@media (min-width:900px){.gearw{width:var(--W);margin:16px auto 90px}}.gtop{background:light-dark(rgba(255,255,255,.92),rgba(14,26,44,.9));border-radius:16px;padding:14px 16px}.gtop h2{margin:0;font-size:19px}.gtop p{margin:4px 0 0;font-size:13px;color:var(--mute)}.gsea{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:13px;font-weight:800;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}.gsea button{border:0;border-radius:999px;background:#ffd34d;color:#4a3200;font:inherit;font-weight:800;padding:5px 12px;min-height:34px;cursor:pointer;text-shadow:none}.gch,.glv{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:10px;padding:4px;border-radius:14px;background:light-dark(rgba(255,255,255,.85),rgba(14,26,44,.85))}.gch::-webkit-scrollbar,.glv::-webkit-scrollbar{display:none}.gch button,.glv button{flex:none;border:0;background:none;border-radius:10px;padding:7px 12px;min-height:38px;font:inherit;font-size:14px;font-weight:700;color:var(--mute);cursor:pointer;white-space:nowrap}.glv button{flex:1}.gch button[aria-selected="true"],.glv button[aria-selected="true"]{background:light-dark(#fff,#1d3352);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}.gcard{margin-top:10px;background:var(--card);border-radius:16px;padding:14px 16px;border:1px solid var(--line)}.ghd b{display:block;font-size:17px}.ghd span{font-size:12.5px;color:var(--mute)}.gcard dl{margin:10px 0 0}.gr{display:grid;grid-template-columns:86px 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--line)}.gr dt{font-size:12.5px;font-weight:800;color:#0b6fb8}.gr dd{margin:0;font-size:14px;line-height:1.5}.gtip{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:light-dark(#fff8e1,#3a3012);font-size:13.5px;line-height:1.5}.gsafe{margin-top:10px;background:light-dark(#fff1f0,#3a1a1a);border-radius:16px;padding:12px 16px;font-size:13.5px}.gsafe ul{margin:6px 0 0;padding-left:18px;line-height:1.7}
 </style>
 <script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=56cd6a050aa6b8ae139f7609e3640b31&libraries=services&autoload=false"></script>
 </head>
@@ -585,7 +586,8 @@ header,header *,.srch input,.chip,h1,h1 .logo,header .sub{transition:none!import
 <main id="list"></main>
 
 <section id="gbw" hidden><div class="gbtop"><h2 id="gbtt">💬 방명록<span id="gbadm" class="gbadm" hidden>관리자</span></h2><button type="button" id="gbref" class="gbref" aria-label="새로고침"><span>↻</span> 새로고침</button><button type="button" id="gbst" class="gbref gbst" hidden>📊 통계</button><p>조황이나 현장 소식을 나눠요. 욕설·광고·개인정보는 지워질 수 있어요.</p></div><div class="gbf"><div class="gbr"><input id="gbn" maxlength="12" placeholder="닉네임" autocomplete="nickname"><input id="gbp" maxlength="20" placeholder="장소(선택) 예: 정자항" list="spotdl"><datalist id="spotdl"></datalist></div><textarea id="gbt" maxlength="300" rows="3" placeholder="조황, 현장 상황, 하고 싶은 말을 남겨 주세요 (300자)"></textarea><input id="gbh" tabindex="-1" autocomplete="off" class="gbhp" aria-hidden="true"><div class="gbr"><label class="gbph">📷 사진<input type="file" accept="image/*" id="gbimg" multiple hidden></label><span id="gbpv" class="gbpv"></span><span id="gbs" class="gbsm"></span><button type="button" id="gbsend">남기기</button></div></div><div id="gbrank" class="gbrank" hidden></div><div id="gbl"></div></section>
-<nav class="tabbar" role="tablist" aria-label="보기 전환"><button type="button" id="tabList" role="tab" aria-selected="true">📋<span>목록</span></button><button type="button" id="tabMap" role="tab" aria-selected="false" hidden>🗺<span>지도</span></button><button type="button" id="tabGb" role="tab" aria-selected="false">💬<span>방명록</span></button></nav>
+<section id="gearw" class="gearw" hidden></section>
+<nav class="tabbar" role="tablist" aria-label="보기 전환"><button type="button" id="tabList" role="tab" aria-selected="true">📋<span>목록</span></button><button type="button" id="tabMap" role="tab" aria-selected="false" hidden>🗺<span>지도</span></button><button type="button" id="tabGear" role="tab" aria-selected="false">🎒<span>장비</span></button><button type="button" id="tabGb" role="tab" aria-selected="false">💬<span>방명록</span></button></nav>
 
 <footer>
   <p>'지금'은 2027.4.21까지, '2027.4.22~'는 어촌·어항법 개정(법률 제21571호) 시행 후 기준이에요. 지정 어항구역 안에서 수산동식물을 잡으면 최대 200만원 과태료가 될 수 있고, 낚시 예외는 시행령에서 정해질 예정이라 '미정'으로 표시했어요. 출입통제 표지가 있는 곳은 언제든 불가, 금어기·금지체장은 모든 장소 공통이에요.</p>
@@ -809,8 +811,9 @@ function openInfo(r,pos){if(MINFO)MINFO.setMap(null);const d=document.createElem
   d.innerHTML=`<b>${esc(r[1])}</b><div class="ms">${esc(r[0])} · ${esc(r[3])}<br>지금 ${esc(r[4])} · 2027.4.22~ ${esc(r[5])}</div><div class="mb"><button type="button" data-go="1">카드 보기</button><a href="${kUrl(r)}" target="_blank" rel="noopener">카카오맵</a></div>`;
   d.onclick=e=>{e.stopPropagation();if(e.target.closest("[data-go]"))goCard(r)};
   MINFO=new kakao.maps.CustomOverlay({position:pos,content:d,yAnchor:1,zIndex:10});MINFO.setMap(MAP);MAP.panTo(pos)}
-function setView(v){if(v==="gb"){MAPON=false;$("mapw").hidden=true;$("list").hidden=true;$("gbw").hidden=false;document.body.classList.remove("mapmode");document.body.classList.add("gbmode");["tabList","tabMap"].forEach(i=>$(i).setAttribute("aria-selected",false));$("tabGb").setAttribute("aria-selected",true);try{localStorage.setItem("fishview","gb")}catch(e){}loadGb();window.scrollTo(0,0);return}setMap(v==="map")}
-function setMap(on){MAPON=on;$("gbw").hidden=true;document.body.classList.remove("gbmode");$("tabGb").setAttribute("aria-selected",false);$("mapw").hidden=!on;$("list").hidden=on;document.body.classList.toggle("mapmode",on);$("tabMap").setAttribute("aria-selected",on);$("tabList").setAttribute("aria-selected",!on);try{localStorage.setItem("fishview",on?"map":"list")}catch(e){}
+function setView(v){if(v==="gear"){MAPON=false;$("mapw").hidden=true;$("list").hidden=true;$("gbw").hidden=true;$("gearw").hidden=false;paintGear();document.body.classList.remove("mapmode");document.body.classList.add("gbmode");["tabList","tabMap","tabGb"].forEach(i=>$(i).setAttribute("aria-selected",false));$("tabGear").setAttribute("aria-selected",true);try{localStorage.setItem("fishview","gear")}catch(e){}window.scrollTo(0,0);return}
+  $("gearw").hidden=true;$("tabGear").setAttribute("aria-selected",false);if(v==="gb"){MAPON=false;$("mapw").hidden=true;$("list").hidden=true;$("gbw").hidden=false;document.body.classList.remove("mapmode");document.body.classList.add("gbmode");["tabList","tabMap"].forEach(i=>$(i).setAttribute("aria-selected",false));$("tabGb").setAttribute("aria-selected",true);try{localStorage.setItem("fishview","gb")}catch(e){}loadGb();window.scrollTo(0,0);return}setMap(v==="map")}
+function setMap(on){MAPON=on;$("gbw").hidden=true;$("gearw").hidden=true;$("tabGear").setAttribute("aria-selected",false);document.body.classList.remove("gbmode");$("tabGb").setAttribute("aria-selected",false);$("mapw").hidden=!on;$("list").hidden=on;document.body.classList.toggle("mapmode",on);$("tabMap").setAttribute("aria-selected",on);$("tabList").setAttribute("aria-selected",!on);try{localStorage.setItem("fishview",on?"map":"list")}catch(e){}
   if(on){mapDraw();setTimeout(()=>MAP&&MAP.relayout(),50);$("mapw").scrollIntoView({block:"start"})}}
 function goCard(r){setMap(false);setTimeout(()=>{const s=document.querySelector(`.star[data-k="${CSS.escape(key(r))}"]`);const a=s&&s.closest("article");if(a){a.scrollIntoView({behavior:"smooth",block:"start"});a.classList.add("hl");setTimeout(()=>a.classList.remove("hl"),1600)}},60)}
 const fa=$("foldAll");const faT=()=>{fa.textContent=FOLD?"▾ 전체 펼치기":"▴ 전체 접기"};faT();fa.onclick=()=>{FOLD=!FOLD;OPEN.clear();try{localStorage.setItem("fishfold",FOLD?"1":"0")}catch(e){}faT();draw()};
@@ -819,8 +822,8 @@ $("top3").onclick=e=>{const b=e.target.closest("[data-t3]");if(!b)return;$("q").
 {const sb=$("sortSc"),nb=$("sortNear");const upd=()=>{sb.setAttribute("aria-pressed",SORTSC);sb.textContent=SORTSC?"🎣 점수순 ✓":"🎣 점수순";nb.setAttribute("aria-pressed",NEAR);nb.textContent=NEAR?"📍 가까운순 ✓":"📍 가까운순"};upd();
   nb.onclick=()=>{if(NEAR){NEAR=false;upd();draw();return}if(!navigator.geolocation){toast("이 기기는 위치를 지원하지 않아요");return}nb.textContent="📍 위치 찾는 중…";navigator.geolocation.getCurrentPosition(p=>{MYPOS=[p.coords.latitude,p.coords.longitude];NEAR=true;SORTSC=false;try{localStorage.setItem("fishsort","")}catch(e){}upd();draw();window.scrollTo({top:$("list").offsetTop-120,behavior:"smooth"});toast("내 위치에서 가까운 순으로 보여요")},()=>{upd();toast("위치 권한이 필요해요. 브라우저 설정에서 위치를 허용해 주세요")},{enableHighAccuracy:false,timeout:10000,maximumAge:300000})};
   sb.onclick=()=>{NEAR=false;SORTSC=!SORTSC;try{localStorage.setItem("fishsort",SORTSC?"sc":"")}catch(e){}upd();draw();if(SORTSC)toast("오늘 출조점수가 높은 지역부터 보여요")}}
-$("tabMap").onclick=()=>setMap(true);$("tabList").onclick=()=>setMap(false);$("tabGb").onclick=()=>setView("gb");
-setTimeout(()=>{try{const qg=new URLSearchParams(location.search).get("gb");if(qg&&/^\d+$/.test(qg)){GBFOCUS=+qg;history.replaceState(history.state,"",location.pathname);setView("gb");return}const v=localStorage.getItem("fishview");if(v==="gb")setView("gb")}catch(e){}},300);
+$("tabMap").onclick=()=>setMap(true);$("tabList").onclick=()=>setMap(false);$("tabGb").onclick=()=>setView("gb");$("tabGear").onclick=()=>setView("gear");
+setTimeout(()=>{try{const qg=new URLSearchParams(location.search).get("gb");if(qg&&/^\d+$/.test(qg)){GBFOCUS=+qg;history.replaceState(history.state,"",location.pathname);setView("gb");return}const v=localStorage.getItem("fishview");if(v==="gb"||v==="gear")setView(v)}catch(e){}},300);
 $("myloc").onclick=()=>{if(!navigator.geolocation){toast("위치를 쓸 수 없어요");return}navigator.geolocation.getCurrentPosition(p=>{if(!MAP)return;const pos=new kakao.maps.LatLng(p.coords.latitude,p.coords.longitude);
   if(MEDOT)MEDOT.setMap(null);const el=document.createElement("div");el.className="me-dot";MEDOT=new kakao.maps.CustomOverlay({position:pos,content:el,yAnchor:.5,zIndex:5});MEDOT.setMap(MAP);MAP.setLevel(7);MAP.panTo(pos)},()=>toast("위치 권한을 허용해 주세요"),{enableHighAccuracy:true,timeout:8000})};
 
@@ -1304,6 +1307,49 @@ async function loadVisit(){try{
   el.innerHTML=`<i></i>오늘 <b>${Number(j.today).toLocaleString()}</b><span>·</span>누적 <b>${Number(j.total).toLocaleString()}</b>`;el.hidden=false;
 }catch(e){}}
 
+
+/* ===== 🎒 장비 추천 ===== */
+const GEAR={
+ float:{n:"찌낚시",ico:"🎈",fish:"감성돔·벵에돔·고등어·전갱이",where:"방파제·갯바위",L:[
+  {rod:"릴찌대 1~1.5호 5.3m",reel:"스피닝릴 2500~3000번",line:"원줄 나일론 3호 · 목줄 카본 1.5~2호",rig:"구멍찌 1~2호(반유동) · 바늘 감성돔 2~3호 · 크릴 미끼 + 밑밥(크릴+집어제)",etc:"밑밥주걱·밑밥통·두레박·뜰채",cost:"10~20만원",tip:"처음엔 반유동 채비로 수심을 맞추는 연습부터. 밑밥은 찌 주변에 조금씩 자주 뿌려요."},
+  {rod:"카본 릴찌대 1~1.2호 5.3m(고탄성)",reel:"레버브레이크(LBD) 릴 2500번",line:"원줄 플로팅 나일론 2.5~3호 · 목줄 1.5~1.75호",rig:"잠길찌·전유동 채비 · 수중찌 · 순간수중찌",etc:"찌 케이스(0~B~1호) · 목줄 여러 호수",cost:"30~60만원",tip:"조류·바람에 따라 찌 부력을 바꿔 가며 채비가 자연스럽게 흐르게 하는 게 핵심이에요."},
+  {rod:"0.8~1.2호 고감도 블랭크(상황별 2대)",reel:"상급 LBD 릴",line:"원줄 2~3호 · 목줄 1.2~2호(어종·조황별)",rig:"0·G2·B·3B 등 미세 부력 찌 세트 · 전유동/잠수찌 운용",etc:"갯바위용 구명조끼·스파이크 신발 필수",cost:"100만원~",tip:"포인트 지형과 물때별 조류 흐름을 읽고 밑밥과 채비를 동조시키는 게 실력 차이예요."}]},
+ cast:{n:"원투",ico:"🎯",fish:"보리멸·도다리·가자미·감성돔",where:"해변·방파제",L:[
+  {rod:"원투대 4.2~4.5m (부하 25~30호)",reel:"스피닝릴 4000~5000번",line:"원줄 나일론 4~5호",rig:"기성 원투 채비(2~3단 바늘) · 봉돌 20~25호 · 미끼 청갯지렁이",etc:"받침대·방울(입질 알림)·쿨러",cost:"5~15만원",tip:"던질 때 뒤에 사람·물건이 없는지 꼭 확인하고, 처음엔 멀리보다 정확하게."},
+  {rod:"카본 원투대 4.05~4.5m 2대 운용",reel:"원투 전용 릴(롱캐스트 스풀) 5000번",line:"PE 1.5~2호 + 힘사(쇼크리더) 테이퍼",rig:"어종별 자작 채비 · 구멍봉돌/편대",etc:"삼각대·채비 케이스",cost:"15~40만원",tip:"PE줄은 원투 거리가 크게 늘지만 힘사(쇼크리더)는 반드시 달아야 줄이 안 끊겨요."},
+  {rod:"고탄성 원투대(부하 30호+)",reel:"대형 스풀 원투릴",line:"PE 1~1.5호 + 테이퍼 힘사",rig:"지역·어종별 채비 자작, 원투력 100m+",etc:"야간용 케미·헤드랜턴",cost:"50만원~",tip:"바닥 지형(모래·여)과 물때를 보고 포인트를 넓게 탐색하는 게 조과를 가릅니다."}]},
+ egi:{n:"에깅(오징어)",ico:"🦑",fish:"무늬오징어·갑오징어·한치·문어",where:"방파제·갯바위",L:[
+  {rod:"에깅대 8.3ft ML",reel:"스피닝릴 2500~C3000번",line:"PE 0.8호 + 쇼크리더 카본 2~2.5호 1.5m",rig:"에기 2.5호·3.0호 각 3~4개(색 다르게)",etc:"오징어 집게·쿨러·헤드랜턴",cost:"10~25만원",tip:"던지고 바닥까지 가라앉힌 뒤 2~3번 튕기고(저킹) 멈추는 동작 반복. 입질은 멈출 때 와요."},
+  {rod:"에깅 전용 8.6ft M 고탄성",reel:"하이기어 릴 C3000번",line:"PE 0.6~0.8호",rig:"에기 3.0~3.5호, 침강 속도별 구성",etc:"갸프(대물용)",cost:"30~60만원",tip:"물색이 맑으면 내추럴 색, 흐리면 핑크·오렌지 계열이 잘 먹혀요."},
+  {rod:"섈로/딥용 로드 2대",reel:"상급 경량 릴",line:"PE 0.5~0.8호",rig:"섈로·딥 에기 · 팁런(선상) 채비",etc:"시즌별 포인트 노트",cost:"80만원~",tip:"가을 시즌 초반은 작은 개체가 많아 2.5호, 늦가을·봄 대물은 3.5호로."}]},
+ light:{n:"라이트게임(볼락·전갱이)",ico:"🐟",fish:"볼락·전갱이·학꽁치",where:"방파제·항구(야간)",L:[
+  {rod:"볼락대 7~7.6ft UL",reel:"스피닝릴 1000~2000번",line:"나일론 2~3lb 또는 PE 0.3호 + 리더 3lb",rig:"지그헤드 1~3g + 웜 1.5~2인치",etc:"헤드랜턴·니퍼·작은 뜰채",cost:"7~20만원",tip:"해 진 뒤 가로등 불빛 경계(밝은 곳과 어두운 곳 사이)를 천천히 감아 보세요."},
+  {rod:"솔리드팁 라이트게임대 7.6ft",reel:"2000번 경량 릴",line:"에스테르 0.3호 + 리더 3~4lb",rig:"지그헤드 0.6~2g · 플로트/캐롤 채비",etc:"웜 색 세트(클리어·글로우)",cost:"25~50만원",tip:"입질이 약하면 지그헤드를 가볍게, 바람 불면 캐롤·플로트로 멀리 운용."},
+  {rod:"튜블러/솔리드 2대(상황별)",reel:"상급 소형 릴",line:"에스테르 0.2~0.3호",rig:"미세 무게(0.4g~) 운용 · 메탈지그 소형",etc:"수온·조류 기록",cost:"60만원~",tip:"수온과 조류 방향에 따라 볼락이 뜨는 층이 바뀌니 수심별로 빠르게 탐색하세요."}]},
+ lure:{n:"루어(농어·삼치)",ico:"🎣",fish:"농어·삼치·부시리(쇼어)",where:"갯바위·방파제·해변",L:[
+  {rod:"씨배스 로드 9~9.6ft M",reel:"스피닝릴 3000~4000번",line:"PE 1~1.2호 + 리더 20~25lb",rig:"미노우 9~12cm · 메탈지그 20~30g",etc:"립그립·플라이어·편광 선글라스",cost:"15~30만원",tip:"아침·저녁 해 뜰 때와 질 때(피딩 타임)가 가장 좋아요."},
+  {rod:"9.6~10ft ML~MH",reel:"4000번 하이기어",line:"PE 1.2~1.5호 + 리더 25~30lb",rig:"싱킹펜슬 · 바이브 · 탑워터",etc:"구명조끼·갯바위 신발",cost:"40~70만원",tip:"파도가 적당히 있는 날(백파)이 농어가 붙기 좋은 날이에요."},
+  {rod:"갯바위 10ft+ 헤비 로드",reel:"대물용 고강도 릴",line:"PE 1.5~3호",rig:"지역·물때별 루어 구성(대형 펜슬·지그)",etc:"갸프·로프",cost:"100만원~",tip:"너울 있는 날 갯바위는 위험해요. 반드시 2인 이상, 구명조끼 착용."}]},
+ boat:{n:"선상낚시",ico:"🚤",fish:"우럭·참돔·광어·갈치·쭈꾸미",where:"낚시배",L:[
+  {rod:"선상 전용대 (선사 대여 가능)",reel:"베이트릴 또는 전동릴(대여)",line:"PE 2~3호",rig:"선사에서 알려 주는 채비 그대로",etc:"멀미약·방수 옷·장갑·쿨러",cost:"대여 시 장비비 거의 없음 (승선비 별도)",tip:"첫 출조는 장비 대여되는 배를 고르세요. 선장님 안내를 따라 하는 게 제일 빨라요."},
+  {rod:"어종별 선상대(타이라바·외수질 등)",reel:"카운터 베이트릴",line:"PE 0.8~2호",rig:"타이라바·지그·외수질 채비",etc:"구명조끼(선사 제공 확인)",cost:"30~60만원",tip:"카운터 릴로 입질 수심을 기억해 두면 같은 층을 반복 공략할 수 있어요."},
+  {rod:"전용 로드 여러 대(어종·수심별)",reel:"전동릴·고급 베이트릴",line:"PE 1~4호(대상별)",rig:"슬로우지깅·인치쿠 등",etc:"배터리·릴 정비 도구",cost:"100만원~",tip:"조류 속도에 맞춰 봉돌·지그 무게를 바꾸는 게 핵심이에요."}]}};
+const GLV=["입문","중급","숙련"];
+const GSEA={12:["light","float"],1:["light","float"],2:["light","float"],3:["float","cast"],4:["float","cast"],5:["egi","float"],6:["float","lure"],7:["float","boat"],8:["lure","boat"],9:["egi","lure"],10:["egi","lure"],11:["egi","float"]};
+let GS="float",GL=0;try{const g=JSON.parse(localStorage.getItem("fishgear")||"null");if(g){GS=GEAR[g.s]?g.s:GS;GL=+g.l||0}}catch(e){}
+function gearHtml(){const mo=new Date(Date.now()+9*3600e3).getUTCMonth()+1,rec=GSEA[mo]||[],g=GEAR[GS],x=g.L[GL];
+  const row=(k,v)=>`<div class="gr"><dt>${k}</dt><dd>${esc(v)}</dd></div>`;
+  return `<div class="gtop"><h2>🎒 장비 추천 세팅</h2><p>낚시 방식과 실력에 맞는 기본 세팅이에요. 가격은 낚싯대+릴 기준 대략적인 범위예요.</p></div>
+<div class="gsea">📅 ${mo}월 추천: ${rec.map(k=>`<button type="button" data-gs="${k}">${GEAR[k].ico} ${GEAR[k].n}</button>`).join("")}</div>
+<div class="gch" role="tablist" aria-label="낚시 방식">${Object.entries(GEAR).map(([k,v])=>`<button type="button" role="tab" data-gs="${k}" aria-selected="${k===GS}">${v.ico} ${v.n}</button>`).join("")}</div>
+<div class="glv" role="tablist" aria-label="실력">${GLV.map((n,i)=>`<button type="button" role="tab" data-gl="${i}" aria-selected="${i===GL}">${["🌱","🌿","🌳"][i]} ${n}</button>`).join("")}</div>
+<article class="gcard"><div class="ghd"><b>${g.ico} ${g.n} · ${GLV[GL]}</b><span>${esc(g.where)} · ${esc(g.fish)}</span></div>
+<dl>${row("낚싯대",x.rod)}${row("릴",x.reel)}${row("줄",x.line)}${row("채비·미끼",x.rig)}${row("함께 챙길 것",x.etc)}${row("예산(대략)",x.cost)}</dl>
+<p class="gtip">💡 ${esc(x.tip)}</p></article>
+<div class="gsafe"><b>🦺 누구나 꼭 챙기기</b><ul><li>구명조끼 — 갯바위·방파제 테트라포드에선 필수</li><li>미끄럼 방지 신발(갯바위는 펠트·스파이크)</li><li>헤드랜턴·여분 배터리, 장갑, 니퍼·플라이어</li><li>지역별 금어기·포획 금지 크기 확인</li></ul></div>`}
+function paintGear(){const el=$("gearw");if(el)el.innerHTML=gearHtml()}
+document.addEventListener("click",e=>{const s=e.target.closest("[data-gs]"),l=e.target.closest("[data-gl]");if(!s&&!l)return;if(!e.target.closest("#gearw"))return;
+  if(s)GS=s.dataset.gs;if(l)GL=+l.dataset.gl;try{localStorage.setItem("fishgear",JSON.stringify({s:GS,l:GL}))}catch(x){}paintGear()});
 
 /* ===== 시간대별 점수 그래프 ===== */
 function slGraph(t,n){const row=(x,lab)=>x&&x.slx&&x.slx.length?`<div class="slr"><span class="sll">${lab}</span><div class="slb">${x.slx.map(o=>`<div class="slc" title="${String(o.h).padStart(2,"0")}시 ${o.s}점"><i class="${scCls(o.s)}" style="height:${Math.max(3,Math.round(o.s*.38))}px"></i><small>${o.h}</small></div>`).join("")}</div></div>`:"";
