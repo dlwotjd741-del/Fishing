@@ -333,7 +333,7 @@ header .hsea{position:absolute}
 #stats .sg[data-v=ok][aria-pressed=true]{color:#0f5288}
 #stats .sg[data-v=no][aria-pressed=true]{color:#c23a3f}
 .ffoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;padding:6px 2px 0;border-top:1px solid var(--line)}
-.ffoot .count{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:auto;margin:0;font-size:12.5px;color:var(--mute);background:none!important;padding:0!important}
+.ffoot .count{flex:1;min-width:46px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:auto;margin:0;font-size:12.5px;color:var(--mute);background:none!important;padding:0!important}
 .fleg{flex:none;display:flex;gap:10px;font-size:12px;color:var(--mute)}
 .fleg span{display:inline-flex;align-items:center;gap:4px}.fleg i{width:8px;height:8px;border-radius:50%}
 body.gbmode .fpanel{display:none!important}
@@ -387,6 +387,19 @@ body.gbmode .tide,body.gbmode .news,body.gbmode .fpanel,body.gbmode .wx,body.gbm
 .gbadm{margin-left:8px;font-size:11px;font-weight:800;color:#fff;background:#e5484d;border-radius:6px;padding:2px 6px;vertical-align:3px}#gbtt{user-select:none;-webkit-user-select:none;cursor:default}.gbak{display:flex;gap:6px;margin-top:8px}.gbak input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px;background:var(--bg);color:inherit}.gbak button{border:0;border-radius:10px;padding:8px 12px;font:inherit;font-size:13px;font-weight:700;background:var(--bg);color:inherit}.gbak .ok{background:var(--sea2);color:#fff}
 .gbtop{position:relative}.gbtop h2{padding-right:96px}.gbref{position:absolute;top:10px;right:10px;display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--card);color:inherit;border-radius:999px;padding:5px 11px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}.gbref span{display:inline-block;font-size:15px;line-height:1}.gbref.spin span{animation:gbsp .8s linear infinite}.gbref:disabled{opacity:.7}@keyframes gbsp{to{transform:rotate(360deg)}}
 .vrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.vrow:has(>[hidden]+[hidden]){display:none}.inst{display:inline-flex;align-items:center;gap:4px;margin:8px 0 2px;padding:3px 10px;border-radius:999px;border:0;background:linear-gradient(135deg,#ffb36b,#ff6f61);color:#fff;font:inherit;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 3px 10px rgba(255,111,97,.4);vertical-align:middle}.insg{margin:8px 0 14px;padding-left:20px;line-height:1.9;font-size:15px}.x2{width:100%;padding:12px;border:0;border-radius:12px;background:var(--sea2);color:#fff;font:inherit;font-weight:800;font-size:15px}
+.sb{flex:none;min-width:26px;height:22px;display:inline-grid;place-items:center;border-radius:7px;font-size:12px;font-weight:900;color:#fff;padding:0 4px}.sb:empty,.gbb:empty{display:none}
+.s5{background:#12a150}.s4{background:#53b84a}.s3{background:#e0a21b}.s2{background:#ef7b2d}.s1{background:#e5484d}
+.gbb{flex:none;font-size:11.5px;font-weight:800;color:var(--sea2);background:light-dark(#e8f1fb,#1d3552);border-radius:7px;padding:2px 5px}
+.scb{display:flex;gap:10px;align-items:center;margin:2px 0 8px;padding:9px 10px;border-radius:12px;background:light-dark(#f4f8fc,#13243a)}
+.scm{flex:none;width:52px;height:52px;border-radius:14px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}.scm b{font-size:22px}.scm span{font-size:10px;opacity:.9}
+.sci{min-width:0}.sct{font-weight:800;font-size:14px}.sct em{font-style:normal;color:#fff;font-size:11.5px;padding:1px 6px;border-radius:6px;margin-left:4px;vertical-align:1px}.scs{font-size:12.5px;color:#e0a21b;letter-spacing:1px}.scs b{color:var(--ink)}.scw{font-size:11.5px;color:var(--mute);margin-top:1px}
+.top3{display:flex;align-items:center;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}.top3::-webkit-scrollbar{display:none}.t3l{font-size:12px;color:#ffe2b8;font-weight:800;flex:none}.t3{flex:none;border:0;border-radius:999px;padding:4px 10px;color:#fff;font:inherit;font-size:12.5px;cursor:pointer}.t3 b{font-weight:900}
+.gbs:empty{display:none}.gbs{margin:8px 0;padding:8px 10px;border-radius:12px;background:light-dark(#f7f4ff,#1b1f3a)}.gbsh{display:flex;align-items:center;gap:6px;font-size:13.5px;margin-bottom:4px}.gbsh span{font-size:12px;color:var(--mute)}.gbw{margin-left:auto;border:0;border-radius:8px;background:var(--sea2);color:#fff;font:inherit;font-size:12px;font-weight:800;padding:5px 9px;cursor:pointer}
+.gbit{display:flex;gap:8px;width:100%;text-align:left;border:0;background:none;color:inherit;font:inherit;font-size:13px;padding:6px 0;border-top:1px solid var(--line);cursor:pointer;line-height:1.4}.gbit img{flex:none;width:42px;height:42px;border-radius:8px;object-fit:cover}.gbit i{font-style:normal;font-size:11.5px;color:var(--mute)}.gbmore{border:0;background:none;color:var(--sea2);font:inherit;font-size:12.5px;font-weight:700;padding:4px 0;cursor:pointer}.gbs0{font-size:12.5px;color:var(--mute);padding:2px 0}
+.gbi.flash,.gbre.flash{animation:gbfl 2.4s ease}@keyframes gbfl{0%,40%{box-shadow:0 0 0 3px #ffb36b;background:light-dark(#fff6ea,#2a2418)}100%{box-shadow:none}}
+.pushb{background:rgba(255,255,255,.16)!important;box-shadow:none!important;border:1px solid rgba(255,255,255,.3)!important}.pushb.on{background:#12a150!important;border-color:transparent!important}
+.pul{margin:6px 0 12px;padding-left:4px;list-style:none;line-height:1.8;font-size:14.5px}.pmu{color:var(--mute);font-size:12.5px}.pnt{display:flex;flex-direction:column;gap:6px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.pnt input,.pnt textarea{border:1px solid var(--line);border-radius:10px;padding:9px 10px;font:inherit;font-size:14px;background:var(--bg);color:inherit}
+@media (max-width:460px){.c .top .rg{display:none}.c .top{gap:5px}.c .mini em{padding-left:5px;padding-right:5px}}
 #gbw .gbf{box-shadow:0 8px 24px rgba(6,16,40,.12)}
 
 .c .mini,.c .chev{display:none}
@@ -474,22 +487,22 @@ body.gbmode .tide,body.gbmode .news,body.gbmode .fpanel,body.gbmode .wx,body.gbm
 <header>
   <div class="hsea" aria-hidden="true"><svg viewBox="0 0 1600 120" preserveAspectRatio="none"><g class="hw a"><path d="M0 30 Q50.0 20 100.0 30 T200 30 T300 30 T400 30 T500 30 T600 30 T700 30 T800 30 T900 30 T1000 30 T1100 30 T1200 30 T1300 30 T1400 30 T1500 30 T1600 30 T1700 30 T1800 30 T1900 30 T2000 30 T2100 30 T2200 30 T2300 30 T2400 30 T2500 30 T2600 30 T2700 30 T2800 30 T2900 30 T3000 30 T3100 30 T3200 30 T3300 30 T3400 30 V120 H0Z" fill="#3b4f9a" opacity=".55"/></g><g class="hw b" transform="translate(0 22)"><path d="M0 30 Q75.0 16 150.0 30 T300 30 T450 30 T600 30 T750 30 T900 30 T1050 30 T1200 30 T1350 30 T1500 30 T1650 30 T1800 30 T1950 30 T2100 30 T2250 30 T2400 30 T2550 30 T2700 30 T2850 30 T3000 30 T3150 30 T3300 30 T3450 30 V120 H0Z" fill="#1d3570" opacity=".85"/><path d="M0 30 Q75.0 16 150.0 30 T300 30 T450 30 T600 30 T750 30 T900 30 T1050 30 T1200 30 T1350 30 T1500 30 T1650 30 T1800 30 T1950 30 T2100 30 T2250 30 T2400 30 T2550 30 T2700 30 T2850 30 T3000 30 T3150 30 T3300 30 T3450 30" fill="none" stroke="#ffd6a8" stroke-width="2" opacity=".55"/></g><g class="hw c" transform="translate(0 48)"><path d="M0 30 Q40.0 21 80.0 30 T160 30 T240 30 T320 30 T400 30 T480 30 T560 30 T640 30 T720 30 T800 30 T880 30 T960 30 T1040 30 T1120 30 T1200 30 T1280 30 T1360 30 T1440 30 T1520 30 T1600 30 T1680 30 T1760 30 T1840 30 T1920 30 T2000 30 T2080 30 T2160 30 T2240 30 T2320 30 T2400 30 T2480 30 T2560 30 T2640 30 T2720 30 T2800 30 T2880 30 T2960 30 T3040 30 T3120 30 T3200 30 T3280 30 T3360 30 T3440 30 V120 H0Z" fill="#0e2350" opacity=".95"/></g></svg><i class="hsun"></i><i class="hsp s1"></i><i class="hsp s2"></i><i class="hsp s3"></i></div>
   <div class="htop"><div class="htl"><h1><span class="logo"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4l1 3H9z" fill="#fff"/><path d="M9 7h6l1.6 12H7.4z" fill="#fff"/><path d="M8.6 11h6.8l.4 3H8.2z" fill="#ff5f6d" opacity=".9"/><path d="M2 21c2.5-1.6 4.5-1.6 7 0s4.5 1.6 7 0 4.5-1.6 6 0" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></span>전국 바다낚시 지도</h1>
-  <p class="sub">동·남·서해·제주·울릉 23개 권역 · <span id="src">저장된 자료(2026-11-30)</span><span class="vrow"><span id="vis" class="vis" hidden></span><button type="button" id="inst" class="inst" hidden>📲 앱 설치</button></span></p></div><div id="tslot"></div><button type="button" id="tchip" class="tchip" aria-label="물때표 보기"><span class="ti">🌊</span><b id="tchipv"></b><small>물때표</small></button></div>
+  <p class="sub">동·남·서해·제주·울릉 23개 권역 · <span id="src">저장된 자료(2026-11-30)</span><span class="vrow"><span id="vis" class="vis" hidden></span><button type="button" id="inst" class="inst" hidden>📲 앱 설치</button><button type="button" id="pushb" class="inst pushb" hidden>🔔 알림</button></span></p></div><div id="tslot"></div><button type="button" id="tchip" class="tchip" aria-label="물때표 보기"><span class="ti">🌊</span><b id="tchipv"></b><small>물때표</small></button></div>
   <div class="srch"><input id="q" type="search" placeholder="장소, 주소, 방파제, 갯바위…" autocomplete="off" aria-label="검색"><button id="clr" type="button">지우기</button></div>
-  <div class="chips" id="regs" role="group" aria-label="지역"></div>
+  <div class="chips" id="regs" role="group" aria-label="지역"></div><div id="top3" class="top3" hidden></div>
 </header>
 <div class="tide tt" id="tidebox"><div class="tth"><div class="tdm"><b id="mul"></b><span id="mulsub"></span></div><a href="https://www.badatime.com" target="_blank" rel="noopener">상세</a></div><div class="mstrip" id="mstrip"></div></div>
 <details class="news" id="news" hidden><summary><span class="nl">📰 실시간 낚시뉴스</span><span id="nh" class="nh"></span></summary><ol id="nlist"></ol><p class="sm">구글 뉴스 검색(바다낚시·낚시객·낚시금지·낚시어선·갯바위) 최근 2주, 시트가 1시간마다 갱신</p></details>
 <section class="fpanel" aria-label="필터">
   <div class="frow"><span class="flab">종류</span><div class="seg" id="types" role="group" aria-label="종류"></div></div>
   <div class="frow"><span class="flab">낚시</span><div class="seg" id="stats" role="group" aria-label="낚시 가능 여부"></div></div>
-  <div class="ffoot mapbar"><div class="count" id="cnt"></div><button type="button" id="foldAll" class="fold-all"></button><div class="fleg"><span><i style="background:#1fa463"></i>가능</span><span><i style="background:#f5a524"></i>조건부</span><span><i style="background:#e5484d"></i>불가</span></div></div>
+  <div class="ffoot mapbar"><div class="count" id="cnt"></div><button type="button" id="sortSc" class="fold-all" aria-pressed="false">🎣 점수순</button><button type="button" id="foldAll" class="fold-all"></button><div class="fleg"><span><i style="background:#1fa463"></i>가능</span><span><i style="background:#f5a524"></i>조건부</span><span><i style="background:#e5484d"></i>불가</span></div></div>
 </section>
 <div id="mapw" hidden><div id="map"></div><div class="mapctl"><button type="button" id="myloc">📍 내 위치</button><span id="mapst"></span></div></div>
 
 <main id="list"></main>
 
-<section id="gbw" hidden><div class="gbtop"><h2 id="gbtt">💬 방명록<span id="gbadm" class="gbadm" hidden>관리자</span></h2><button type="button" id="gbref" class="gbref" aria-label="새로고침"><span>↻</span> 새로고침</button><p>조황이나 현장 소식을 나눠요. 욕설·광고·개인정보는 지워질 수 있어요.</p></div><div class="gbf"><div class="gbr"><input id="gbn" maxlength="12" placeholder="닉네임" autocomplete="nickname"><input id="gbp" maxlength="20" placeholder="장소(선택) 예: 정자항"></div><textarea id="gbt" maxlength="300" rows="3" placeholder="조황, 현장 상황, 하고 싶은 말을 남겨 주세요 (300자)"></textarea><input id="gbh" tabindex="-1" autocomplete="off" class="gbhp" aria-hidden="true"><div class="gbr"><label class="gbph">📷 사진<input type="file" accept="image/*" id="gbimg" multiple hidden></label><span id="gbpv" class="gbpv"></span><span id="gbs" class="gbsm"></span><button type="button" id="gbsend">남기기</button></div></div><div id="gbl"></div></section>
+<section id="gbw" hidden><div class="gbtop"><h2 id="gbtt">💬 방명록<span id="gbadm" class="gbadm" hidden>관리자</span></h2><button type="button" id="gbref" class="gbref" aria-label="새로고침"><span>↻</span> 새로고침</button><p>조황이나 현장 소식을 나눠요. 욕설·광고·개인정보는 지워질 수 있어요.</p></div><div class="gbf"><div class="gbr"><input id="gbn" maxlength="12" placeholder="닉네임" autocomplete="nickname"><input id="gbp" maxlength="20" placeholder="장소(선택) 예: 정자항" list="spotdl"><datalist id="spotdl"></datalist></div><textarea id="gbt" maxlength="300" rows="3" placeholder="조황, 현장 상황, 하고 싶은 말을 남겨 주세요 (300자)"></textarea><input id="gbh" tabindex="-1" autocomplete="off" class="gbhp" aria-hidden="true"><div class="gbr"><label class="gbph">📷 사진<input type="file" accept="image/*" id="gbimg" multiple hidden></label><span id="gbpv" class="gbpv"></span><span id="gbs" class="gbsm"></span><button type="button" id="gbsend">남기기</button></div></div><div id="gbl"></div></section>
 <nav class="tabbar" role="tablist" aria-label="보기 전환"><button type="button" id="tabList" role="tab" aria-selected="true">📋<span>목록</span></button><button type="button" id="tabMap" role="tab" aria-selected="false">🗺<span>지도</span></button><button type="button" id="tabGb" role="tab" aria-selected="false">💬<span>방명록</span></button></nav>
 
 <footer>
@@ -508,6 +521,10 @@ const typeOf=(k,n="")=>/^방파제/.test(k)||(/방파제/.test(n)&&!/갯바위/.
 const cls=s=>s.startsWith("가능")?"ok":s.startsWith("불가")?"no":"cau";
 const col={ok:"#1fa463",cau:"#f5a524",no:"#e5484d"};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let SORTSC=false;try{SORTSC=localStorage.getItem("fishsort")==="sc"}catch(e){}
+function paintSc(){document.querySelectorAll(".sb[data-rg]").forEach(el=>{const v=RS(el.dataset.rg);if(v==null){el.textContent="";el.className="sb";return}el.textContent=v;el.className="sb "+scCls(v);el.title="오늘 출조점수 "+v+"점 ("+scTxt(v)+")"});
+  const tp=$("top3");if(!tp)return;const L=REGS.map(r=>[r,RS(r)]).filter(x=>x[1]!=null).sort((a,b)=>b[1]-a[1]).slice(0,4);
+  if(!L.length){tp.hidden=true;return}tp.hidden=false;tp.innerHTML=`<span class="t3l">🎣 오늘 출조 추천</span>${L.map(([r,v])=>`<button type="button" class="t3 ${scCls(v)}" data-t3="${esc(r)}">${esc(r)} <b>${v}</b></button>`).join("")}`}
 let fav=new Set();try{fav=new Set(JSON.parse(localStorage.getItem("fishfav")||"[]"))}catch(e){}
 let st={r:"전체",t:"전체",s:"all",q:""};
 try{Object.assign(st,JSON.parse(localStorage.getItem("fishst")||"{}"));st.q=""}catch(e){}
@@ -599,7 +616,7 @@ function pwHtml(w){if(!w)return `<span class="wsm">날씨 불러오는 중…</s
     return `<span class="pgw"><span class="s ${c} pg">${DAYN[i]} ${t}</span>${rt}</span>`};
   const td=ds[0]&&tides(w,ds[0]);
   const tl=td?`<div class="pv"><span>만조 <b>${td.hi.join(" · ")||"–"}</b></span><span>간조 <b>${td.lo.join(" · ")||"–"}</b></span></div>`:"";
-  return `<div class="pgr">${g(0)}${g(1)}</div><div class="pv"><span>풍속 ${dname(a.wind_direction_10m)}풍 <b>${f1(a.wind_speed_10m)}</b>m/s</span><span>순간최대 <b>${f1(a.wind_gusts_10m)}</b>m/s</span><span>파고 <b>${f1(m.wave_height)}</b>m</span><span>수온 <b>${f1(m.sea_surface_temperature)}</b>°</span></div>${tl}`}
+  return `${scHtml(w)}<div class="pgr">${g(0)}${g(1)}</div><div class="pv"><span>풍속 ${dname(a.wind_direction_10m)}풍 <b>${f1(a.wind_speed_10m)}</b>m/s</span><span>순간최대 <b>${f1(a.wind_gusts_10m)}</b>m/s</span><span>파고 <b>${f1(m.wave_height)}</b>m</span><span>수온 <b>${f1(m.sea_surface_temperature)}</b>°</span></div>${tl}`}
 const PF={};
 function ptFetch(la,lo){const ck=la.toFixed(2)+","+lo.toFixed(2);const c=PF[ck];if(c&&Date.now()-c.t<600000)return c.p;
   const p=(async()=>{const o={a:{},m:{},ah:null,mh:null};let ok=false;
@@ -707,8 +724,10 @@ function setMap(on){MAPON=on;$("gbw").hidden=true;document.body.classList.remove
   if(on){mapDraw();setTimeout(()=>MAP&&MAP.relayout(),50);$("mapw").scrollIntoView({block:"start"})}}
 function goCard(r){setMap(false);setTimeout(()=>{const s=document.querySelector(`.star[data-k="${CSS.escape(key(r))}"]`);const a=s&&s.closest("article");if(a){a.scrollIntoView({behavior:"smooth",block:"start"});a.classList.add("hl");setTimeout(()=>a.classList.remove("hl"),1600)}},60)}
 const fa=$("foldAll");const faT=()=>{fa.textContent=FOLD?"▾ 전체 펼치기":"▴ 전체 접기"};faT();fa.onclick=()=>{FOLD=!FOLD;OPEN.clear();try{localStorage.setItem("fishfold",FOLD?"1":"0")}catch(e){}faT();draw()};
+$("top3").onclick=e=>{const b=e.target.closest("[data-t3]");if(!b)return;const c=[...document.querySelectorAll("#regs .chip")].find(x=>x.dataset.v===b.dataset.t3);if(c){c.click();c.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})}};
+{const sb=$("sortSc");const upd=()=>{sb.setAttribute("aria-pressed",SORTSC);sb.textContent=SORTSC?"🎣 점수순 ✓":"🎣 점수순"};upd();sb.onclick=()=>{SORTSC=!SORTSC;try{localStorage.setItem("fishsort",SORTSC?"sc":"")}catch(e){}upd();draw();if(SORTSC)toast("오늘 출조점수가 높은 지역부터 보여요")}}
 $("tabMap").onclick=()=>setMap(true);$("tabList").onclick=()=>setMap(false);$("tabGb").onclick=()=>setView("gb");
-setTimeout(()=>{try{const v=localStorage.getItem("fishview");if(v==="map")setMap(true);else if(v==="gb")setView("gb")}catch(e){}},300);
+setTimeout(()=>{try{const qg=new URLSearchParams(location.search).get("gb");if(qg&&/^\d+$/.test(qg)){GBFOCUS=+qg;history.replaceState(history.state,"",location.pathname);setView("gb");return}const v=localStorage.getItem("fishview");if(v==="map")setMap(true);else if(v==="gb")setView("gb")}catch(e){}},300);
 $("myloc").onclick=()=>{if(!navigator.geolocation){toast("위치를 쓸 수 없어요");return}navigator.geolocation.getCurrentPosition(p=>{if(!MAP)return;const pos=new kakao.maps.LatLng(p.coords.latitude,p.coords.longitude);
   if(MEDOT)MEDOT.setMap(null);const el=document.createElement("div");el.className="me-dot";MEDOT=new kakao.maps.CustomOverlay({position:pos,content:el,yAnchor:.5,zIndex:5});MEDOT.setMap(MAP);MAP.setLevel(7);MAP.panTo(pos)},()=>toast("위치 권한을 허용해 주세요"),{enableHighAccuracy:true,timeout:8000})};
 
@@ -879,24 +898,27 @@ function draw(){drawWx();if(!TYPE.includes(st.t))st.t="전체";
     if(st.s==="all"&&r[4].startsWith("불가")&&r[5].startsWith("불가")&&!q)return false;
     if(q&&!(r[1]+" "+r[2]+" "+r[3]+" "+r[7]+" "+r[8]+" "+r[0]).toLowerCase().includes(q))return false;
     return true});
+  if(SORTSC&&Object.keys(WN).length){const sc=r=>{const v=RS(r[0]);return v==null?-1:v};out.sort((a,b)=>sc(b)-sc(a))}
   LAST=out;if(MAPON)mapDraw();
   $("cnt").textContent=`${out.length}곳`+(st.s==="all"&&!q?" · 불가 장소는 숨김":"");
   $("list").innerHTML=out.length?out.map(r=>{
     const a=cls(r[4]),b=cls(r[5]),nav=r[8]&&r[8]!=="-"?r[8].split(" / ")[0]:"";
     const qq=encodeURIComponent((nav||r[1])+(nav&&nav.includes(r[0])?"":" "+r[0]));
-    return `<article class="c${FOLD&&!OPEN.has(key(r))?" fold":""}" data-ak="${esc(key(r))}"><div class="top"><span class="dot" style="background:${col[b]}"></span><div class="nm">${esc(r[1])}</div><span class="mini"><em class="${a}">지금 ${esc(String(r[4]).split(/[ (]/)[0])}</em><em class="${b}">27~ ${esc(String(r[5]).split(/[ (]/)[0])}</em></span><span class="rg">${esc(r[0])}</span><button type="button" class="star" data-k="${esc(key(r))}" aria-pressed="${fav.has(key(r))}" aria-label="즐겨찾기">★</button><span class="chev" aria-hidden="true">▾</span></div>
+    return `<article class="c${FOLD&&!OPEN.has(key(r))?" fold":""}" data-ak="${esc(key(r))}"><div class="top"><span class="dot" style="background:${col[b]}"></span><div class="nm">${esc(r[1])}</div><span class="mini"><em class="${a}">지금 ${esc(String(r[4]).split(/[ (]/)[0])}</em><em class="${b}">27~ ${esc(String(r[5]).split(/[ (]/)[0])}</em></span><span class="gbb" data-gk="${esc(key(r))}"></span><span class="sb" data-rg="${esc(r[0])}"></span><span class="rg">${esc(r[0])}</span><button type="button" class="star" data-k="${esc(key(r))}" aria-pressed="${fav.has(key(r))}" aria-label="즐겨찾기">★</button><span class="chev" aria-hidden="true">▾</span></div>
 <div class="ad" data-ad="${esc(key(r))}">${esc(adOf(r))}</div>
 <div class="st"><button type="button" class="s ${a}" data-law="now" data-lk2="${esc(key(r))}">지금 <i>ⓘ</i><b>${esc(r[4])}</b></button><button type="button" class="s ${b}" data-law="fut" data-lk2="${esc(key(r))}">2027.4.22~ <i>ⓘ</i><b>${esc(r[5])}</b></button></div>
-<div class="cw" data-w="${esc(key(r))}">${PW[key(r)]?pwHtml(PW[key(r)].w):pwHtml(null)}</div>
+<div class="cw" data-w="${esc(key(r))}">${PW[key(r)]?pwHtml(PW[key(r)].w):pwHtml(null)}</div><div class="gbs" data-gs="${esc(key(r))}"></div>
 ${fishHtml(r)}${`<div class="dpi" data-d="${esc(key(r))}"></div><div class="fxi" data-x="${esc(key(r))}"></div>`+jhHtml(r)}<div class="meta">${esc(r[3])} · ${esc(r[6])}</div>${r[7]?`<div class="nt">${esc(r[7])}</div>`:""}
 ${nav?`<div class="btns"><a class="k" data-lk="${esc(key(r))}" href="${kUrl(r)}" target="_blank" rel="noopener">카카오맵</a><a class="n" data-ln="${esc(key(r))}" href="${nUrl(r)}" target="_blank" rel="noopener">네이버지도</a><button type="button" data-c="${esc(r[2])}">주소 복사</button></div><div class="fts">${Object.entries(CATS).map(([c,C])=>`<button type="button" class="ft" data-f="${esc(key(r))}" data-ct="${c}" aria-expanded="false">${C.i} ${C.t}</button>`).join("")}</div><div class="fp" data-p="${esc(key(r))}" hidden><div class="kz"></div></div>`:""}</article>`}).join(""):`<div class="empty">조건에 맞는 장소가 없어요. 검색어나 필터를 바꿔 보세요.</div>`;
-  watchCards();
+  watchCards();paintSc();paintGb();
 }
 $("list").onclick=e=>{
-  const tp=e.target.closest(".c > .top");if(tp&&!e.target.closest(".star")){const a=tp.parentElement,k=a.dataset.ak;if(k){const f=a.classList.toggle("fold");f?OPEN.delete(k):OPEN.add(k);if(!f){watchCards()}}return}
+  const tp=e.target.closest(".c > .top");if(tp&&!e.target.closest(".star")){const a=tp.parentElement,k=a.dataset.ak;if(k){const f=a.classList.toggle("fold");f?OPEN.delete(k):OPEN.add(k);if(!f){watchCards();paintGb()}}return}
+  const gi=e.target.closest("[data-gid]");if(gi){GBFOCUS=+gi.dataset.gid;setView("gb");return}
+  const gw=e.target.closest("[data-gw]");if(gw){setView("gb");$("gbp").value=gw.dataset.gw;setTimeout(()=>{$("gbt").focus();$("gbt").scrollIntoView({block:"center"})},200);return}
   const fk=e.target.closest("[data-fxk]");if(fk){const v=prompt("공공데이터포털 '바다낚시지수' 일반 인증키(Decoding)를 붙여넣어 주세요");if(v&&v.trim()){try{localStorage.setItem("khoaKey",v.trim())}catch(x){}FX=null;FXP=null;FXERR="";draw()}return}
   const s=e.target.closest(".star");
-  if(s){const k=s.dataset.k;fav.has(k)?fav.delete(k):fav.add(k);try{localStorage.setItem("fishfav",JSON.stringify([...fav]))}catch(x){}s.setAttribute("aria-pressed",fav.has(k));if(st.r==="★ 즐겨찾기")draw();return}
+  if(s){const k=s.dataset.k;fav.has(k)?fav.delete(k):fav.add(k);try{localStorage.setItem("fishfav",JSON.stringify([...fav]))}catch(x){}s.setAttribute("aria-pressed",fav.has(k));pushFavSync();if(st.r==="★ 즐겨찾기")draw();return}
   const fsh=e.target.closest("[data-fish]");if(fsh){openSheet(rigHtml(fsh.dataset.fish));return}
   const lw=e.target.closest("[data-law]");if(lw){const r=D.find(x=>key(x)===lw.dataset.lk2);if(r)openLaw(r,lw.dataset.law);return}
   const mb=e.target.closest("[data-m]");
@@ -931,6 +953,22 @@ function wxNow(r){const w=WN[r];if(!w)return `<div class="wsm">불러오는 중�
   return `<div class="wn"><div class="${a.wind_speed_10m>=9?"hi":""}">바람 ${dname(a.wind_direction_10m)}<b>${f1(a.wind_speed_10m)} m/s</b></div><div class="${a.wind_gusts_10m>=14?"hi":""}">순간최대<b>${f1(a.wind_gusts_10m)} m/s</b></div><div class="${m.wave_height>=2?"hi":""}">파고<b>${f1(m.wave_height)} m</b></div><div>파주기<b>${f1(m.wave_period)} 초</b></div><div>수온<b>${f1(m.sea_surface_temperature)}°</b></div><div>기온<b>${f1(a.temperature_2m)}°</b></div></div><div class="wsm">${esc(WX[r][2])} · ${esc((a.time||"").slice(11,16))} 기준 · 예보모델 값</div>`}
 
 const DAYN=["오늘","내일","모레"];
+/* ===== 출조 점수 ===== */
+function fScore(w,i=0){if(!w||w.err)return null;const ss=slots(w);const ds=[...new Set(ss.map(s=>s.d))];const d=ds[i];if(!d)return null;const x=dayMax(w,d);if(!x||x.ws==null)return null;
+  const ws=x.ws,wg=x.wg==null?ws:x.wg,wv=x.wv;
+  let a=ws<=3?30:ws<=5?26:ws<=7?18:ws<=9?9:ws<=11?3:0;if(wg>=15)a=Math.min(a,3);else if(wg>=11)a=Math.max(0,a-5);
+  const b=wv==null?15:wv<=0.5?25:wv<=1?20:wv<=1.5?12:wv<=2?5:0;
+  const md=mulddae(lunarDay(new Date(d+"T12:00:00+09:00"))),pc=MPCT[md]==null?50:MPCT[md];const c=pc>=35&&pc<=90?20:pc>=20?14:10;
+  const rn=dayRain(w,d);const e=!rn?8:rn.p<=20?10:rn.p<=50?6:rn.p<=70?3:0;
+  const sst=w.m?w.m.sea_surface_temperature:null;const f=sst==null?9:sst>=16?15:sst>=13?12:sst>=10?8:4;
+  return {sc:Math.max(0,Math.min(100,Math.round(a+b+c+e+f))),ws,wg,wv,md,rp:rn?rn.p:null,sst,pt:{a,b,c,e,f}}}
+const scCls=v=>v>=80?"s5":v>=65?"s4":v>=50?"s3":v>=35?"s2":"s1";
+const scTxt=v=>v>=80?"아주 좋음":v>=65?"좋음":v>=50?"보통":v>=35?"주의":"나쁨";
+const scStar=v=>"★★★★★".slice(0,Math.max(1,Math.round(v/20)))+"☆☆☆☆☆".slice(0,5-Math.max(1,Math.round(v/20)));
+const RS=rg=>{const x=fScore(WN[rg]);return x?x.sc:null};
+function scHtml(w){const t=fScore(w,0),n=fScore(w,1);if(!t)return "";
+  const why=[];if(t.pt.a<=9)why.push("바람 강함");else if(t.pt.a>=26)why.push("바람 잔잔");if(t.pt.b<=5)why.push("파도 높음");else if(t.pt.b>=20)why.push("파도 낮음");if(t.pt.e<=3)why.push("비 예보");if(t.pt.c>=20)why.push(t.md+" 물때 적당");else if(t.pt.c<=10)why.push(t.md+" 물살 약함");if(t.sst!=null)why.push("수온 "+f1(t.sst)+"°");
+  return `<div class="scb"><div class="scm ${scCls(t.sc)}"><b>${t.sc}</b><span>점</span></div><div class="sci"><div class="sct">🎣 오늘 출조점수 <em class="${scCls(t.sc)}">${scTxt(t.sc)}</em></div><div class="scs">${scStar(t.sc)}${n?` · 내일 <b>${n.sc}</b>점`:""}</div><div class="scw">${why.join(" · ")}</div></div></div>`}
 function slots(w){const ah=w.ah,mh=w.mh;if(!ah||!ah.time)return [];const out=[];
   ah.time.forEach((tm,i)=>{const h=+tm.slice(11,13);if(h%3)return;const mi=mh&&mh.time?mh.time.indexOf(tm):-1;
     out.push({t:tm,h,d:tm.slice(0,10),ws:ah.wind_speed_10m[i],wd:ah.wind_direction_10m[i],wg:ah.wind_gusts_10m[i],pp:ah.precipitation_probability?ah.precipitation_probability[i]:null,wv:mi>=0?mh.wave_height[mi]:null})});return out}
@@ -959,13 +997,13 @@ function drawWx(){const now=new Date(),ld=lunarDay(now),md=mulddae(ld);const el=
 const MPCT={"조금":12,"1물":20,"2물":35,"3물":50,"4물":65,"5물":80,"6물":92,"7물":100,"8물":96,"9물":86,"10물":72,"11물":58,"12물":42,"13물":28,"14물":16};
 let WERR="";
 async function getJ(u){const r=await fetch(u);if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}
-async function loadWx(){const ks=Object.keys(WX);
-  await Promise.all(ks.map(async k=>{const [la,lo]=WX[k];const o=WN[k]&&!WN[k].err?WN[k]:{a:{},m:{},ah:null,mh:null};let ok=false;
-    try{const j=await getJ(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=temperature_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation_probability&forecast_days=3&wind_speed_unit=ms&timezone=Asia%2FSeoul`);o.a=j.current||{};o.ah=j.hourly||null;ok=true}catch(e){WERR=String(e&&e.message||e)}
-    try{const j=await getJ(`https://marine-api.open-meteo.com/v1/marine?latitude=${la}&longitude=${lo}&current=wave_height,wave_period,sea_surface_temperature&hourly=wave_height&forecast_days=3&timezone=Asia%2FSeoul`);o.m=j.current||{};o.mh=j.hourly||null;ok=true}catch(e){WERR=String(e&&e.message||e)}
-    WN[k]=ok?o:(WN[k]&&!WN[k].err?WN[k]:{err:1})}));
-  $("wxt").textContent=ks.some(k=>!WN[k].err)?"갱신 "+new Date().toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"}):"";
-  drawWx()}
+async function loadWx(){const ks=Object.keys(WX);const la=ks.map(k=>WX[k][0]).join(","),lo=ks.map(k=>WX[k][1]).join(",");
+  const arr=j=>Array.isArray(j)?j:[j];let A=null,M=null;
+  try{A=arr(await getJ(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=temperature_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation_probability&forecast_days=3&wind_speed_unit=ms&timezone=Asia%2FSeoul`))}catch(e){WERR=String(e&&e.message||e)}
+  try{M=arr(await getJ(`https://marine-api.open-meteo.com/v1/marine?latitude=${la}&longitude=${lo}&cell_selection=sea&current=wave_height,wave_period,sea_surface_temperature&hourly=wave_height&forecast_days=3&timezone=Asia%2FSeoul`))}catch(e){WERR=String(e&&e.message||e)}
+  ks.forEach((k,i)=>{const a=A&&A[i],m=M&&M[i];if(!a&&!m){if(!WN[k])WN[k]={err:1};return}WN[k]={a:(a&&a.current)||{},ah:(a&&a.hourly)||null,m:(m&&m.current)||{},mh:(m&&m.hourly)||null}});
+  if($("wxt"))$("wxt").textContent=ks.some(k=>WN[k]&&!WN[k].err)?"갱신 "+new Date().toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"}):"";
+  drawWx();if(SORTSC)draw();else paintSc()}
 const csv=s=>{const out=[];let row=[],cur="",q=false;for(let i=0;i<s.length;i++){const c=s[i];
   if(q){if(c==='"'){if(s[i+1]==='"'){cur+='"';i++}else q=false}else cur+=c}
   else if(c==='"')q=true;else if(c===","){row.push(cur);cur=""}else if(c==="\n"){row.push(cur);out.push(row);row=[];cur=""}else if(c!=="\r")cur+=c}
@@ -987,12 +1025,25 @@ const GBD=(()=>{const g=n=>{const c="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstu
 let GBA="";try{GBA=localStorage.getItem("gbadmin")||""}catch(e){}
 async function gbAct(o){const u=await appsUrl();if(!u)throw 0;await fetch(u,{method:"POST",mode:"no-cors",body:new URLSearchParams(GBA?{...o,d:GBD.d,k:GBD.k,ak:GBA}:{...o,d:GBD.d,k:GBD.k})})}
 function gbItem(r,isRe){if(r.x===DEL)return `<p class="gbdel">삭제된 글이에요</p>`;return `<div class="gh"><b>${esc(r.n||"익명")}</b>${!isRe&&r.p?`<span class="gp">📍 ${esc(r.p)}</span>`:""}<span>${esc(ago(r.t)||r.t)}</span></div>${r.x==="📷"&&r.f.length?"":`<p>${esc(r.x)}</p>`}${r.f.length?`<div class="gbims n${r.f.length}">${r.f.map((f,i)=>`<img class="gbim" loading="lazy" alt="사진" src="https://drive.google.com/thumbnail?id=${f}&sz=w${r.f.length>1?400:600}" data-fs="${r.f.join(",")}" data-i="${i}">`).join("")}</div>`:""}${r.o===GBD.d||GBA?`<div class="gbme"><button type="button" class="gbed">수정</button><button type="button" class="gbdl">삭제</button></div>`:""}`}
-let GBLAST=0;async function loadGb(){const L=$("gbl");const rb=$("gbref");rb.classList.add("spin");rb.disabled=true;try{const res=await fetch(`https://docs.google.com/spreadsheets/d/${SID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent("방명록")}&range=A2:F2000&_=${Date.now()}`);
-  const all=csv(await res.text()).map((r,i)=>({id:i+2,t:r[0]||"",n:r[1]||"",x:r[2]||"",p:r[3]||"",f:(r[4]||"").split(",").map(x=>x.trim()).filter(x=>/^[\w-]{20,80}$/.test(x)).slice(0,4),o:(r[5]||"").trim()})).filter(r=>r.x);
+let GBALL=[],GBAT=0;
+async function gbFetch(force){if(!force&&GBALL.length&&Date.now()-GBAT<60000)return GBALL;
+  const res=await fetch(`https://docs.google.com/spreadsheets/d/${SID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent("방명록")}&range=A2:F2000&_=${Date.now()}`);
+  GBALL=csv(await res.text()).map((r,i)=>({id:i+2,t:r[0]||"",n:r[1]||"",x:r[2]||"",p:r[3]||"",f:(r[4]||"").split(",").map(x=>x.trim()).filter(x=>/^[\w-]{20,80}$/.test(x)).slice(0,4),o:(r[5]||"").trim()})).filter(r=>r.x);GBAT=Date.now();paintGb();return GBALL}
+const npn=s=>String(s||"").replace(/\s+/g,"").toLowerCase();
+function spotPosts(r){const nm=npn(r[1]).replace(/\(.*$/,"");if(nm.length<2)return[];
+  return GBALL.filter(g=>g.x!==DEL&&!/^↪/.test(g.p)&&(()=>{const pp=npn(g.p);return (pp.length>=2&&(pp.includes(nm)||nm.includes(pp)))||(nm.length>=3&&npn(g.x).includes(nm))})()).reverse()}
+function paintGb(){if(!GBALL.length)return;const now=Date.now();
+  document.querySelectorAll(".gbb[data-gk]").forEach(el=>{const r=D.find(x=>key(x)===el.dataset.gk);if(!r)return;const L=spotPosts(r).filter(g=>{const t=Date.parse(g.t.replace(" ","T")+":00+09:00");return !t||now-t<30*864e5});el.textContent=L.length?"💬"+L.length:"";el.title=L.length?`최근 30일 방명록 조황 ${L.length}건`:""});
+  document.querySelectorAll(".gbs[data-gs]").forEach(el=>{const r=D.find(x=>key(x)===el.dataset.gs);if(!r)return;const L=spotPosts(r);
+    el.innerHTML=`<div class="gbsh"><b>💬 방명록 조황</b>${L.length?` <span>${L.length}건</span>`:""}<button type="button" class="gbw" data-gw="${esc(r[1])}">✍ 조황 남기기</button></div>${L.length?L.slice(0,3).map(g=>`<button type="button" class="gbit" data-gid="${g.id}">${g.f.length?`<img src="https://drive.google.com/thumbnail?id=${g.f[0]}&sz=w120" alt="" loading="lazy">`:""}<span><b>${esc(g.n||"익명")}</b> <i>${esc(ago(g.t)||g.t)}</i><br>${esc(g.x==="📷"?"사진을 올렸어요":g.x.slice(0,70))}</span></button>`).join("")+(L.length>3?`<button type="button" class="gbmore" data-gid="${L[0].id}">방명록에서 더 보기 ›</button>`:""):`<div class="gbs0">아직 이 장소 조황이 없어요. 첫 조황을 남겨 주세요!</div>`}`});
+  const dl=$("spotdl");if(dl&&!dl.dataset.f&&D.length){dl.dataset.f=1;dl.innerHTML=[...new Set(D.map(r=>r[1]))].map(n=>`<option value="${esc(n)}">`).join("")}}
+let GBFOCUS=0;function gbFocus(){if(!GBFOCUS)return;const el=document.querySelector(`#gbl [data-id="${GBFOCUS}"]`);if(!el)return;GBFOCUS=0;setTimeout(()=>{el.scrollIntoView({block:"center",behavior:"smooth"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),2400)},120)}
+let GBLAST=0;async function loadGb(){const L=$("gbl");const rb=$("gbref");rb.classList.add("spin");rb.disabled=true;try{const all=(await gbFetch(true)).map(r=>({...r}));
   const byId={},reps={},top=[];all.forEach(r=>byId[r.id]=r);
   all.forEach(r=>{const m=RE.exec(r.p.trim());if(m&&byId[m[1]]){let root=byId[m[1]];while(root.par)root=byId[root.par];r.par=root.id;(reps[root.id]=reps[root.id]||[]).push(r)}else top.push(r)});
   const rows=top.reverse().filter(r=>r.x!==DEL||(reps[r.id]||[]).some(x=>x.x!==DEL)).slice(0,200);Object.keys(reps).forEach(k=>reps[k]=reps[k].filter(x=>x.x!==DEL));
   L.innerHTML=rows.length?rows.map(r=>{const rs=reps[r.id]||[];return `<div class="gbi" data-id="${r.id}">${gbItem(r)}<div class="gba">${r.x===DEL?"":`<button type="button" class="gbrb">💬 답글${rs.length?` ${rs.length}`:""}</button>`}</div>${rs.length?`<div class="gbrs">${rs.map(x=>`<div class="gbre" data-id="${x.id}">${gbItem(x,1)}</div>`).join("")}</div>`:""}</div>`}).join(""):`<div class="gbe">아직 글이 없어요. 첫 글을 남겨 주세요!</div>`}catch(e){L.innerHTML=`<div class="gbe">방명록을 불러오지 못했어요</div>`}
+  gbFocus();
   setTimeout(()=>{rb.classList.remove("spin");rb.disabled=false},400);GBLAST=Date.now();
   const u=await appsUrl();if(!u){$("gbs").textContent="글쓰기 준비 중이에요";$("gbsend").disabled=true}}
 $("gbref").onclick=()=>{loadGb().then(()=>toast("방명록을 새로 불러왔어요"))};
@@ -1052,8 +1103,36 @@ async function loadVisit(){try{
   const el=document.getElementById("vis");if(!el||!(j.total>=0))return;
   el.innerHTML=`<i></i>오늘 <b>${Number(j.today).toLocaleString()}</b><span>·</span>누적 <b>${Number(j.total).toLocaleString()}</b>`;el.hidden=false;
 }catch(e){}}
-draw();try{const y=+sessionStorage.getItem("fishY");if(y>0)setTimeout(()=>scrollTo(0,y),50)}catch(e){}setInterval(()=>{if(!document.hidden){watchCards();loadNews()}},600000);loadSheet();loadJH();loadNews();loadVisit();
+draw();try{const y=+sessionStorage.getItem("fishY");if(y>0)setTimeout(()=>scrollTo(0,y),50)}catch(e){}setInterval(()=>{if(!document.hidden){watchCards();loadNews();loadWx().catch(()=>{})}},600000);loadSheet();loadJH();loadNews();loadVisit();loadWx().catch(()=>{});setTimeout(()=>gbFetch().catch(()=>{}),1500);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)watchCards()});
+/* ===== 푸시 알림 ===== */
+const VAPID_PUB="BKHZFTF5zh4RILIGzeFVUXUGxVLrdCm5esZZXnDzrXXBRkdDiBefCuxva7WraiYz0hU-JH5r0sQnQRAzgS1WscM";
+const PUSHOK=location.protocol==="https:"&&/github\.io$/.test(location.hostname)&&"serviceWorker" in navigator;
+const pushSup=()=>"PushManager" in window&&"Notification" in window;
+let PUSHON=false;try{PUSHON=localStorage.getItem("pushon")==="1"}catch(e){}
+const favNames=()=>[...new Set([...fav].map(k=>D.find(r=>key(r)===k)).filter(Boolean).map(r=>r[1]))].slice(0,60);
+function u8(b){const p="=".repeat((4-b.length%4)%4),s=atob((b+p).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from([...s].map(c=>c.charCodeAt(0)))}
+async function pushMeta(){try{const u=await appsUrl();const c=await caches.open("bada-meta");const old=await c.match("/meta").then(r=>r?r.json():{}).catch(()=>({}));await c.put("/meta",new Response(JSON.stringify({...old,d:GBD.d,u})))}catch(e){}}
+async function pushSend(sub){const u=await appsUrl();if(!u)throw 0;await fetch(u,{method:"POST",mode:"no-cors",body:new URLSearchParams({a:"sub",d:GBD.d,k:GBD.k,e:sub.endpoint,f:JSON.stringify(favNames())})})}
+async function pushOn(){if(!pushSup())throw new Error("sup");const pm=await Notification.requestPermission();if(pm!=="granted")throw new Error("perm");
+  const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(VAPID_PUB)});
+  await pushMeta();await pushSend(sub);PUSHON=true;try{localStorage.setItem("pushon","1")}catch(e){}pushBtn()}
+async function pushOff(){try{const reg=await navigator.serviceWorker.ready;const sub=await reg.pushManager.getSubscription();if(sub)await sub.unsubscribe()}catch(e){}
+  try{const u=await appsUrl();if(u)await fetch(u,{method:"POST",mode:"no-cors",body:new URLSearchParams({a:"unsub",d:GBD.d,k:GBD.k})})}catch(e){}PUSHON=false;try{localStorage.removeItem("pushon")}catch(e){}pushBtn()}
+let PFT=0;function pushFavSync(){if(!PUSHON)return;clearTimeout(PFT);PFT=setTimeout(async()=>{try{const reg=await navigator.serviceWorker.ready;const sub=await reg.pushManager.getSubscription();if(sub)await pushSend(sub)}catch(e){}},2500)}
+function pushBtn(){const b=$("pushb");if(!b)return;b.hidden=!PUSHOK;b.textContent=PUSHON?"🔔 알림 켜짐":"🔔 알림 받기";b.classList.toggle("on",PUSHON)}
+function pushSheet(){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),sa=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+  const nf=favNames().length;
+  const box=openSheet(`<h3>🔔 푸시 알림</h3>
+<ul class="pul"><li>📍 <b>★ 즐겨찾기 장소</b>에 새 조황 글이 올라오면 ${nf?`<span class="pmu">(지금 ${nf}곳)</span>`:`<span class="pmu">(아직 즐겨찾기가 없어요. 카드의 ★를 눌러 추가하세요)</span>`}</li><li>💬 <b>내가 쓴 방명록 글</b>에 답글이 달리면</li><li>📢 관리자 <b>공지</b></li></ul>
+${!pushSup()?(ios&&!sa?`<p class="pmu">아이폰은 <b>홈 화면에 추가한 앱</b>에서만 알림을 받을 수 있어요. 공유(□↑) → 홈 화면에 추가 후, 그 아이콘으로 열어서 다시 눌러 주세요.</p>`:`<p class="pmu">이 브라우저는 알림을 지원하지 않아요. 크롬으로 열어 주세요.</p>`):PUSHON?`<button type="button" class="x2 poff">알림 끄기</button>`:`<button type="button" class="x2 pon">알림 켜기</button>`}
+${GBA?`<div class="pnt"><b>📢 공지 보내기 (관리자)</b><input class="ntt" maxlength="40" placeholder="제목 (예: 공지)"><textarea class="ntb" maxlength="300" rows="3" placeholder="알림 받는 모든 사람에게 보낼 내용"></textarea><button type="button" class="x2 nts">모두에게 보내기</button><span class="pmu nst"></span></div>`:""}`,"half");
+  box.addEventListener("click",async e=>{
+    if(e.target.closest(".pon")){const b=e.target.closest(".pon");b.disabled=true;b.textContent="켜는 중…";try{await pushOn();toast("알림을 켰어요! ★ 즐겨찾기를 추가해 두세요");box.querySelector("[data-x]")?.click();document.querySelector(".lawbg")?.click()}catch(x){b.disabled=false;b.textContent="알림 켜기";toast(String(x&&x.message)==="perm"?"알림 권한이 막혀 있어요. 브라우저 설정에서 이 사이트 알림을 허용해 주세요":"알림을 못 켰어요. 잠시 뒤 다시 해 주세요")}return}
+    if(e.target.closest(".poff")){await pushOff();toast("알림을 껐어요");document.querySelector(".lawbg")?.click();return}
+    if(e.target.closest(".nts")){const t=box.querySelector(".ntb").value.trim(),tt=box.querySelector(".ntt").value.trim(),stl=box.querySelector(".nst");if(!t){stl.textContent="내용을 입력해 주세요";return}
+      const b=e.target.closest(".nts");b.disabled=true;stl.textContent="보내는 중…";try{const u=await appsUrl();await fetch(u,{method:"POST",mode:"no-cors",body:new URLSearchParams({a:"notice",ak:GBA,nt:tt,t})});stl.textContent="보냈어요!";box.querySelector(".ntb").value=""}catch(x){stl.textContent="못 보냈어요"}b.disabled=false}})}
+$("pushb").onclick=pushSheet;pushBtn();if(PUSHON&&PUSHOK)navigator.serviceWorker.ready.then(r=>r.pushManager.getSubscription()).then(s=>{if(!s){PUSHON=false;try{localStorage.removeItem("pushon")}catch(e){}pushBtn()}else pushMeta()}).catch(()=>{});
 /* ===== 앱 설치(PWA) ===== */
 (()=>{const ok=location.protocol==="https:"&&/github\.io$/.test(location.hostname);if(!ok)return;
   try{navigator.serviceWorker&&navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
