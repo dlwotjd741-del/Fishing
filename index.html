@@ -1116,7 +1116,7 @@ async function loadPS(){const cells=[...new Set(D.map(r=>cellOf(key(r))).filter(
   scoreAll();if(SORTSC||NEAR)draw();else{paintSc();paintWarn()}
   if(!FXM)fxMap().then(m=>{if(!m)return;scoreAll();if(SORTSC||NEAR)draw();else paintSc()}).catch(()=>{})}
 function warnOf(w){if(!w||w.err||!w.ah||!w.ah.time)return null;const ah=w.ah,mh=w.mh,now=Date.now();let run=0,mws=0,mg=0,mwv=0,first=null,lv=0;
-  ah.time.forEach((tm,i)=>{const t=Date.parse(tm+":00+09:00");if(t<now-3600e3||t>now+48*3600e3)return;const ws=ah.wind_speed_10m[i]||0,g=(ah.wind_gusts_10m||[])[i]||0,mi=mh&&mh.time?mh.time.indexOf(tm):-1,wv=mi>=0?(mh.wave_height[mi]||0):0;
+  ah.time.forEach((tm,i)=>{const t=Date.parse(tm+":00+09:00");if(t<now-3600e3||t>now+48*3600e3)return;const ws=ah.wind_speed_10m[i]||0,g=gEff((ah.wind_gusts_10m||[])[i]||0,ws),mi=mh&&mh.time?mh.time.indexOf(tm):-1,wv=mi>=0?(mh.wave_height[mi]||0):0;
     run=ws>=14?run+1:0;mws=Math.max(mws,ws);mg=Math.max(mg,g);mwv=Math.max(mwv,wv);
     const l=(ws>=21||wv>5)?2:((run>=3)||wv>3)?1:0;if(l>lv)lv=l;if(l&&first==null)first=t});
   const kind=lv?"풍랑":mg>=20?"강풍":"";if(!lv&&kind)lv=.5;if(!lv)return null;
@@ -1131,14 +1131,15 @@ function paintWarn(){const bar=$("wbar");if(!bar)return;const L=REGS.map(rg=>[rg
   if(!L.length&&!off.length){bar.hidden=true}else{bar.hidden=false;const g={};L.forEach(([rg,w])=>{const k=w.txt+" ("+w.when+")";(g[k]=g[k]||[]).push(rg)});
     const nOff=off.length,nFc=L.length,sum=[nOff?`기상청 특보 ${nOff}건`:"",nFc?`예보 경고 ${nFc}개 지역`:""].filter(Boolean).join(" · ");bar.classList.toggle("open",WBOPEN);
     bar.innerHTML=`<button type="button" class="wbt" data-wtg="1">⚠️ 기상 경고 <span>${sum}</span><i>${WBOPEN?"접기 ▴":"펼치기 ▾"}</i></button><div class="wbd">${off.length?`<div class="wbo"><b>기상청 특보</b> ${off.map(esc).join("<br>")}</div>`:""}${Object.entries(g).sort((a,b)=>b[0].localeCompare(a[0])).map(([k,rs])=>`<div class="wbl"><em class="${/경보/.test(k)?"w2":/주의보/.test(k)?"w1":"w0"}">${esc(k)}</em>${rs.map(r=>`<button type="button" data-wr="${esc(r)}">${esc(r)}</button>`).join("")}</div>`).join("")}<div class="wbs">${L.length?"지역 버튼은 예보(바람·파고) 기준 자동 판단이에요. 출조 전 기상청 특보를 꼭 확인하세요.":""}</div></div>`}
-  document.querySelectorAll(".wb[data-wk]").forEach(el=>{const r=D.find(x=>key(x)===el.dataset.wk);const w=r&&WRN(r);if(!w){el.textContent="";el.className="wb";return}el.textContent="⚠"+(w.lv>=1?"풍랑":"강풍");el.className="wb "+(w.lv>=2?"w2":w.lv>=1?"w1":"w0");el.title=w.txt+" ("+w.when+") 풍속 최대 "+f1(w.ws)+"m/s · 파고 "+f1(w.wv)+"m"})}
+  document.querySelectorAll(".wb[data-wk]").forEach(el=>{const r=D.find(x=>key(x)===el.dataset.wk);const w=r&&WRN(r);if(!w){el.textContent="";el.className="wb";return}el.textContent="⚠"+(w.lv>=1?"풍랑":"강풍");el.className="wb "+(w.lv>=2?"w2":w.lv>=1?"w1":"w0");el.title=w.txt+" ("+w.when+") 풍속 최대 "+f1(w.ws)+"m/s · 순간최대 "+f1(w.g)+"m/s · 파고 "+f1(w.wv)+"m"})}
 const PSc=r=>{const p=PS[key(r)];return p?p.t.sc:RS(r[0])};
 function scHtml(w,t0,n0,k){const t=t0||fScore(w,0),n=t0?n0:fScore(w,1);if(!t)return "";
   const why=[];if(t.cap!=null&&t.cap<=50&&t.sc>=t.cap-1)why.push("⚠ 강풍·높은 파도로 점수 제한");if(t.pt.a<=9)why.push("바람 강함");else if(t.pt.a>=26)why.push("바람 잔잔");if(t.pt.b<=5)why.push("파도 높음");else if(t.pt.b>=20)why.push("파도 낮음");if(t.pt.e<=3)why.push("비 예보");if(t.pt.c>=20)why.push(t.md+" 물때 적당");else if(t.pt.c<=10)why.push(t.md+" 물살 약함");if(t.wdir==="on")why.push("바다→육지 바람");else if(t.wdir==="off")why.push("육지→바다 바람(파도 잔잔)");if(t.sst!=null)why.push("수온 "+f1(t.sst)+"°");if(t.bw)why.push(`추천 ${String(t.bw[0]).padStart(2,"0")}~${String(t.bw[1]).padStart(2,"0")}시`);if(t.fx)why.push("국립해양조사원 지수 "+(Object.entries(FXV).find(([k,v])=>v<=t.fx.v+8)||["",""])[0]+" 반영");
   return `<div class="scb"><div class="scm ${scCls(t.sc)}"><b>${t.sc}</b><span>점</span></div><div class="sci"><div class="sct">🎣 오늘 출조점수 <em class="${scCls(t.sc)}">${scTxt(t.sc)}</em></div><div class="scs">${scStar(t.sc)}${n?` · 내일 <b>${n.sc}</b>점`:""}</div><div class="scw">${why.join(" · ")}</div></div></div>${slGraph(t,n)}${k?`<button type="button" class="shr" data-shr="${esc(k)}">📤 카톡으로 공유</button>`:""}`}
+const gEff=(g,ws)=>g==null?null:Math.min(g,(ws||0)*1.8+4);
 function slots(w){const ah=w.ah,mh=w.mh;if(!ah||!ah.time)return [];const out=[];
   ah.time.forEach((tm,i)=>{const h=+tm.slice(11,13);if(h%3)return;const mi=mh&&mh.time?mh.time.indexOf(tm):-1;
-    out.push({t:tm,h,d:tm.slice(0,10),ws:ah.wind_speed_10m[i],wd:ah.wind_direction_10m[i],wg:ah.wind_gusts_10m[i],pp:ah.precipitation_probability?ah.precipitation_probability[i]:null,wv:mi>=0?mh.wave_height[mi]:null})});return out}
+    out.push({t:tm,h,d:tm.slice(0,10),ws:ah.wind_speed_10m[i],wd:ah.wind_direction_10m[i],wg:gEff(ah.wind_gusts_10m[i],ah.wind_speed_10m[i]),pp:ah.precipitation_probability?ah.precipitation_probability[i]:null,wv:mi>=0?mh.wave_height[mi]:null})});return out}
 const grade=(ws,wg,wv)=>{if(ws>=10||wg>=15||(wv!=null&&wv>=2))return["나쁨","no"];if(ws>=7||wg>=11||(wv!=null&&wv>=1.2))return["주의","cau"];return["좋음","ok"]};
 function fcHtml(r){const w=WN[r];if(!w||w.err)return "";const ss=slots(w);if(!ss.length)return "";
   const days=[...new Set(ss.map(s=>s.d))].slice(0,3);
