@@ -576,7 +576,10 @@ button.s i{opacity:1;color:var(--mute)}
 .c .top:has(.sb:not(:empty)) .dot{display:none}
 @container (max-width:470px){.c .top .rg{display:none}}
 @container (max-width:410px){.c .top .dst{display:none}}
-@container (max-width:360px){.c .mini em:last-child{display:none}}
+@container (max-width:310px){.c .mini em:last-child{display:none}}
+.c .mini em{white-space:nowrap}
+html:not(.a27) .c .mini em:last-child{display:inline-block}
+@container (max-width:310px){html .c .mini em:last-child{display:none}}
 .star{color:transparent;-webkit-text-stroke:1.5px var(--mute)}
 .star[aria-pressed=true]{color:var(--acc);-webkit-text-stroke:0}
 /* 펼친 카드: 정보 칸 바탕 통일 */
@@ -619,6 +622,14 @@ body.scrolled .aifab{padding:12px}
 .gch button[aria-selected="true"],.glv button[aria-selected="true"],.seg button[aria-pressed=true]{color:var(--pri)!important}
 .tsheet .mstrip{gap:8px}.tsheet .mc{width:calc(20% - 7px)!important;min-width:0}
 body:has(.lawbg) .aifab{display:none!important}
+/* 법령 표기 */
+.tagl{font-size:11px;font-weight:700;color:var(--mute);margin:4px 0 -4px}
+.lawnote{font-size:12px;color:var(--mute);margin:0 0 8px;padding:4px 8px;border-radius:8px;background:var(--bg)}
+.legi{border:0;background:none;color:var(--mute);font:inherit;font-size:12px;padding:0 4px;cursor:pointer;position:relative}
+.legi::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
+.sb.sbno{background:var(--line)!important;color:var(--mute)!important}
+button.s small{font-size:11px;color:var(--mute);font-weight:400}
+.a27 .tagl+.st button.s small{display:none}
 </style>
 <script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=56cd6a050aa6b8ae139f7609e3640b31&libraries=services&autoload=false"></script>
 </head>
@@ -637,9 +648,9 @@ body:has(.lawbg) .aifab{display:none!important}
 <section id="here" class="here" aria-label="내 위치 낚시터"></section>
 <section class="fpanel" aria-label="필터">
   <div class="frow"><span class="flab">종류</span><div class="seg" id="types" role="group" aria-label="종류"></div></div>
-  <div class="frow"><span class="flab">낚시</span><div class="seg" id="stats" role="group" aria-label="낚시 가능 여부"></div></div>
+  <div class="frow"><span class="flab">법령</span><div class="seg" id="stats" role="group" aria-label="법령상 낚시 허용 여부"></div></div>
   <div class="frow"><span class="flab">점수</span><select id="spc" aria-label="출조점수 기준 어종"><option value="">🎣 어종 전체</option></select><button type="button" id="ngt" class="fold-all" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>밤낚시</button></div>
-  <div class="ffoot mapbar"><div class="count" id="cnt"></div><button type="button" id="sortNear" class="fold-all" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>가까운순</button><button type="button" id="sortSc" class="fold-all" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h6"/></svg>점수순</button><button type="button" id="foldAll" class="fold-all"></button><div class="fleg"><span><i style="background:var(--okc)"></i>가능</span><span><i style="background:var(--cauc)"></i>조건부</span><span><i style="background:var(--noc)"></i>불가</span></div></div>
+  <div class="ffoot mapbar"><div class="count" id="cnt"></div><button type="button" id="sortNear" class="fold-all" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>가까운순</button><button type="button" id="sortSc" class="fold-all" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h6"/></svg>점수순</button><button type="button" id="foldAll" class="fold-all"></button><div class="fleg"><span><i style="background:var(--okc)"></i>허용</span><span><i style="background:var(--cauc)"></i>조건부</span><span><i style="background:var(--noc)"></i>금지</span><button type="button" class="legi" id="legi" aria-label="허용·조건부·금지 뜻">ⓘ</button></div></div>
 </section>
 <div id="mapw" hidden><div id="map"></div><div class="mapctl"><button type="button" id="myloc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>내 위치</button><span id="mapst"></span></div></div>
 
@@ -650,7 +661,7 @@ body:has(.lawbg) .aifab{display:none!important}
 <nav class="tabbar" role="tablist" aria-label="보기 전환"><button type="button" id="tabList" role="tab" aria-selected="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg><span>목록</span></button><button type="button" id="tabMap" role="tab" aria-selected="false" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg><span>지도</span></button><button type="button" id="tabGear" role="tab" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0v11H6zM9 3.5h6M9 14h6"/></svg><span>장비</span></button><button type="button" id="tabGb" role="tab" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4A8 8 0 1 1 20 11.5z"/></svg><span>방명록</span></button></nav>
 
 <footer>
-  <p id="lawft">'지금'은 2027.4.21까지, '2027.4.22~'는 어촌·어항법 개정(법률 제21571호) 시행 후 기준이에요. 지정 어항구역 안에서 수산동식물을 잡으면 최대 200만원 과태료가 될 수 있고, 낚시 예외는 시행령에서 정해질 예정이라 '미정'으로 표시했어요. 출입통제 표지가 있는 곳은 언제든 불가, 금어기·금지체장은 모든 장소 공통이에요.</p>
+  <p id="lawft">'현행법'은 2027.4.21까지, '개정 후'는 어촌·어항법 개정(법률 제21571호) 시행(2027.4.22) 뒤 기준이에요. 지정 어항구역 안에서 수산동식물을 잡으면 최대 200만원 과태료가 될 수 있고, 낚시 예외는 시행령에서 정해질 예정이라 '미정'으로 표시했어요. 출입통제 표지가 있는 곳은 언제든 금지, 금어기·금지체장은 모든 장소 공통이에요.</p>
   <p>주소는 리·동 단위가 많아요. 길찾기 버튼은 '네비 검색어'로 지도를 열어요. 법률 자문이 아니며, 현장 안내판과 시·군청 공고를 우선하세요.</p>
 </footer>
 <div class="toast" id="toast" role="status"></div>
@@ -665,9 +676,12 @@ let D=a27(Array.isArray(window.D0)?window.D0:[]);const SGEO={};
 let FOOD=[["울산", "방어진/대왕암/슬도/일산/화암/상진/보밑/큰불/하리/소바위", "섬뜰", "전복밥·전복구이", "울산 동구 동진로 42 (방어동)", "052-252-7477", "월요일 휴무"], ["울산", "간절곶/신암/신리/나사/진하/송정/대송/평동/골매/명선도/솔개", "간절곶 돌문어", "문어라면·문어덮밥", "울산 울주군 서생면 신암해안2길 23", "0507-1329-2666", "월·화 휴무, 대기 많음"], ["울산", "정자/강동/신명/당사/어물/제전/우가/판지/화암/굼바우", "바다바라기", "대게·랍스터 코스", "울산 북구 정자1길 111", "052-282-8866", "2019년 정보, 영업 확인"], ["울산", "장생포/온산/당월/우봉/강양/대바위", "고래명가", "고래고기 모듬", "울산 남구 장생포동", "", "전화번호 미확인"], ["경주", "나정/전촌/감포/대본", "돌고래횟집", "명품감포물회", "경북 경주시 감포읍 동해안로 1888-10", "054-744-3507", "월요일 휴무, 바다 전망"], ["경주", "감포/송대말/척사/연동/오류", "명성수산", "생선회·대게·물회", "경북 경주시 감포로2길 105", "054-775-4913", "연중무휴"], ["경주", "감포/송대말/척사/오류", "이천식당", "동태찌개 정식·참가자미회", "경북 경주시 감포읍 감포로7길 16", "054-744-3113", "09:30~14:00만 영업"], ["경주", "대본/봉길/모곡/가곡/나정", "갈매기횟집", "자연산 모듬회·물회", "경북 경주시 대밑길 12-17", "0507-1335-7338", "화요일 휴무"], ["경주", "읍천/하서/나아/수렴/관성/지경/주상절리/월성", "진주냉면 남가옥", "물냉면·육전", "경북 경주시 동해안로 497", "0507-1408-7381", "연중무휴"], ["거제", "지세포/와현/예구/서이말/공곶", "초정명가 지세포횟집", "스페셜물회·멍게비빔밥", "경남 거제시 지세포해안로 38", "0507-1322-4111", "연중무휴"], ["거제", "지세포/와현/예구/서이말", "웅아물회", "해녀물회·멍게비빔밥", "경남 거제시 지세포해안로 171", "055-682-6688", "연중무휴"], ["거제", "지세포/와현", "진이네분식", "톳김밥·땡초김밥·문어라면", "경남 거제시 지세포로 105", "055-681-9460", "06시 오픈, 새벽 출조 전 포장"], ["거제", "구조라/망치/와현", "구조라 구이조아라", "생선구이·멍게비빔밥", "경남 거제시 구조라로 44-1", "055-681-4736", "수요일 휴무, 10~17시"], ["거제", "학동/도장포/함목/해금강/도세치/갈곶/다대/여차/홍포/저구/명사", "몽그레식당 학동본점", "멍게비빔밥·생선구이", "경남 거제시 학동4길 6-1", "0507-1388-0850", "08시 오픈, 연중무휴"], ["거제", "학동/도장포/해금강/율포/쌍근", "몽돌 바다맛선장집", "선장스페셜·게장세트", "경남 거제시 거제대로 921", "0507-1427-4484", "연중무휴"], ["거제", "외포/흥남/장목/유호/관포/농소/이수도/덕포/칠천도/어온/하청", "양지바위횟집", "생대구탕·멸치코스(봄)", "경남 거제시 외포5길 28", "055-635-4327", "연중무휴"], ["거제", "외포/흥남/장목/유호/관포", "외포중앙횟집", "멸치코스·생대구탕", "경남 거제시 외포5길 62-1", "0507-1359-6026", "연중무휴"], ["거제", "장승포/능포/옥포/고현/덕포", "거제도신대구탕", "대구탕·굴국밥", "경남 거제시 장승포로 28", "055-681-7142", "07~21시, 연중무휴"], ["포항", "구룡포/삼정/석병/하정/구평/장길/강사", "까꾸네 모리국수", "모리국수(2인부터)", "경북 포항시 남구 구룡포읍 (일본인가옥거리 옆 골목)", "", "현금 결제, 정확한 번지 미확인"], ["포항", "구룡포/삼정/석병/하정/구평", "유림식당", "모리국수", "경북 포항시 남구 구룡포읍 호미로 227-6", "", "휴업한 적 있음, 전화 확인"], ["포항", "구룡포/삼정/석병/하정/구평/장길", "대천식당", "모리국수", "경북 포항시 남구 구룡포읍", "", "포항시 2026 국수맛집 선정"], ["포항", "영일대/두호/환호/여남/포항구항/영일만", "환여횟집", "물회국수·회덮밥", "경북 포항시 북구 해안로 189-1 (두호동)", "054-251-8847", "연중무휴, 대기 많음"], ["포항", "환호/여남/영일대/오도/죽천", "바다원해", "포항물회 정식", "경북 포항시 북구 해안로 397 (환호동)", "0507-1388-9200", "연중무휴, 바다 전망"], ["포항", "포항구항/동빈/송도/형산강", "포항특미물회", "특미물회·도다리물회", "경북 포항시 북구 동빈로 106", "054-246-1490", "연중무휴, 백년가게"], ["포항", "월포/칠포/화진/이가리/방석/지경/청진", "포항 월포11번", "국수", "경북 포항시 북구 청하면", "", "포항시 2026 국수맛집 선정, 번지 미확인"], ["영덕", "강구/삼사/남호/하저/부경/장사/구계", "사계절대게직판장", "대게 코스", "경북 영덕군 강구면 (강구버스터미널 인근)", "", "강구항 전망"], ["영덕", "강구/삼사/하저", "영덕대게 본가 죽도산", "대게찜·대게탕", "경북 영덕군 강구면 (강구항 인근)", "", ""], ["영덕", "창포/해맞이/노물/석리/대탄/오보", "진일대게회", "대게·물회", "경북 영덕군 영덕읍 (해맞이공원 앞)", "", "바다 전망"], ["영덕", "축산/경정/죽도산/대진/사진/병곡/백석/고래불", "축산항 어시장", "대게·물가자미 직접 구매", "경북 영덕군 축산면 축산항길 56", "", "어시장, 주차 가능"], ["부산", "대변/신암/동암/두호/연화", "용암할매횟집", "멸치회·갈치회", "부산 기장군 기장읍 기장해안로 615", "0507-1370-2483", "수·목 휴무"], ["부산", "대변/신암/연화", "이화장 횟집", "멸치회·짚불곰장어", "부산 기장군 기장해안로 560-5", "0507-1395-1820", "수요일 휴무"], ["부산", "대변/연화/신암", "무진장횟집", "붕장어회", "부산 기장군 기장읍 (연화리)", "", "번지 미확인"], ["부산", "칠암/동백/이동/학리/월내/임랑/일광", "꺼먹동네횟집", "아나고회·장어구이", "부산 기장군 일광읍 문오성길 509", "0507-1372-1547", "둘째·넷째 월요일 휴무"], ["부산", "칠암/동백/이동/학리/일광", "칠암만장", "장어 숯불구이 정식", "부산 기장군 일광읍 일광로 648", "0507-1325-7070", "월요일 휴무"], ["부산", "다대포/몰운대/감천", "다대씨파크", "회센터(2층 초장집)", "부산 사하구 다대동로 20", "051-262-0180", "점포별 상이"]];
 const REG=["전체","★ 즐겨찾기","울산","경주","포항","영덕","울진","삼척·동해","강릉·양양","속초·고성","부산","거제","창원·진해","통영·고성","남해·사천·하동","여수·광양","고흥·보성","장흥·강진·해남","완도","진도·목포","인천·옹진","경기","태안","서산·당진·홍성","보령·서천","군산·부안·고창","영광·무안·신안","제주","울릉도"];
 const TYPE=["전체","항구","방파제","항만·통제","해수욕장·해변","갯바위","기타"];
-const STAT=AFT?[["all","전체"],["now","가능만"],["no","불가까지 보기"]]:[["all","전체"],["now","지금 가능"],["ok","2027.4.22 이후도 가능"],["no","불가까지 보기"]];
-if(AFT){const f=document.getElementById("lawft");if(f)f.textContent="표시는 2027.4.22 시행된 어촌·어항법 개정(법률 제21571호) 기준 '현재 규정'이에요. 지정 어항구역 안에서 수산동식물을 잡으면 최대 200만원 과태료가 될 수 있어요. 출입통제 표지가 있는 곳은 언제든 불가, 금어기·금지체장은 모든 장소 공통이에요."}
+const STAT=AFT?[["all","전체"],["now","허용만"],["no","금지까지 보기"]]:[["all","전체"],["now","현행법 허용"],["ok","개정 후에도 허용"],["no","금지까지 보기"]];
+if(AFT){const f=document.getElementById("lawft");if(f)f.textContent="표시는 2027.4.22 시행된 어촌·어항법 개정(법률 제21571호) 기준 '현행법'이에요. 지정 어항구역 안에서 수산동식물을 잡으면 최대 200만원 과태료가 될 수 있어요. 출입통제 표지가 있는 곳은 언제든 금지, 금어기·금지체장은 모든 장소 공통이에요."}
 const typeOf=(k,n="")=>/^방파제/.test(k)||(/방파제/.test(n)&&!/갯바위/.test(k+n))?"방파제":/^항구/.test(k)?"항구":/해수욕장|해변/.test(k)?"해수욕장·해변":/갯바위/.test(k)?"갯바위":/항만|무역항|부산항|보안|부두/.test(k)?"항만·통제":"기타";
+/* 화면 표기만 바꾸는 곳: 시트 값(가능/불가…)과 판정 로직은 그대로 */
+const T_NOW="현행법",T_FUT="개정 후",T_FUTD="2027.4.22~";
+const LTW={"가능":"허용","불가":"금지"};const lt=v=>String(v??"").replace(/^(가능|불가)/,m=>LTW[m]);const lw=v=>lt(String(v??"").split(/[ (]/)[0]);
 const cls=s=>s.startsWith("가능")?"ok":s.startsWith("불가")?"no":"cau";
 const ICS={"list": "<path d=\"M9 6h11M9 12h11M9 18h11\"/><circle cx=\"4.5\" cy=\"6\" r=\"1\"/><circle cx=\"4.5\" cy=\"12\" r=\"1\"/><circle cx=\"4.5\" cy=\"18\" r=\"1\"/>", "map": "<path d=\"M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14\"/>", "bag": "<path d=\"M6 9a6 6 0 0 1 12 0v11H6zM9 3.5h6M9 14h6\"/>", "chat": "<path d=\"M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4A8 8 0 1 1 20 11.5z\"/>", "dl": "<path d=\"M12 4v11M7 10l5 5 5-5M5 20h14\"/>", "bell": "<path d=\"M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4\"/>", "wave": "<path d=\"M2 9c2.5-2.5 4.5 2.5 7 0s4.5 2.5 7 0 4.5 2.5 6 1M2 15c2.5-2.5 4.5 2.5 7 0s4.5 2.5 7 0 4.5 2.5 6 1\"/>", "pin": "<path d=\"M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z\"/><circle cx=\"12\" cy=\"9.5\" r=\"2.5\"/>", "sort": "<path d=\"M4 6h16M4 12h11M4 18h6\"/>", "moon": "<path d=\"M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z\"/>", "loc": "<circle cx=\"12\" cy=\"12\" r=\"7\"/><circle cx=\"12\" cy=\"12\" r=\"2.5\"/><path d=\"M12 2v3M12 19v3M2 12h3M19 12h3\"/>", "ref": "<path d=\"M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5\"/>", "bar": "<path d=\"M5 20v-8M12 20V5M19 20v-5M3 20h18\"/>", "cam": "<path d=\"M4 8h3l2-3h6l2 3h3v11H4z\"/><circle cx=\"12\" cy=\"13\" r=\"3.5\"/>", "help": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01\"/>"};const ic=n=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICS[n]}</svg>`;
 const col={ok:"var(--okc)",cau:"var(--cauc)",no:"var(--noc)"};
@@ -679,7 +693,7 @@ const kmOf=r=>{if(!MYPOS)return null;const p=posOf(r);return p?dist(MYPOS[0],MYP
 const fkm=v=>v<1?Math.round(v*1000)+"m":v<10?v.toFixed(1)+"km":Math.round(v)+"km";
 function paintDist(){document.querySelectorAll(".dst[data-dk]").forEach(el=>{if(!NEAR||!MYPOS){el.textContent="";return}const r=D.find(x=>key(x)===el.dataset.dk);const v=r&&kmOf(r);el.textContent=v==null?"":fkm(v)})}
 let SORTSC=false;try{SORTSC=localStorage.getItem("fishsort")==="sc"}catch(e){}
-function paintSc(){if(MYPOS&&window.paintHere)paintHere();document.querySelectorAll(".sb[data-k]").forEach(el=>{const r=D.find(x=>key(x)===el.dataset.k);const v=r?PSc(r):null;if(v==null){el.textContent="";el.className="sb";return}el.textContent=v;el.className="sb "+scCls(v);el.title="오늘 출조점수 "+v+"점 ("+scTxt(v)+")"});
+function paintSc(){if(MYPOS&&window.paintHere)paintHere();document.querySelectorAll(".sb[data-k]").forEach(el=>{const r=D.find(x=>key(x)===el.dataset.k);const v=r?PSc(r):null;if(v==null){el.textContent="";el.className="sb";return}const nz=String(r[4]).startsWith("불가");el.textContent=v;el.className="sb "+scCls(v)+(nz?" sbno":"");el.title=(nz?"금지 구역 · ":"")+"오늘 출조점수 "+v+"점 ("+scTxt(v)+")"});
   document.querySelectorAll(".scx[data-sx]").forEach(el=>{const p=PS[el.dataset.sx];if(p){el.innerHTML=scHtml(null,p.t,p.n,el.dataset.sx);return}const r=D.find(x=>key(x)===el.dataset.sx);const w=r&&WN[r[0]];el.innerHTML=w?scHtml(w):""});
   const tp=$("top3");if(!tp)return;const pool=st.r!=="전체"&&st.r!=="★ 즐겨찾기"?D.filter(r=>r[0]===st.r):st.r==="★ 즐겨찾기"?D.filter(r=>fav.has(key(r))):D;
   const L=pool.filter(r=>PS[key(r)]&&!String(r[4]).startsWith("불가")).sort((a,b)=>PS[key(b)].t.sc-PS[key(a)].t.sc).slice(0,5);
@@ -875,11 +889,11 @@ async function mapDraw(){if(!(await mapInit()))return;const seq=++MSEQ;MKS.forEa
   const rows=LAST.slice(0,600);let done=0,got=0;const bounds=new kakao.maps.LatLngBounds();$("mapst").textContent=`위치 찾는 중… 0/${rows.length}`;
   const add=(r,p)=>{const pos=new kakao.maps.LatLng(+p.y,+p.x);const el=document.createElement("div");el.className="mkw";el.innerHTML=`<span class="mk ${mcls(r[4])}${fav.has(key(r))?" fav":""}"></span><span class="ml">${esc(r[1].replace(/\s*\(.*?\)/g,""))}</span>`;el.title=r[1];
     el.onclick=ev=>{ev.stopPropagation();openInfo(r,pos)};const ov=new kakao.maps.CustomOverlay({position:pos,content:el,xAnchor:0,yAnchor:.5,zIndex:mcls(r[4])==="ok"?3:2});ov.setMap(MAP);MKS.push(ov);bounds.extend(pos);got++};
-  let i=0;const work=async()=>{while(i<rows.length&&seq===MSEQ){const r=rows[i++];const p=await geo(r);if(seq!==MSEQ)return;if(p)add(r,p);done++;if(done%10===0||done===rows.length)$("mapst").textContent=done<rows.length?`위치 찾는 중… ${done}/${rows.length}`:`${got}곳 표시 · 점 색 = 지금 기준`}};
+  let i=0;const work=async()=>{while(i<rows.length&&seq===MSEQ){const r=rows[i++];const p=await geo(r);if(seq!==MSEQ)return;if(p)add(r,p);done++;if(done%10===0||done===rows.length)$("mapst").textContent=done<rows.length?`위치 찾는 중… ${done}/${rows.length}`:`${got}곳 표시 · 점 색 = 현행법 기준`}};
   await Promise.all([work(),work(),work(),work()]);if(seq===MSEQ&&got){MAP.setBounds(bounds);if(got===1)MAP.setLevel(5);$("map").classList.toggle("lbl",MAP.getLevel()<=7)}
-  if(seq===MSEQ)$("mapst").textContent=`${got}곳 표시 · 점 색 = 지금 기준${LAST.length>600?" (앞 600곳)":""}`}
+  if(seq===MSEQ)$("mapst").textContent=`${got}곳 표시 · 점 색 = 현행법 기준${LAST.length>600?" (앞 600곳)":""}`}
 function openInfo(r,pos){if(MINFO)MINFO.setMap(null);const d=document.createElement("div");d.className="mi";
-  d.innerHTML=`<b>${esc(r[1])}</b><div class="ms">${esc(r[0])} · ${esc(r[3])}<br>지금 ${esc(r[4])} · 2027.4.22~ ${esc(r[5])}</div><div class="mib"><button type="button" data-go="1">카드 보기</button><a href="${kUrl(r)}" target="_blank" rel="noopener">카카오맵</a></div>`;
+  d.innerHTML=`<b>${esc(r[1])}</b><div class="ms">${esc(r[0])} · ${esc(r[3])}<br>${AFT?`${T_NOW} ${esc(lt(r[4]))}`:`${T_NOW} ${esc(lt(r[4]))} · ${T_FUT} ${esc(lt(r[5]))}`}</div><div class="mib"><button type="button" data-go="1">카드 보기</button><a href="${kUrl(r)}" target="_blank" rel="noopener">카카오맵</a></div>`;
   d.onclick=e=>{e.stopPropagation();if(e.target.closest("[data-go]"))goCard(r)};
   MINFO=new kakao.maps.CustomOverlay({position:pos,content:d,yAnchor:1,zIndex:10});MINFO.setMap(MAP);MAP.panTo(pos)}
 function setView(v){if(v==="gear"){MAPON=false;$("mapw").hidden=true;$("list").hidden=true;$("gbw").hidden=true;$("gearw").hidden=false;paintGear();document.body.classList.remove("mapmode");document.body.classList.add("gbmode");["tabList","tabMap","tabGb"].forEach(i=>$(i).setAttribute("aria-selected",false));$("tabGear").setAttribute("aria-selected",true);try{localStorage.setItem("fishview","gear")}catch(e){}window.scrollTo(0,0);return}
@@ -907,11 +921,11 @@ $("myloc").onclick=()=>{if(!navigator.geolocation){toast("위치를 쓸 수 없�
   $("tchip").onclick=()=>{openSheet(`<button class="x" data-x="1" aria-label="닫기">×</button><h3>🌊 물때표</h3><div class="tide tt tsheet">${box.innerHTML.replace(/id="[^"]*"/g,"")}</div>`);setTimeout(()=>{const S=document.querySelector(".tsheet .mstrip"),o=S&&S.querySelector(".on");if(o)S.scrollLeft=o.offsetLeft-S.offsetLeft-8},60)};
   place();mq.addEventListener?mq.addEventListener("change",place):mq.addListener(place)})();
 
-const STX={"가능":"지금 낚시 가능","조건부":"통제구역·공고 제외하고 가능","미정":"법상 금지 조항이 생겼지만 낚시까지 포함하는지 시행령·해석 대기","확인 필요":"어항 지정 여부 등 확인 필요","불가":"출입·낚시 불가"};
+const STX={"가능":"현행 법령상 낚시 제한이 확인되지 않음","조건부":"통제구역·공고 제외하고 허용","미정":"법상 금지 조항이 생겼지만 낚시까지 포함하는지 시행령·해석 대기","확인 필요":"어항 지정 여부 등 확인 필요","불가":"출입·낚시 금지"};
 function stTxt(v){const k=Object.keys(STX).find(k=>String(v).startsWith(k));return k?STX[k]:""}
 const LAWCHK="2026-12-04 (어촌·어항법 법률 제21571호, 항만법 시행령, 연안사고예방법 대조)";
 function lawHtml(r,which){const fut=which==="fut";const v=fut?r[5]:r[4];
-  const mine=`<div class="me"><b>${esc(r[1])}</b> · ${esc(r[3])}<br>${fut?"2027.4.22 이후":"지금"}: <b>${esc(v)}</b> — ${esc(stTxt(v))}<br><span class="sm">근거: ${esc(r[6])}${r[7]?" · "+esc(r[7]):""}</span></div>`;
+  const mine=`<div class="me"><b>${esc(r[1])}</b> · ${esc(r[3])}<br>${fut?T_FUT+" ("+T_FUTD+")":T_NOW}: <b>${esc(lt(v))}</b> — ${esc(stTxt(v))}<br><span class="sm">근거: ${esc(r[6])}${r[7]?" · "+esc(r[7]):""}</span></div>`;
   if(!fut){const k=String(r[3]),v=String(r[4]),bg=String(r[6]);let why="",laws=[];
     if(v.startsWith("불가")){why="출입 자체가 막힌 곳이라 낚시도 할 수 없어요.";
       laws.push(["출입 제한 법령",esc(bg)+" — 보안·군사·국가중요시설 구역은 허가 없이 들어갈 수 없어요."])}
@@ -931,12 +945,12 @@ function lawHtml(r,which){const fut=which==="fut";const v=fut?r[5]:r[4];
       if(/공고|규정/.test(bg)&&!/자연공원|문화유산/.test(bg))laws.push(["지자체·시설 관리 규정",esc(bg)+" — 관리 주체가 정한 출입·이용 제한을 따라야 해요."])}
     laws.push(["수산자원관리법 (모든 장소 공통)","어종별 금어기와 금지체장이 낚시에도 적용돼요. 비어업인도 위반하면 과태료(80만원)예요."]);
     laws.push(["연안사고 예방에 관한 법률 제10조·제25조","해경이 지정한 테트라포드 등 출입통제장소에 들어가면 100만원 이하 과태료예요. 개정법이 시행되는 2027.5.13부터는 300만원 이하로 올라가요."]);
-    return `<button class="x" data-x="1" aria-label="닫기">×</button><h3>지금(2027.4.21까지) 기준</h3><div class="me"><b>${esc(r[1])}</b> · ${esc(r[3])}<br>지금: <b>${esc(v)}</b> — ${esc(stTxt(v))}</div>
+    return `<button class="x" data-x="1" aria-label="닫기">×</button><h3>현행법(2027.4.21까지) 기준</h3><p class="lawnote">법령 기준이에요. 날씨·안전과는 별개예요.</p><div class="me"><b>${esc(r[1])}</b> · ${esc(r[3])}<br>${T_NOW}: <b>${esc(lt(v))}</b> — ${esc(stTxt(v))}</div>
 <h4>왜 '${esc(v.split(" ")[0])}'인가</h4><p>${why}</p>
 <h4>적용되는 현행법</h4><ul>${laws.map(([a,b])=>`<li><b>${a}</b>: ${b}</li>`).join("")}</ul>
 <p class="sm">요지 정리이며 법률 자문이 아니에요. 현장 표지판·지자체 공고가 우선이고, 원문은 국가법령정보센터에서 확인하세요. <b>마지막 확인: ${LAWCHK}</b></p>
 <a class="lk" href="https://www.law.go.kr/법령/어촌ㆍ어항법" target="_blank" rel="noopener">어촌·어항법 원문 ›</a> &nbsp; <a class="lk" href="https://www.law.go.kr/법령/항만법" target="_blank" rel="noopener">항만법 원문 ›</a>`}
-  return `<button class="x" data-x="1" aria-label="닫기">×</button><h3>2027.4.22 어촌·어항법 개정</h3><p class="sm">법률 제21571호 · 2026.4.21 공포 · 2027.4.22 시행</p>${mine}
+  return `<button class="x" data-x="1" aria-label="닫기">×</button><h3>개정 후 (2027.4.22 어촌·어항법 개정)</h3><p class="lawnote">법령 기준이에요. 날씨·안전과는 별개예요.</p><p class="sm">법률 제21571호 · 2026.4.21 공포 · 2027.4.22 시행</p>${mine}
 <h4>무엇이 바뀌나</h4><ul>
 <li><b>제45조 제9호 신설</b>: 누구든지 정당한 사유 없이 <b>어항구역</b>에서 수산동식물을 포획·채취하는 행위 금지</li>
 <li><b>제62조 제2항 제4호</b>: 위반 시 <b>200만원 이하 과태료</b> (상한액, 실제 금액은 시행령 별표로 정함)</li>
@@ -945,7 +959,7 @@ function lawHtml(r,which){const fut=which==="fut";const v=fut?r[5]:r[4];
 <h4>왜 '미정'인가</h4><ul>
 <li>조문에 '낚시'라는 단어는 없고 '포획·채취'로 되어 있어, 취미 낚시를 포함하는지 시행령·해석이 아직 안 나왔어요</li>
 <li>'정당한 사유'에 무엇이 들어가는지, 허용 구역을 따로 지정할지도 시행령에서 정해질 예정이에요</li>
-<li>시행령이 나오면 이 앱의 '미정'을 '가능'이나 '불가'로 바꿀 수 있어요</li></ul>
+<li>시행령이 나오면 이 앱의 '미정'을 '허용'이나 '금지'로 바꿀 수 있어요</li></ul>
 <h4>어디에 적용되나</h4><ul>
 <li><b>적용</b>: 어촌·어항법으로 지정된 국가어항·지방어항·어촌정주어항의 어항구역(방파제·물양장·수역)</li>
 <li><b>대상 아님</b>: 무역항·연안항(항만법), 어항구역 밖 갯바위·해변, 비법정 소규모 포구</li>
@@ -961,6 +975,7 @@ addEventListener("popstate",()=>{if(SHS.length){SHS[SHS.length-1]();return}
   lastBack=Date.now();try{history.pushState({guard:1},"")}catch(e){}try{toast("뒤로 버튼을 한 번 더 누르면 나가요")}catch(e){}});
 addEventListener("pagehide",()=>{try{sessionStorage.setItem("fishY",String(scrollY))}catch(e){}});
 document.addEventListener("visibilitychange",()=>{if(document.hidden){try{sessionStorage.setItem("fishY",String(scrollY))}catch(e){}}});
+document.addEventListener("click",e=>{if(!e.target.closest("#legi"))return;openSheet(`<button class="x" data-x="1" aria-label="닫기">×</button><h3>법령 표시의 뜻</h3><p class="lawnote">법령 기준이에요. 날씨·안전과는 별개예요.</p><p><b>허용</b> = 현행 법령상 낚시 제한이 확인되지 않은 곳 · <b>조건부</b> = 구역·시간·방법 제한 · <b>금지</b> = 낚시 금지 또는 출입통제 · <b>미정</b> = 시행령 확정 전</p><p class="sm">법률 자문이 아니에요. 현장 안내판과 시·군청 공고를 우선하세요.</p>`)});
 function copyTxt(t,msg){const fb=()=>{openSheet(`<button class="x" data-x="1" aria-label="닫기">×</button><h3>복사하기</h3><p class="sm">자동 복사가 안 돼요. 아래 글자를 길게 눌러 복사해 주세요.</p><textarea class="cpbox" readonly rows="3">${esc(t)}</textarea>`);setTimeout(()=>{const a=document.querySelector(".cpbox");if(a){a.focus();a.select()}},80)};
   try{if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(()=>toast(msg),fb);else fb()}catch(e){fb()}}
 function openSheet(html,cl=""){const bg=document.createElement("div");bg.className="lawbg";bg.innerHTML=`<div class="lawbox ${cl}" role="dialog" aria-modal="true"><div class="grab" aria-hidden="true"></div>${html}</div>`;
@@ -1069,7 +1084,7 @@ function watchCards(){try{if(IO)IO.disconnect();IO=new IntersectionObserver(es=>
 const isAgg=r=>/^그 밖|\d+곳(\s|$|\()|전역/.test(String(r[1]))||/전역$/.test(String(r[2]));
 const SRC=new Map();function srcTxt(r){const k=key(r);const v=SRC.get(k);if(v&&v.n===JH.length&&v.r===r)return v.t;let f="";try{f=fishFor(r).join(" ")}catch(e){}
   const jh=JH.filter(j=>String(j[0]).split("/").map(x=>x.trim()).includes(r[0])&&jhSpot(j,r)).map(j=>j[2]+" "+j[3]).join(" ");
-  const t0=(r[1]+" "+r[2]+" "+r[3]+" "+r[7]+" "+r[8]+" "+r[0]+" "+f+" "+jh).toLowerCase();const t=t0+"\u0001"+t0.replace(/\s+/g,"")+"\u0001"+choOf(r[1]+" "+(r[8]||"")+" "+r[0]);SRC.set(k,{n:JH.length,r,t});return t}
+  const t0=(r[1]+" "+r[2]+" "+r[3]+" "+r[7]+" "+r[8]+" "+r[0]+" "+f+" "+jh+" "+r[4]+" "+r[5]+" "+lt(r[4])+" "+lt(r[5])).toLowerCase();const t=t0+"\u0001"+t0.replace(/\s+/g,"")+"\u0001"+choOf(r[1]+" "+(r[8]||"")+" "+r[0]);SRC.set(k,{n:JH.length,r,t});return t}
 function choOf(x){const C="ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";let o="";for(const ch of String(x)){const c=ch.charCodeAt(0);if(c>=0xAC00&&c<=0xD7A3)o+=C[Math.floor((c-0xAC00)/588)];else if(/[ㄱ-ㅎ]/.test(ch))o+=ch}return o}
 let DSN=0;function drawSoon(){if(DSN)return;DSN=requestAnimationFrame(()=>{DSN=0;draw()})}
 function draw(){drawWx();if(!TYPE.includes(st.t))st.t="전체";
@@ -1085,18 +1100,18 @@ function draw(){drawWx();if(!TYPE.includes(st.t))st.t="전체";
     return true});
   if(NEAR&&MYPOS){const km=r=>{const v=kmOf(r);return v==null?1e9:v};out.sort((a,b)=>km(a)-km(b))}else if(SORTSC){const sc=r=>{const v=PSc(r);return v==null?-1:v};out.sort((a,b)=>sc(b)-sc(a))}
   LAST=out;if(MAPON)mapDraw();
-  $("cnt").textContent=`${out.length}곳`+(st.s==="all"&&!q?" · 불가 장소는 숨김":"");
+  $("cnt").textContent=`${out.length}곳`+(st.s==="all"&&!q?" · 금지 장소는 숨김":"");
   const cardH=r=>{
     const a=cls(r[4]),b=cls(r[5]),nav=r[8]&&r[8]!=="-"?r[8].split(" / ")[0]:"";
     const qq=encodeURIComponent((nav||r[1])+(nav&&nav.includes(r[0])?"":" "+r[0]));
-    return `<article class="c${FOLD&&!OPEN.has(key(r))?" fold":""}" data-ak="${esc(key(r))}"><div class="top"><span class="dot" style="background:${col[a]}"></span><div class="nm">${esc(r[1])}</div><span class="mini"><em class="${a}">지금 ${esc(String(r[4]).split(/[ (]/)[0])}</em><em class="${b}">27~ ${esc(String(r[5]).split(/[ (]/)[0])}</em></span><span class="gbb" data-gk="${esc(key(r))}"></span><span class="wb" data-wk="${esc(key(r))}"></span><span class="sb" data-k="${esc(key(r))}" data-rg="${esc(r[0])}"></span><span class="dst" data-dk="${esc(key(r))}"></span><span class="rg">${esc(r[0])}</span><button type="button" class="star" data-k="${esc(key(r))}" aria-pressed="${fav.has(key(r))}" aria-label="즐겨찾기">★</button><span class="chev" aria-hidden="true">▾</span></div>
+    return `<article class="c${FOLD&&!OPEN.has(key(r))?" fold":""}" data-ak="${esc(key(r))}"><div class="top"><span class="dot" style="background:${col[a]}"></span><div class="nm">${esc(r[1])}</div><span class="mini"><em class="${a}">${String(r[4]).startsWith("불가")?"금지 구역":esc(lw(r[4]))}</em><em class="${b}">${T_FUT} ${esc(lw(r[5]))}</em></span><span class="gbb" data-gk="${esc(key(r))}"></span><span class="wb" data-wk="${esc(key(r))}"></span><span class="sb" data-k="${esc(key(r))}" data-rg="${esc(r[0])}"></span><span class="dst" data-dk="${esc(key(r))}"></span><span class="rg">${esc(r[0])}</span><button type="button" class="star" data-k="${esc(key(r))}" aria-pressed="${fav.has(key(r))}" aria-label="즐겨찾기">★</button><span class="chev" aria-hidden="true">▾</span></div>
 <div class="ad" data-ad="${esc(key(r))}">${esc(adOf(r))}</div>
-<div class="st"><button type="button" class="s ${a}" data-law="now" data-lk2="${esc(key(r))}">지금 <i>ⓘ</i><b>${esc(r[4])}</b></button><button type="button" class="s ${b}" data-law="fut" data-lk2="${esc(key(r))}">2027.4.22~ <i>ⓘ</i><b>${esc(r[5])}</b></button></div>
-<div class="wrx" data-wx="${esc(key(r))}" hidden></div><div class="scx" data-sx="${esc(key(r))}"></div><div class="cw" data-w="${esc(key(r))}">${PW[key(r)]?pwHtml(PW[key(r)].w):pwHtml(null)}</div><div class="gbs" data-gs="${esc(key(r))}"></div>
+<div class="tagl">법령</div><div class="st"><button type="button" class="s ${a}" data-law="now" data-lk2="${esc(key(r))}">${T_NOW} <i>ⓘ</i><b>${esc(lt(r[4]))}</b></button><button type="button" class="s ${b}" data-law="fut" data-lk2="${esc(key(r))}">${T_FUT} <small>${T_FUTD}</small> <i>ⓘ</i><b>${esc(lt(r[5]))}</b></button></div>
+<div class="wrx" data-wx="${esc(key(r))}" hidden></div><div class="scx" data-sx="${esc(key(r))}"></div><div class="tagl">오늘 날씨</div><div class="cw" data-w="${esc(key(r))}">${PW[key(r)]?pwHtml(PW[key(r)].w):pwHtml(null)}</div><div class="gbs" data-gs="${esc(key(r))}"></div>
 ${fishHtml(r)}${`<div class="dpi" data-d="${esc(key(r))}"></div><div class="fxi" data-x="${esc(key(r))}"></div>`+jhHtml(r)}<div class="meta">${esc(r[3])} · ${esc(r[6])}</div>${r[7]?`<div class="nt">${esc(r[7])}</div>`:""}
 ${nav?`<div class="btns"><a class="k" data-lk="${esc(key(r))}" href="${kUrl(r)}" target="_blank" rel="noopener">카카오맵</a><a class="n" data-ln="${esc(key(r))}" href="${nUrl(r)}" target="_blank" rel="noopener">네이버지도</a><button type="button" data-c="${esc(r[2])}">주소 복사</button></div><div class="fts">${Object.entries(CATS).map(([c,C])=>`<button type="button" class="ft" data-f="${esc(key(r))}" data-ct="${c}" aria-expanded="false">${C.i} ${C.t}</button>`).join("")}</div><div class="fp" data-p="${esc(key(r))}" hidden><div class="kz"></div></div>`:""}</article>`};
   CARDH=cardH;RN=Math.min(out.length,Math.max(PG0,RN));const AG=st.r!=="전체"&&st.r!=="★ 즐겨찾기"&&!q?D.filter(r=>r[0]===st.r&&isAgg(r)):[];
-  $("list").innerHTML=(AG.length?`<div class="aggn">📌 지도·목록에 따로 넣지 않은 묶음 안내: ${AG.map(r=>`<b>${esc(r[1])}</b> (지금 ${esc(String(r[4]).split(/[ (]/)[0])} · 27~ ${esc(String(r[5]).split(/[ (]/)[0])})`).join(" · ")}</div>`:"")+(out.length?out.slice(0,RN).map(cardH).join("")+(out.length>RN?MORE():""):`<div class="empty">조건에 맞는 장소가 없어요. 검색어나 필터를 바꿔 보세요.</div>`);
+  $("list").innerHTML=(AG.length?`<div class="aggn">📌 지도·목록에 따로 넣지 않은 묶음 안내: ${AG.map(r=>`<b>${esc(r[1])}</b> (${T_NOW} ${esc(lw(r[4]))} · ${T_FUT} ${esc(lw(r[5]))})`).join(" · ")}</div>`:"")+(out.length?out.slice(0,RN).map(cardH).join("")+(out.length>RN?MORE():""):`<div class="empty">조건에 맞는 장소가 없어요. 검색어나 필터를 바꿔 보세요.</div>`);
   watchCards();watchMore();paintSc();paintGb();paintWarn();paintDist();
 }
 $("list").onclick=e=>{
@@ -1482,7 +1497,7 @@ async function shareCard(k){const r=D.find(x=>key(x)===k);if(!r)return;const p=P
   g.fillStyle="#fff";g.textBaseline="top";g.font=F(44,800);g.fillText("🎣 낚시각?",70,64);
   const dt=new Date(Date.now()+9*3600e3),ds=`${dt.getUTCMonth()+1}월 ${dt.getUTCDate()}일 ${"일월화수목금토"[dt.getUTCDay()]}요일`;g.font=F(34,600);g.globalAlpha=.85;g.fillText(ds,70,126);g.globalAlpha=1;
   let nm=r[1];g.font=F(84,900);while(g.measureText(nm).width>W-140&&nm.length>4)nm=nm.slice(0,-1);if(nm!==r[1])nm=nm.slice(0,-1)+"…";g.fillText(nm,70,210);
-  g.font=F(38,600);g.globalAlpha=.9;g.fillText(r[0]+(String(r[4]).startsWith("불가")?" · ⛔ 낚시 불가 구역":""),70,312);g.globalAlpha=1;
+  g.font=F(38,600);g.globalAlpha=.9;g.fillText(r[0]+(String(r[4]).startsWith("불가")?" · ⛔ 낚시 금지 구역":""),70,312);g.globalAlpha=1;
   const col={s5:"#12a150",s4:"#3fb65f",s3:"#f0a000",s2:"#f07a20",s1:"#e5484d"};
   if(v!=null){g.fillStyle="#fff";g.beginPath();g.arc(250,560,165,0,7);g.fill();g.fillStyle=col[scCls(v)];g.beginPath();g.arc(250,560,148,0,7);g.fill();
     g.fillStyle="#fff";g.textAlign="center";g.font=F(150,900);g.fillText(v,250,468);g.font=F(40,800);g.fillText(scTxt(v),250,636);g.textAlign="left"}
@@ -1510,7 +1525,7 @@ function paintHere(){const el=$("here");if(!el)return;
   let fd=false;try{fd=localStorage.getItem("herefold")==="1"}catch(e){}
   if(fd){el.innerHTML=`<button type="button" class="hfold" id="hereTg" aria-expanded="false"><span>📍 <b>${esc(r[1].replace(/\(.*$/,""))}</b> · ${at?"현재 위치":fkm(km)}</span>${v!=null?`<span class="sb ${scCls(v)}">${v}</span>`:""}<i>▾</i></button>`;return}
   el.innerHTML=`<div class="h1"><button type="button" class="htg" id="hereTg" aria-expanded="true" aria-label="접기"><small>📍 ${at?"지금 여기":"가까운 곳"}</small><b>${esc(r[1].replace(/\(.*$/,""))}</b>${v!=null?`<span class="sb ${scCls(v)}" title="오늘 출조점수 ${scTxt(v)}">${v}</span>`:""}</button><button type="button" id="hereRe" aria-label="위치 다시 찾기">${ic("ref")}</button><button type="button" class="hup" data-fold="1" aria-label="접기">▴</button></div>
-<div class="h2">${esc(r[0])} · ${at?"현재 위치":fkm(km)}${t?` · 바람 ${f1(t.ws)} · 파고 ${t.wv!=null?f1(t.wv):"–"}m${t.sst!=null?` · ${f1(t.sst)}°`:""}`:""}${no?` · <b class="hno">⛔불가</b>`:""}</div>
+<div class="h2">${esc(r[0])} · ${at?"현재 위치":fkm(km)}${t?` · 바람 ${f1(t.ws)} · 파고 ${t.wv!=null?f1(t.wv):"–"}m${t.sst!=null?` · ${f1(t.sst)}°`:""}`:""}${no?` · <b class="hno">⛔금지</b>`:""}</div>
 <div class="h3"><button type="button" data-h3="${esc(r[1])}">자세히</button><button type="button" data-gw="${esc(r[1])}">✍ 조황</button><button type="button" data-shr="${esc(k)}">📤 공유</button><button type="button" data-hfav="${esc(k)}" aria-pressed="${fav.has(k)}" aria-label="즐겨찾기">${fav.has(k)?"★":"☆"}</button>${L.slice(1,5).map(([r2,k2])=>{const v2=PSc(r2);return `<button type="button" class="hnb" data-h3="${esc(r2[1])}">${esc(r2[1].replace(/\(.*$/,""))} <i>${fkm(k2)}</i>${v2!=null?` <em class="${scCls(v2)}">${v2}</em>`:""}</button>`}).join("")}</div>`}
 $("here").onclick=e=>{const t=e.target;
   if(t.closest("#hereTg")||t.closest("[data-fold]")){let fd=false;try{fd=localStorage.getItem("herefold")==="1";localStorage.setItem("herefold",fd?"":"1")}catch(x){}paintHere();return}
@@ -1538,7 +1553,7 @@ function botAns(q){q=String(q||"").trim();if(!q)return null;const tm=/내일/.te
     if(v!=null)a+=`<br>${day} 출조점수 <b class="${scCls(v)}t">${v}점 · ${scTxt(v)}</b>`;else a+=`<br>${day} 점수는 아직 계산 중이에요. 잠시 뒤 다시 물어봐 주세요.`;
     if(t){a+=`<br>바람 최대 ${f1(t.ws)}m/s · 파고 ${t.wv!=null?f1(t.wv)+"m":"–"}${t.sst!=null?` · 수온 ${f1(t.sst)}°C`:""} · ${esc(t.md||"")}`;if(t.bw)a+=`<br>⏰ 추천 시간 ${hhmm(t.bw[0])}~${hhmm(t.bw[1])}시`;if(t.wdir==="on")a+="<br>바다에서 육지로 부는 바람이라 파도가 높아질 수 있어요.";}
     if(w)a+=`<br>⚠️ ${esc(w.txt)} (${esc(w.when)}) — 무리하지 마세요.`;
-    if(no)a+=`<br>⛔ 이곳은 <b>낚시 불가 구역</b>으로 표시돼 있어요. 다른 곳을 추천해요.`;
+    if(no)a+=`<br>⛔ 이곳은 <b>낚시 금지 구역</b>으로 표시돼 있어요. 다른 곳을 추천해요.`;
     const sp=Object.keys(SPEC).find(f=>q.includes(f));if(sp&&!no)a+=`<br>🎣 ${esc(jo(sp,"은","는"))} ${esc(GEAR[SPEC[sp]].n)} 세팅을 많이 써요.`;
     return {a,btn:[["📋 카드 보기","place:"+pl[1]],["📤 공유","share:"+k]]}}
   // 2) 장비
