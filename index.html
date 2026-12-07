@@ -630,6 +630,40 @@ body:has(.lawbg) .aifab{display:none!important}
 .sb.sbno{background:var(--line)!important;color:var(--mute)!important}
 button.s small{font-size:11px;color:var(--mute);font-weight:400}
 .a27 .tagl+.st button.s small{display:none}
+/* ===== 접힌 카드 두 줄 (2026-12-07) ===== */
+#list{gap:8px}
+.c.fold{padding:10px 16px}
+.c .top{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto auto;column-gap:8px;row-gap:4px;align-items:center}
+.c .top .lead{grid-column:1;grid-row:1;display:inline-flex;align-items:center}
+.c .top .lead .dot{margin:0}
+.c .top .nm{grid-column:2;grid-row:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c .top .rgs{font-size:12px;font-weight:400;color:var(--mute);margin-left:4px}
+.c .top .star{grid-column:3;grid-row:1}
+.c .top .chev{grid-column:4;grid-row:1;display:inline-block!important;font-size:12px;color:var(--mute);margin-left:0}
+.c .top .ln2{grid-column:2/5;grid-row:2;display:flex;gap:4px;align-items:center;min-width:0;overflow:hidden;flex-wrap:nowrap}
+.c:not(.fold) .top .ln2{flex-wrap:wrap}
+.c .top .ln2:not(:has(*:not(:empty))){display:none}
+.c .top .ln2 .mini{display:flex!important;gap:4px;flex:none}
+.c .top .ln2 .mini em,.c .top .ln2 .wb,.c .top .ln2 .gbb,.c .top .ln2 .dst{display:inline-flex!important;align-items:center;height:22px;padding:0 7px!important;font-size:11px!important;font-weight:700;border-radius:8px;white-space:nowrap;flex:none;box-sizing:border-box}
+.c .top .ln2 .wb:empty,.c .top .ln2 .gbb:empty,.c .top .ln2 .dst:empty,.c .top .ln2 .hid{display:none!important}
+.a27 .c .top .ln2 .mini em.fut{display:none!important}
+.wb.wtd{background:var(--no)!important;color:#fff!important}
+.wb.wtm{background:var(--cauc)!important;color:#3a2a0d!important}
+.wb.w2{background:var(--no)!important;color:#fff!important}.wb.w1{background:var(--noc)!important;color:#fff!important}
+/* 점수 배지: 진한 바탕 + 흰 숫자, 등급은 왼쪽 띠 */
+.c .top .sb:not(:empty){background:light-dark(#1d3550,#2c4a6d)!important;color:#fff!important;border-left:3px solid var(--sg,transparent);border-radius:8px;min-width:30px;height:24px;padding:0 6px 0 5px}
+.c .top .sb.s5{--sg:var(--s5)}.c .top .sb.s4{--sg:var(--s4)}.c .top .sb.s3{--sg:var(--s3)}.c .top .sb.s2{--sg:var(--s2)}.c .top .sb.s1{--sg:var(--s1)}
+.c .top .sb.sbno{background:var(--line)!important;color:var(--mute)!important;--sg:var(--noc)}
+.c .top .lead:has(.sb:not(:empty)) .dot{display:none}
+.c .top .lead:has(.sb:empty) .dot{display:inline-block}
+/* 머리띠 경계 */
+body.scrolled header{box-shadow:0 6px 14px rgba(4,20,50,.28)!important;border-bottom:1px solid rgba(255,255,255,.18)}
+/* 도우미: 하단 탭으로 (카드 가림 없음) */
+.aifab{display:none!important}
+#list{padding-bottom:24px}
+.c .top .star{height:26px;min-height:0;width:30px;min-width:0;padding:0;line-height:26px;font-size:21px;display:inline-grid;place-items:center}
+.c.fold .top .nm{line-height:1.3;font-size:15px}
+.c .top .lead .sb{height:22px}
 </style>
 <script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=56cd6a050aa6b8ae139f7609e3640b31&libraries=services&autoload=false"></script>
 </head>
@@ -976,6 +1010,9 @@ addEventListener("popstate",()=>{if(SHS.length){SHS[SHS.length-1]();return}
 addEventListener("pagehide",()=>{try{sessionStorage.setItem("fishY",String(scrollY))}catch(e){}});
 document.addEventListener("visibilitychange",()=>{if(document.hidden){try{sessionStorage.setItem("fishY",String(scrollY))}catch(e){}}});
 document.addEventListener("click",e=>{if(!e.target.closest("#legi"))return;openSheet(`<button class="x" data-x="1" aria-label="닫기">×</button><h3>법령 표시의 뜻</h3><p class="lawnote">법령 기준이에요. 날씨·안전과는 별개예요.</p><p><b>허용</b> = 현행 법령상 낚시 제한이 확인되지 않은 곳 · <b>조건부</b> = 구역·시간·방법 제한 · <b>금지</b> = 낚시 금지 또는 출입통제 · <b>미정</b> = 시행령 확정 전</p><p class="sm">법률 자문이 아니에요. 현장 안내판과 시·군청 공고를 우선하세요.</p>`)});
+let FITQ=0;function fitL2(){FITQ=0;document.querySelectorAll(".c.fold .ln2").forEach(l=>{l.querySelectorAll(".hid").forEach(x=>x.classList.remove("hid"));for(const sel of [".dst",".gbb",".fut"]){if(l.scrollWidth<=l.clientWidth+1)break;const x=l.querySelector(sel);if(x)x.classList.add("hid")}})}
+const fitSoon=()=>{if(!FITQ)FITQ=requestAnimationFrame(fitL2)};addEventListener("resize",fitSoon);
+try{new MutationObserver(fitSoon).observe(document.getElementById("list"),{childList:true,subtree:true,characterData:true})}catch(e){}
 function copyTxt(t,msg){const fb=()=>{openSheet(`<button class="x" data-x="1" aria-label="닫기">×</button><h3>복사하기</h3><p class="sm">자동 복사가 안 돼요. 아래 글자를 길게 눌러 복사해 주세요.</p><textarea class="cpbox" readonly rows="3">${esc(t)}</textarea>`);setTimeout(()=>{const a=document.querySelector(".cpbox");if(a){a.focus();a.select()}},80)};
   try{if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(()=>toast(msg),fb);else fb()}catch(e){fb()}}
 function openSheet(html,cl=""){const bg=document.createElement("div");bg.className="lawbg";bg.innerHTML=`<div class="lawbox ${cl}" role="dialog" aria-modal="true"><div class="grab" aria-hidden="true"></div>${html}</div>`;
@@ -1104,7 +1141,7 @@ function draw(){drawWx();if(!TYPE.includes(st.t))st.t="전체";
   const cardH=r=>{
     const a=cls(r[4]),b=cls(r[5]),nav=r[8]&&r[8]!=="-"?r[8].split(" / ")[0]:"";
     const qq=encodeURIComponent((nav||r[1])+(nav&&nav.includes(r[0])?"":" "+r[0]));
-    return `<article class="c${FOLD&&!OPEN.has(key(r))?" fold":""}" data-ak="${esc(key(r))}"><div class="top"><span class="dot" style="background:${col[a]}"></span><div class="nm">${esc(r[1])}</div><span class="mini"><em class="${a}">${String(r[4]).startsWith("불가")?"금지 구역":esc(lw(r[4]))}</em><em class="${b}">${T_FUT} ${esc(lw(r[5]))}</em></span><span class="gbb" data-gk="${esc(key(r))}"></span><span class="wb" data-wk="${esc(key(r))}"></span><span class="sb" data-k="${esc(key(r))}" data-rg="${esc(r[0])}"></span><span class="dst" data-dk="${esc(key(r))}"></span><span class="rg">${esc(r[0])}</span><button type="button" class="star" data-k="${esc(key(r))}" aria-pressed="${fav.has(key(r))}" aria-label="즐겨찾기">★</button><span class="chev" aria-hidden="true">▾</span></div>
+    return `<article class="c${FOLD&&!OPEN.has(key(r))?" fold":""}" data-ak="${esc(key(r))}"><div class="top"><span class="lead"><span class="sb" data-k="${esc(key(r))}" data-rg="${esc(r[0])}"></span><span class="dot" style="background:${col[a]}"></span></span><div class="nm">${esc(r[1])}${st.r==="전체"?`<small class="rgs">${esc(r[0])}</small>`:""}</div><button type="button" class="star" data-k="${esc(key(r))}" aria-pressed="${fav.has(key(r))}" aria-label="즐겨찾기">★</button><span class="chev" aria-hidden="true">▾</span><div class="ln2"><span class="mini"><em class="${a}">${String(r[4]).startsWith("불가")?"금지 구역":esc(lw(r[4]))}</em>${lw(r[4])===lw(r[5])?"":`<em class="${b} fut">${T_FUT} ${esc(lw(r[5]))}</em>`}</span><span class="wb" data-wk="${esc(key(r))}"></span><span class="gbb" data-gk="${esc(key(r))}"></span><span class="dst" data-dk="${esc(key(r))}"></span></div></div>
 <div class="ad" data-ad="${esc(key(r))}">${esc(adOf(r))}</div>
 <div class="tagl">법령</div><div class="st"><button type="button" class="s ${a}" data-law="now" data-lk2="${esc(key(r))}">${T_NOW} <i>ⓘ</i><b>${esc(lt(r[4]))}</b></button><button type="button" class="s ${b}" data-law="fut" data-lk2="${esc(key(r))}">${T_FUT} <small>${T_FUTD}</small> <i>ⓘ</i><b>${esc(lt(r[5]))}</b></button></div>
 <div class="wrx" data-wx="${esc(key(r))}" hidden></div><div class="scx" data-sx="${esc(key(r))}"></div><div class="tagl">오늘 날씨</div><div class="cw" data-w="${esc(key(r))}">${PW[key(r)]?pwHtml(PW[key(r)].w):pwHtml(null)}</div><div class="gbs" data-gs="${esc(key(r))}"></div>
@@ -1258,7 +1295,7 @@ function paintWarn(){const bar=$("wbar");if(!bar)return;const L=REGS.map(rg=>[rg
   if(!L.length&&!off.length){bar.hidden=true}else{bar.hidden=false;const g={};L.forEach(([rg,w])=>{const k=w.txt+" ("+w.when+")";(g[k]=g[k]||[]).push(rg)});
     const nOff=off.length,nFc=L.length,sum=[nOff?`기상청 특보 ${nOff}건`:"",nFc?`예보 경고 ${nFc}개 지역`:""].filter(Boolean).join(" · ");bar.classList.toggle("open",WBOPEN);
     bar.innerHTML=`<button type="button" class="wbt" data-wtg="1">⚠️ 기상 경고 <span>${sum}</span><i>${WBOPEN?"접기 ▴":"펼치기 ▾"}</i></button><div class="wbd">${off.length?`<div class="wbo"><b>기상청 특보</b> ${off.map(esc).join("<br>")}</div>`:""}${Object.entries(g).sort((a,b)=>b[0].localeCompare(a[0])).map(([k,rs])=>`<div class="wbl"><em class="${/경보/.test(k)?"w2":/주의보/.test(k)?"w1":"w0"}">${esc(k)}</em>${rs.map(r=>`<button type="button" data-wr="${esc(r)}">${esc(r)}</button>`).join("")}</div>`).join("")}<div class="wbs">${L.length?"지역 버튼은 예보(바람·파고) 기준 자동 판단이에요. 출조 전 기상청 특보를 꼭 확인하세요.":""}</div></div>`}
-  document.querySelectorAll(".wb[data-wk]").forEach(el=>{const r=D.find(x=>key(x)===el.dataset.wk);const w=r&&WRN(r),ow=r&&offWarn(r[0]);if(ow){el.textContent="📢"+ow.txt;el.className="wb "+(ow.lv>=2?"w2":"w1");el.title="기상청 "+ow.txt+" ("+ow.z+")";return}if(!w){el.textContent="";el.className="wb";return}el.textContent="⚠"+(w.when==="내일"?"내일 ":"")+(w.lv>=1?"풍랑":"강풍");el.className="wb "+(w.lv>=2?"w2":w.lv>=1?"w1":"w0");el.title=w.txt+" ("+w.when+") 풍속 최대 "+f1(w.ws)+"m/s · 순간최대 "+f1(w.g)+"m/s · 파고 "+f1(w.wv)+"m"});
+  document.querySelectorAll(".wb[data-wk]").forEach(el=>{const r=D.find(x=>key(x)===el.dataset.wk);const w=r&&WRN(r),ow=r&&offWarn(r[0]);if(ow){el.textContent="📢 "+String(ow.txt).replace(/(주의보|경보)$/,"");el.className="wb "+(ow.lv>=2?"w2":"w1");el.title="기상청 "+ow.txt+" ("+ow.z+")";return}if(!w){el.textContent="";el.className="wb";return}el.textContent="⚠ "+(w.lv>=1?"풍랑":"강풍");el.className="wb "+(w.when==="내일"?"wtm":"wtd");el.title=w.when+" "+w.txt+" ("+w.when+") 풍속 최대 "+f1(w.ws)+"m/s · 순간최대 "+f1(w.g)+"m/s · 파고 "+f1(w.wv)+"m"});
   document.querySelectorAll(".wrx[data-wx]").forEach(el=>{const r=D.find(x=>key(x)===el.dataset.wx);const w=r&&WRN(r),ow=r&&offWarn(r[0]);if(!w&&!ow){el.hidden=true;el.innerHTML="";return}el.hidden=false;el.className="wrx "+((ow&&ow.lv>=2)||(w&&w.lv>=2)?"w2":(ow||(w&&w.lv>=1))?"w1":"w0");
     el.innerHTML=(ow?`<div>📢 <b>기상청 ${esc(ow.txt)} 발효 중</b> <small>(${esc(ow.z)})</small></div>`:"")+(w?`<div>⚠ <b>${esc(w.txt)} (${esc(w.when)})</b> 최대 풍속 <b>${f1(w.ws)}</b>m/s · 순간최대 <b>${f1(w.g)}</b>m/s · 파고 <b>${f1(w.wv)}</b>m</div><small>이 장소 예보에서 앞으로 48시간 중 가장 센 값이에요</small>`:"")})}
 const PSc=r=>{const p=PS[key(r)];return p?p.t.sc:RS(r[0])};
@@ -1591,7 +1628,7 @@ function botAns(q){q=String(q||"").trim();if(!q)return null;const tm=/내일/.te
 function botPaint(){const el=$("aib");if(!el)return;const L=$("aibl");L.innerHTML=BOT.log.map(m=>m.me?`<div class="bm me">${esc(m.t)}</div>`:`<div class="bm">${m.a}${m.btn&&m.btn.length?`<div class="bbt">${m.btn.map(([n,v])=>`<button type="button" data-bact="${esc(v)}">${esc(n)}</button>`).join("")}</div>`:""}</div>`).join("");L.scrollTop=L.scrollHeight}
 function botAsk(q){q=String(q||"").trim();if(!q)return;BOT.log.push({me:1,t:q});const r=botAns(q)||{a:"…"};BOT.log.push(r);if(BOT.log.length>40)BOT.log=BOT.log.slice(-40);botPaint()}
 function botOpen(on){BOT.open=on;const el=$("aib");el.hidden=!on;$("aifab").setAttribute("aria-expanded",on);if(on){if(!BOT.log.length)BOT.log.push({a:"🎣 무엇이든 물어보세요! 앱 안의 점수·날씨·물때·장비 정보로 답해 드려요."});botPaint();setTimeout(()=>$("aiq").focus(),50)}}
-(()=>{const fab=document.createElement("button");fab.type="button";fab.id="aifab";fab.className="aifab";fab.setAttribute("aria-label","낚시각 도우미에게 물어보기");fab.setAttribute("aria-expanded","false");fab.innerHTML=ic("help")+"<span>물어보기</span>";document.body.appendChild(fab);
+(()=>{const fab=document.createElement("button");fab.type="button";fab.id="aifab";fab.className="aifab";fab.setAttribute("aria-label","낚시각 도우미에게 물어보기");fab.setAttribute("aria-expanded","false");fab.innerHTML=ic("help")+"<span>물어보기</span>";document.body.appendChild(fab);{const nv=document.querySelector(".tabbar");if(nv){const tb=document.createElement("button");tb.type="button";tb.id="tabAi";tb.setAttribute("aria-label","낚시각 도우미에게 물어보기");tb.innerHTML=ic("help")+"<span>도우미</span>";tb.onclick=()=>fab.click();nv.appendChild(tb)}}
   const p=document.createElement("section");p.id="aib";p.className="aib";p.hidden=true;p.setAttribute("aria-label","낚시각 도우미");
   p.innerHTML=`<div class="aih"><b>🤖 낚시각 도우미</b><small>앱 데이터로 답해요 · AI 아님</small><button type="button" id="aix" aria-label="닫기">✕</button></div><div id="aibl" class="aibl" aria-live="polite"></div><div class="aich">${["근처 추천","울산 오늘 추천","정자항 내일 어때?","에깅 입문 장비","이번 달 뭐 잡아?","물때","특보 있어?"].map(t=>`<button type="button" data-bq="${t}">${t}</button>`).join("")}</div><form id="aif" class="aif"><input id="aiq" maxlength="60" placeholder="예: 방어진항 오늘 어때?" autocomplete="off" aria-label="질문"><button type="submit">보내기</button></form>`;
   document.body.appendChild(p);
